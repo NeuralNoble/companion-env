@@ -19,8 +19,8 @@ dist/
 runs*.jsonl
 /runs/
 
-# Research in progress (AGI SDK clone study); added once finished
-docs/research/
+# Local render previews of the README (regenerated on demand)
+docs/assets/readme_preview/
 
 # OS
 .DS_Store
