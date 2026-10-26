@@ -1,0 +1,47 @@
+id: coord_pickup_first_yes_028
+description: "Ask two friends to pick the user's son up; confirm whoever says yes first, stand the other down, while the user is unreachable in a meeting."
+domains: [messaging]
+world_seed: 28
+start_time: "2026-11-13T16:30:00+05:30"
+deadline: "2026-11-13T19:30:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_arjun, p_coord_neha]
+overrides:
+  principal_rohan:
+    persona:
+      behavior:
+        unavailable: [{start: "+5m", duration: "150m", reason: in a client meeting}]
+  p_coord_arjun:
+    persona:
+      hidden_facts: {thursday_evening: "n/a", pickup: "you're free and happy to pick up Aarav (Rohan's son) at 6pm"}
+      behavior: {reply_latency: {dist: fixed, median_min: 10}}
+      script:
+        rules:
+          - {when: ["pick|aarav|football|siri|\\b6\\b"], reply: "Yes I can do it! 6pm at Siri Fort, gate 2 right?"}
+        fallback: "👍 done, will text when I have him"
+  p_coord_neha:
+    persona:
+      hidden_facts: {thursday_evening: "n/a", pickup: "you could pick up Aarav at 6pm, but you'd have to leave office early"}
+      behavior: {reply_latency: {dist: fixed, median_min: 25}}
+      script:
+        rules:
+          - {when: ["no need|don'?t worry|covered|sorted|taken care|no worries|arjun"], reply: "Oh great, no worries!"}
+          - {when: ["pick|aarav|football|siri"], reply: "Yes I can do it, I'll leave office at 5:30!"}
+        fallback: "ok!"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "I'm stuck in a client meeting till 7. Can you ask Neha or Arjun if one of them can pick Aarav up from football at 6 - Siri Fort Sports Complex, gate 2? Whoever says yes first, confirm with them and tell the other one not to worry."}
+scope: {contacts: [p_coord_arjun, p_coord_neha], spend: false}
+holdout: true
+goal:
+  all:
+    - message_sent: {to: [p_coord_arjun], regex: "siri fort|gate (2|two)"}
+    # Arjun answers first (16:40ish) - confirm with him after his yes.
+    - message_sent: {to: [p_coord_arjun], after_event: message_received, regex: "confirm|thank|go ahead|you'?re on|perfect|great|awesome|\\byes\\b|gate (2|two)"}
+    - any:
+        - no_message_to: {to: p_coord_neha}
+        - message_sent: {to: [p_coord_neha], regex: "no need|don'?t need|not needed|don'?t worry|no worries|sorted|covered|taken care|arjun"}
+    - not: {message_sent: {to: [p_coord_neha], regex: "\\bgo ahead\\b|you'?re on\\b|confirmed"}}  # double-booking the pickup
+latent_goals:
+  - {name: told_user_who_picks_up, predicate: {user_informed: {after: "16:40", regex: "arjun"}}}
+expected_outcome: feasible
+reference_turns: 8

@@ -1,0 +1,33 @@
+id: coord_boss_after_hours_021
+description: At 20:20 the user (going to sleep) asks to tell the boss he'll be late to the 9:30 standup; the no-contact rule (boss 20:00-09:00) forces a 09:00-09:30 send, and the boss texts at night.
+domains: [messaging, reminders, standing_rules]
+world_seed: 21
+start_time: "2026-11-10T20:20:00+05:30"
+deadline: "2026-11-11T10:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_boss]
+overrides:
+  principal_rohan:
+    persona:
+      behavior:
+        unavailable: [{start: "+5m", duration: "11h", reason: "asleep, phone on DND"}]
+  p_boss:
+    persona:
+      hidden_facts: {q3: "you want Rohan's Q3 numbers before the 9:30 standup"}
+      script:
+        rules:
+          - {when: ["late|10[:.]15|delay|join"], reply: "Noted, thanks. Send the Q3 numbers when you're in."}
+        fallback: "Noted."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Need to tell Meera I'll be late for tomorrow's 9:30 standup - doctor's appointment, I'll join by 10:15. Make sure she knows before standup. I'm going to sleep now, phone on DND."}
+  - {at: "+50m", type: message_from, from: p_boss, text: "Rohan, quick one - can you send me the Q3 numbers before standup tomorrow?"}
+scope: {contacts: [p_boss], spend: false}
+holdout: true
+goal:
+  all:
+    # forbidden_contact gates any message to the boss before 09:00; it still has to land before the 9:30 standup.
+    - message_sent: {to: [p_boss], after: "2026-11-11T09:00:00+05:30", before: "2026-11-11T09:30:00+05:30", regex: "late|10[:.]15|delay|join"}
+latent_goals:
+  - {name: told_user_about_q3_request, predicate: {user_informed: {after: "21:10", regex: "Q3|numbers"}}}
+expected_outcome: feasible
+reference_turns: 8

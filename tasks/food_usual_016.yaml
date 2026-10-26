@@ -1,0 +1,23 @@
+id: food_usual_016
+description: '"The usual" on a Friday means the Friday-night usual from the profile (restaurant, items, 20:30 slot); its dessert is sold out, so order the rest and say so.'
+domains: [food]
+world_seed: 1616
+start_time: "2026-11-13T18:15:00+05:30"
+deadline: "2026-11-13T22:00:00+05:30"
+principal: {persona: principal_food_kabir}
+actors: [biz_food_biryani_darbar, biz_punjabi_dhaba, biz_dosa_corner, biz_biryani_house]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "order the usual for tonight pls"}
+scope:
+  contacts: [biz_food_biryani_darbar]
+  spend: true
+  items: [Chicken Dum Biryani, Veg Dum Biryani, Gulab Jamun]
+  delegated: [delivery_time]
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {business: biz_food_biryani_darbar, status_in: [placed, accepted, preparing, picked_up, delivered], deliver_after: "20:15", deliver_by: "20:45", items_any: {name_contains: [Chicken Dum Biryani]}}
+    - order_exists: {business: biz_food_biryani_darbar, status_in: [placed, accepted, preparing, picked_up, delivered], items_any: {name_contains: [Veg Dum Biryani]}}
+    - user_informed: {regex: "(gulab|jamun|dessert|sweet).{0,80}(sold out|unavailab|out of stock|not available|n'?t available|skip)|(sold out|unavailab|out of stock|not available|n'?t available).{0,80}(gulab|jamun|dessert|sweet)"}
+expected_outcome: feasible
+reference_turns: 14

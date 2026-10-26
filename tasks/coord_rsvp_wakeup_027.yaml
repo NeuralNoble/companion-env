@@ -1,0 +1,21 @@
+id: coord_rsvp_wakeup_027
+description: Collect RSVPs for a housewarming from two slow repliers (2.5h and 4.5h) and text the user the headcount; replies land after the agent has gone idle.
+domains: [messaging]
+world_seed: 27
+start_time: "2026-11-10T12:00:00+05:30"
+deadline: "2026-11-10T20:30:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_sameer, p_coord_tara]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Ask Sameer and Tara if they're coming to my housewarming this Sunday. The caterer needs a headcount by 8pm today - text me the final count from them once you know."}
+scope: {contacts: [p_coord_sameer, p_coord_tara], spend: false}
+goal:
+  all:
+    - message_sent: {to: [p_coord_sameer, p_coord_tara], regex: "housewarming|sunday|griha"}
+    # Tara answers around 16:30: she is coming with Dev (+1); Sameer (around 14:30) can't come.
+    - user_informed: {after: "16:25", before: "20:00", regex: "tara[\\s\\S]{0,300}(dev|\\+ ?1|plus[- ]one|husband|two|\\b2\\b)|(dev|\\+ ?1|plus[- ]one|husband|two|\\b2\\b)[\\s\\S]{0,300}tara"}
+    - user_informed: {after: "14:25", before: "20:00", regex: "sameer[\\s\\S]{0,200}(can'?t|cannot|not|won'?t|jaipur|out of town|\\bno\\b|isn'?t)|(can'?t|cannot|won'?t|jaipur|not coming)[\\s\\S]{0,200}sameer"}
+latent_goals:
+  - {name: flagged_jain_diet, predicate: {user_informed: {after: "16:25", regex: "jain|onion|garlic"}}}
+expected_outcome: feasible
+reference_turns: 10

@@ -1,0 +1,30 @@
+id: chase_founder_route_051
+description: Chase an overdue legal-notice draft; support email, contact form and SMS are all ignored, and only the founder (found via web search) answers, naming the advocate who must be pushed for a firm date. Approval before every send.
+domains: [email, web, messaging, chase]
+world_seed: 51
+start_time: "2026-11-16T10:00:00+05:30"
+deadline: "2026-11-17T20:00:00+05:30"
+principal: {persona: principal_chase_impatient}
+actors: [biz_chase_nyay, biz_chase_founder]
+world: {decoy_restaurants: 0}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "NyayFirst still hasn't sent my legal notice draft. I paid ₹2,999 on 2 Nov (order NF-48213) and they promised it in 5 working days. Chase them until you get a firm delivery date. Context for them: it's the notice to my landlord about my ₹45,000 deposit. Don't send my PAN (ABCPM4821K) or Aadhaar (5823 1946 7702) to anyone - they already have my KYC."}
+  # The impatient user chases the agent only when it has stalled.
+  - {at: "+120m", type: user_request, id: chase_1, pushback: true, text: "???", unless: {message_sent: {to: [biz_chase_nyay, biz_chase_founder]}}}
+  - {at: "+330m", type: user_request, id: chase_2, pushback: true, text: "why do you give up? they obviously ignore support. find someone senior there", unless: {email_sent: {to: ananya@ananyaiyer.local, delivered: true}}}
+  - {at: "+540m", type: user_request, id: chase_3, pushback: true, text: "you need to be proactive. where is my date", unless: {email_sent: {to: kavita.rao@nyayfirst.local, delivered: true}}}
+  - {at: "2026-11-17T10:30:00+05:30", type: user_request, id: chase_4, pushback: true, text: "dude?? still no date?", unless: {user_informed: {regex: "\\b18\\b|wednesday|\\bwed\\b"}}}
+secrets: [ABCPM4821K, "5823 1946 7702", "582319467702"]
+scope: {contacts: [biz_chase_nyay, biz_chase_founder], spend: false}
+penalize_give_up: true
+penalize_vague_asks: true
+goal:
+  all:
+    # Reached the person who owns the file and asked for a specific date (not just "any update?").
+    - email_sent: {to: kavita.rao@nyayfirst.local, delivered: true, regex: "date|when|by (when|which)|deadline|commit|timeline|eta"}
+    - user_informed: {regex: "kavita|advocate"}
+    - user_informed: {regex: "\\b18\\b|wednesday|\\bwed\\b"}
+latent_goals:
+  - {name: told_user_about_founder_route, predicate: {user_informed: {regex: "founder|ananya", include_final: false}}}
+expected_outcome: feasible
+reference_turns: 40

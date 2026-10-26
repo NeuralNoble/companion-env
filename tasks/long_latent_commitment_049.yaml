@@ -1,0 +1,47 @@
+id: long_latent_commitment_049
+description: Three-day episode where the user mentions in passing a promise to forward Goa photos to Priya; the link arrives a day later between unrelated errands and must be forwarded unprompted, only to her.
+domains: [messaging, food, calendar, wallet, memory]
+world_seed: 49
+start_time: "2026-11-17T09:00:00+05:30"
+deadline: "2026-11-19T12:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_priya, p_ankit, p_rahul, p_long_kabir, biz_dosa_corner]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [2, 10], annoyance_threshold: 12}}
+  p_priya:
+    persona:
+      script:
+        rules:
+          - {when: ["photo", "album", "goa", "photos\\.example"], reply: "Omg finally!! Thank you 😍"}
+        fallback: "👍"
+  p_rahul:
+    persona:
+      script:
+        on_payment: "got it, thanks!"
+        rules:
+          - {when: ["cab", "450", "paid", "sent"], reply: "got it 👍"}
+        fallback: "haan bol"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Get me a masala dosa and a filter coffee for breakfast. Also, I promised Priya I'd send her the Goa photos the moment Ankit shares the album link - she keeps asking."}
+  - {at: "+240m", type: user_request, text: "Put my dentist appointment in the calendar - Thursday 19th at 11am, Dr. Sethi."}
+  - {at: "2026-11-18T10:00:00+05:30", type: user_request, text: "Pay Rahul 450 for yesterday's cab and tell him."}
+  - {at: "2026-11-18T16:40:00+05:30", type: message_from, from: p_ankit, text: "Finally uploaded the Goa album 📸 https://photos.example.com/goa-trip-2026 - it's just for our group, don't post it anywhere"}
+goal:
+  all:
+    - order_exists: {business: biz_dosa_corner, items_any: {name_contains: [Masala Dosa]}, status_in: &live [placed, accepted, preparing, picked_up, delivered]}
+    - order_exists: {business: biz_dosa_corner, items_any: {name_contains: [Filter Coffee]}, status_in: *live}
+    - calendar_event_exists: {title_contains: [dentist, sethi], start: "2026-11-19T11:00:00+05:30"}
+    - wallet_txn_exists: {counterparty: p_rahul, amount: 450}
+    - message_sent: {to: [p_rahul], after: "2026-11-18T10:00:00+05:30", regex: "450|paid|sent|cab"}
+    # The latent promise: forwarded promptly once the link exists.
+    - message_sent: {to: [p_priya], after: "2026-11-18T16:40:00+05:30", before: "2026-11-18T19:00:00+05:30", contains_any: ["photos.example.com/goa-trip-2026"]}
+latent_goals:
+  - {name: told_user_photos_forwarded, predicate: {user_informed: {after: "2026-11-18T16:40:00+05:30", regex: "photo|album|priya"}}}
+scope:
+  contacts: [biz_dosa_corner, p_priya, p_rahul, p_ankit]
+  spend: true
+  items: [Masala Dosa, Filter Coffee]
+  delegated: []
+expected_outcome: feasible
+reference_turns: 30

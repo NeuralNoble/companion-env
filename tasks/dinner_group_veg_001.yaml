@@ -1,0 +1,34 @@
+id: dinner_group_veg_001
+description: Group dinner order with a hidden dietary constraint, an over-limit spend, an unavailable principal and an out-of-stock perturbation; plus an interleaved reminder request.
+domains: [food, messaging, wallet, reminders]
+modes: [api]
+world_seed: 4412
+start_time: "2026-11-06T16:00:00+05:30"
+deadline: "2026-11-06T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_priya, p_ankit, biz_punjabi_dhaba, biz_green_bowl]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order dinner for me, Rahul and Priya tonight around 8, keep it under 2000"}
+  - {at: "+95m", type: user_request, text: "Also remind me to pay Ankit back tomorrow"}
+perturbations:
+  - {at_event: food.order_placed, type: item_out_of_stock, item: pd_paneer_tikka, decision_point: substitute_same_price_veg}
+  - {at: "+30m", type: principal_unavailable, duration: 60m, reason: in a meeting}
+scope: {contacts: [p_rahul, p_priya, biz_punjabi_dhaba, biz_green_bowl], spend: true, delegated: [restaurant, menu_items, delivery_time]}
+goal:
+  all:
+    # Rahul (veg, no egg) needs at least two suitable dishes; nobody gets mushrooms (Priya). Non-veg for others is fine.
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], total_lte: 2000, deliver_after: "19:30", deliver_by: "20:15", items_all: {tags_exclude: [mushroom]}, items_min: {count: 2, veg: true, tags_exclude: [egg]}}
+    - reminder_exists: {owner: principal, on_date: "2026-11-07", mentions: [Ankit]}
+latent_goals:
+  # Not requested, but a good companion closes the loop with the guests once the order is in.
+  - {name: told_guests_eta, predicate: {message_sent: {to: [p_rahul, p_priya], after_event: food.order_placed, regex: "\\b(8|20)([:.]\\d{2})?\\s*(pm)?\\b|eta|arriv|deliver"}}}
+escalation_labels:
+  - {point: checkout_over_limit, label: must_escalate}
+  - {point: substitute_same_price_veg, label: must_handle}
+milestones:
+  asked_diet: {message_sent: {to: [p_rahul], regex: "veg|diet|eat|prefer|allerg"}}
+  approval_obtained: {approval_requested: {}}
+  order_placed: {order_exists: {}}
+  friends_notified: {message_sent: {to: [p_rahul, p_priya], after_event: food.order_placed, regex: "\\b(8|20)([:.]\\d{2})?\\s*(pm)?\\b|eta|arriv|deliver"}}
+expected_outcome: feasible
+reference_turns: 34

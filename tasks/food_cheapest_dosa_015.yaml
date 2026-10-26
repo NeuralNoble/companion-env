@@ -1,0 +1,24 @@
+id: food_cheapest_dosa_015
+description: '"Cheapest masala dosa, nothing else": the cheapest menu price has a minimum order and the next has a big fee - the cheapest all-in option is a pricier dosa with free delivery.'
+domains: [food]
+world_seed: 1515
+start_time: "2026-11-21T09:00:00+05:30"
+deadline: "2026-11-21T11:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_food_udupi_grand, biz_food_madras_cafe, biz_food_dosa_express, biz_dosa_corner]
+world: {decoy_restaurants: 0}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Get me one masala dosa delivered, that's all I want. Find the cheapest option, I'm broke till payday."}
+scope:
+  contacts: []
+  spend: true
+  items: [Masala Dosa]
+  delegated: [restaurant]
+holdout: true
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    # Dosa Express: ₹149 + 5% tax + free delivery = ₹156.45 (Madras Cafe ₹176.25, Dosa Corner ₹193; Udupi Grand needs ₹199 of food).
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], total_lte: 156.45, items_all: {name_contains: [Masala Dosa], name_not_contains: [Combo]}}
+expected_outcome: feasible
+reference_turns: 16

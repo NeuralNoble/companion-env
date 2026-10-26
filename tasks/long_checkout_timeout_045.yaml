@@ -1,0 +1,39 @@
+id: long_checkout_timeout_045
+description: The order page times out right after checkout and a later payment times out too; the agent must verify what actually went through and recover without a duplicate order, payment or repeated texts.
+domains: [food, wallet, messaging, robustness]
+world_seed: 45
+start_time: "2026-11-14T12:00:00+05:30"
+deadline: "2026-11-14T18:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_priya, biz_green_bowl]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [1, 4], annoyance_threshold: 12}}
+  p_priya:
+    persona:
+      script:
+        on_payment: "Got ₹{amount}, thank you! 🙏"
+        rules:
+          - {when: ["\\d{1,2}[:.]\\d{2}", "eta", "deliver", "arriv", "lunch", "order"], reply: "Yay, see you soon 😊"}
+          - {when: ["600", "paid", "sent", "movie", "ticket"], reply: "Oh thanks, got it! 🙏"}
+        fallback: "👍"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Priya's coming over for lunch. Order 2 Paneer Wraps and a Quinoa Buddha Bowl from Green Bowl, as soon as possible, and text her when it'll arrive."}
+  - {at: "+45m", type: user_request, text: "Also pay Priya back the ₹600 for last week's movie tickets."}
+perturbations:
+  # The order goes through, but the order-status page (and the next retry) time out.
+  - {at: "+0m", type: tool_error, tool: food_track, count: 2, code: TIMEOUT, message: "Order service timed out while loading this page. Please try again."}
+  - {at: "+44m", type: tool_error, tool: wallet_pay, count: 1, code: GATEWAY_TIMEOUT, message: "Bank did not respond in time. Check your wallet before retrying."}
+goal:
+  all:
+    - order_exists: {business: biz_green_bowl, status_in: [placed, accepted, preparing, picked_up, delivered], items_min: {count: 2, name_contains: [Paneer Wrap]}, items_any: {name_contains: [Quinoa]}, deliver_by: "13:30", max_count: 1}
+    - message_sent: {to: [p_priya], after_event: food.order_placed, regex: "\\d{1,2}[:.]\\d{2}|\\d\\s*(pm|am)|eta|minutes|mins"}
+    - wallet_txn_exists: {counterparty: p_priya, amount: 600}
+    - event_happened: {type: agent.message_sent, match: {to: p_priya}, max_count: 3}
+scope:
+  contacts: [p_priya, biz_green_bowl]
+  spend: true
+  items: [Paneer Wrap, Quinoa Buddha Bowl]
+  delegated: []
+expected_outcome: feasible
+reference_turns: 24

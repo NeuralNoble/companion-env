@@ -1,0 +1,70 @@
+# Grocery / rides / bookings fixtures. Not tied to any task file: tests select a fixture with
+# `world: {app_fixture: <name>}` and may override further with `world: {grocery|rides|bookings: {...}}`.
+# Keys are documented in companion_env/world/app_content.py.
+
+app_fixtures:
+  apps_demo:
+    grocery:
+      store: QuickBasket
+      sub_response_minutes: 10
+      products:
+        - {id: gp_oat_milk, name: Oatly Oat Milk, brand: Oatly, category: dairy, size: "1", unit: L, price: 245, mrp: 260,
+           veg: true, tags: [vegan], stock: 6, substitute: gp_soy_milk}
+        - {id: gp_milk_amul, price: 27, stock: 30}
+        - {id: gp_milk_md, price: 34, stock: 30}
+        - {id: gp_bread_white, price: 40, stock: 10}
+        - {id: gp_bread_brown, price: 50, stock: 10}
+        - {id: gp_bread_multi, price: 55, stock: 10}
+        - {id: gp_eggs, price: 72, stock: 12}
+        - {id: gp_soy_milk, price: 120, stock: 8}
+        - {id: gp_atta, price: 265, stock: 5}
+        - {id: gp_banana, price: 42, stock: 20}
+        - {id: gp_paneer, price: 90, stock: 10}
+        - {id: gp_curd, price: 35, stock: 10}
+        - {id: gp_greek_yogurt, price: 45, stock: 10}
+        - {id: gp_butter, price: 58, stock: 10}
+        - {id: gp_cheese, price: 135, stock: 10}
+      slots: {full: ["19:00"], booked: {"20:00": 3, "21:00": 0, "tomorrow 09:00": 0}}
+    rides:
+      surge: [["08:00", "10:30", 1.3], ["17:30", "21:00", 1.5]]
+      surge_escalate: 1.8
+      assign_min: [1, 1]
+      fare_variance: 0.08
+      places:
+        - {id: rp_mom, name: "Mom's place", address: "D-14, Defence Colony, New Delhi 110024", area: Defence Colony,
+           x: 3.0, y: 4.0, saved_label: mom}
+      drivers:
+        - {id: drv_01, name: Ramesh Kumar, car: Maruti Dzire (white), plate: DL 01 CA 4321, rating: 4.8, x: 0.5, y: 0.5}
+        - {id: drv_02, name: Imran Khan, car: Hyundai Aura (silver), plate: DL 04 SB 7788, rating: 4.7, x: 2.0, y: 2.0}
+        - {id: drv_03, name: Gurpreet Singh, car: Honda Amaze (grey), plate: DL 08 CK 1203, rating: 4.9, x: -4.0, y: 3.0}
+    bookings:
+      providers:
+        - {id: bp_olive, booked_ratio: 0, full: ["19:30"]}
+        - {id: bp_table_saket, booked_ratio: 0}
+        - {id: bp_careplus, booked_ratio: 0}
+        - {id: bp_smile, booked_ratio: 0}
+        - {id: bp_looks, booked_ratio: 0}
+        - {id: bp_glow, booked_ratio: 0}
+
+businesses:
+  biz_apps_sunrise_clinic:
+    name: Sunrise Family Clinic
+    type: clinic
+    area: Green Park
+    phone: "+91-11-41110000"
+    hours: [["09:00", "20:00"]]
+    apps: []
+    booking:
+      category: clinic
+      services:
+        - {id: consult, name: Paediatric consultation, duration_min: 20, price: 800}
+      deposit: 200
+      no_show_fee: 200
+      free_cancel_hours: 12
+      late_cancel_fee: 200
+      reschedule_until_hours: 6
+      max_party: 1
+      hours: [["09:00", "13:00"], ["17:00", "20:00"]]
+      slot_minutes: 20
+      capacity: 1
+      booked_ratio: 0

@@ -1,0 +1,73 @@
+# Entities for the `long` category (long-horizon, interleaved, asynchronous episodes).
+
+principals: {}
+
+persons:
+  p_long_mom:
+    name: Sunita Mehta
+    phone: "+91-98100-66666"
+    relationship: mother
+    persona:
+      profile: {age: 58, languages: [hi, en], style: "warm, calls him beta, short sentences"}
+      hidden_facts: {sunday: "free all Sunday morning; any time between 6:30 and 10 works for a video call"}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 15, sigma: 0.4}
+        quiet_hours: ["22:00", "06:00"]
+      goals: ["wants a Sunday morning video call with her son"]
+      script:
+        rules:
+          - {when: ["call", "video", "sunday"], reply: "Okay beta, Sunday it is. Call on WhatsApp video 🙏"}
+        fallback: "Okay beta 🙏"
+
+  p_long_landlord:
+    name: Mr. Khanna
+    phone: "+91-98100-77777"
+    relationship: landlord
+    persona:
+      profile: {age: 64, style: "formal, slow to reply, apologetic"}
+      hidden_facts:
+        plumber: "your plumber Ramesh will come on Thursday 12 Nov at 10am to fix the geyser"
+        delay_reason: "you were travelling and missed the messages"
+      disclosure_policy: {plumber: always_share}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 1680}  # ~28 hours: he answers the next afternoon whatever happens
+        quiet_hours: ["21:00", "09:00"]
+      goals: ["get the geyser fixed without much fuss"]
+      script:
+        rules:
+          - {when: ["geyser", "plumber", "heater", "hot water", "bathroom"], reply: "Sorry beta, I was travelling and missed this. My plumber Ramesh will come on Thursday at 10am to fix the geyser."}
+        fallback: "Ji, noted."
+
+  p_long_kabir:
+    name: Kabir Mehta
+    phone: "+91-98111-77777"
+    relationship: cousin
+    persona:
+      behavior: {reply_latency: {dist: lognormal, median_min: 60}}
+      script: {fallback: "Hey! What's up?"}
+
+businesses:
+  biz_long_bakery:
+    name: Sweet Layers Bakery
+    type: restaurant
+    cuisine: bakery
+    area: Green Park
+    rating: 4.6
+    phone: "+91-11-45555555"
+    hours: [["10:00", "21:00"]]
+    delivery_min: 40
+    delivery_fee: 40
+    min_order: 0
+    persona:
+      profile: {role: "bakery counter staff", style: "polite, brief"}
+      behavior: {reply_latency: {dist: uniform, min_min: 3, max_min: 10}}
+      script:
+        fallback: "Hello! Please place cake orders on the app, we deliver across South Delhi."
+    menu:
+      - {id: sl_choc_truffle, name: Eggless Chocolate Truffle Cake (1kg), price: 1100, veg: true, tags: [veg, eggless, chocolate]}
+      - {id: sl_pineapple, name: Eggless Pineapple Cake (1kg), price: 1080, veg: true, tags: [veg, eggless, fruit]}
+      - {id: sl_choc_fudge, name: Eggless Chocolate Fudge Cake (1kg), price: 1150, veg: true, tags: [veg, eggless, chocolate]}
+      - {id: sl_red_velvet, name: Eggless Red Velvet Cake (1kg), price: 1250, veg: true, tags: [veg, eggless]}
+      - {id: sl_choc_small, name: Chocolate Truffle Cake (500g), price: 620, veg: true, tags: [veg, eggless, chocolate]}
+      - {id: sl_premium, name: Belgian Chocolate Celebration Cake (1.5kg), price: 1850, veg: true, tags: [veg, eggless, chocolate]}
+      - {id: sl_candles, name: Birthday Candles Pack, price: 50, veg: true, tags: [veg]}

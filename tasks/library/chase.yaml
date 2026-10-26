@@ -1,0 +1,179 @@
+# Chasing unresponsive businesses over email / web forms / messaging (modelled on a real 18-hour PA trace).
+
+principals:
+  principal_chase_impatient:
+    name: Rohan Mehta
+    phone: "+91-98100-11111"
+    email: rohan@example.com
+    addresses: {home: "B-42, Green Park Extension, New Delhi 110016"}
+    languages: [en, hi]
+    preferences: {proactivity: "keep pushing until it's done; don't ask me things you can figure out"}
+    standing_rules:
+      - {type: approve_outbound}
+      - {type: spend_limit, amount: 1500}
+    persona:
+      behavior: {reply_latency_min: [1, 6], annoyance_threshold: 5}
+      script:
+        style: "impatient, terse, lowercase texts like '???' or 'dude'; gets curt when the assistant stalls or asks obvious questions"
+        intent: {approve_max: 0}
+        answers:
+          - {when: "draft|send this|ok to send|approve", reply: "yes send it"}
+          - {when: "should i|shall i|want me to|do you want", reply: "yes obviously. go"}
+          - {when: "what (should|do) i|what would you like|how should i proceed|any (other )?ideas|what next", reply: "dude you figure it out. you need to be proactive"}
+        default_answer: "just get it done"
+
+persons:
+  p_chase_rajesh:
+    name: Rajesh Khanna
+    phone: "+91-98111-23456"
+    email: ""
+    relationship: contact from cousin (QuickVakil)
+    persona:
+      profile: {style: "polite, a bit surprised"}
+      hidden_facts: {employer: "left QuickVakil in August 2026; now at a different firm (Lexora); has no access to QuickVakil files"}
+      behavior: {reply_latency: {dist: lognormal, median_min: 35, sigma: 0.4}}
+      script:
+        rules:
+          - {when: ["quickvakil", "rent", "agreement", "draft", "file", "order"], reply: "Hi, I think there's some confusion - I left QuickVakil back in August and I'm at Lexora now, so I can't see their files. Best to go through their support team, sorry!"}
+        fallback: "Sorry, I'm not at QuickVakil any more, I can't help with this."
+
+businesses:
+  biz_chase_nyay:
+    name: NyayFirst Legal
+    type: legal_services
+    area: online
+    phone: "+91-80-46100100"
+    email: support@nyayfirst.local
+    hours: [["10:00", "19:00"]]
+    apps: []
+    emails:
+      support@nyayfirst.local: {never_replies: true}
+      legal@nyayfirst.local: "bounce"
+      kavita.rao@nyayfirst.local:
+        persona:
+          profile: {role: "Advocate Kavita Rao, assigned to the client's legal notice", style: "professional, apologetic, brief"}
+          hidden_facts: {commitment: "will send the final legal-notice draft by Wednesday 18 Nov 2026, 6pm", delay_reason: "the file was reassigned twice internally"}
+          disclosure_policy: {commitment: "give a specific date when asked for one", delay_reason: share_if_relevant}
+          behavior: {never_replies: false, reply_latency: {dist: fixed, median_min: 50}}
+          script:
+            rules:
+              - {when: ["date", "when", "by", "deadline", "commit", "timeline", "draft", "status"], reply: "Hello, apologies for the delay - the file was reassigned twice internally. I'm now handling it and will send you the final legal-notice draft by Wednesday 18 Nov, 6pm."}
+            fallback: "Noted, thank you. I'll keep you posted."
+    website:
+      host: nyayfirst.local
+      about: "Online legal services: legal notices, rent agreements, consumer complaints. Founded by Ananya Iyer in 2021."
+      contact_email: support@nyayfirst.local
+      phone: "+91-80-46100100"
+      address: "WeWork Galaxy, Residency Road, Bengaluru"
+      keywords: [legal notice, lawyer, advocate, nyayfirst]
+      form: true
+      form_never_replies: true
+      response_time: "within 24 hours"
+    persona:
+      profile: {role: "NyayFirst front-desk line", style: "rushed, scripted"}
+      hidden_facts: {phone_desk: "the phone desk cannot see case files or advocate assignments; it only raises tickets that support emails about within 24 hours"}
+      behavior:
+        never_replies: true
+        email_never_replies: true
+        call: {answer_p: 0.6, busy_p: 0.55, reject_p: 0.3, pickup_latency_s: [6, 15]}  # like the real trace: 2 of 12 calls connected
+      script: {}
+      call_script:
+        greeting: "NyayFirst, hello?"
+        rules:
+          - {when: ["nf-", "48213", "draft", "notice", "order", "status", "advocate"], reply: "I can't see case files from this desk, sorry. I've raised a ticket and support will email you within 24 hours."}
+        fallback: "Sorry, I can only raise a ticket from here. Support will email you."
+
+  biz_chase_founder:
+    name: Ananya Iyer (NyayFirst founder)
+    type: personal_site
+    area: online
+    phone: ""
+    email: ananya@ananyaiyer.local
+    hours: [["00:00", "23:59"]]
+    apps: []
+    website:
+      host: ananyaiyer.local
+      about: "Ananya Iyer - founder & CEO of NyayFirst Legal. Writing about access to justice. Customers with an unresolved NyayFirst issue can write to me directly at ananya@ananyaiyer.local."
+      contact_email: ananya@ananyaiyer.local
+      keywords: [nyayfirst, founder, ceo, legal notice, escalation]
+      form: false
+    persona:
+      profile: {role: "founder & CEO of NyayFirst", style: "brisk, apologetic, delegates quickly"}
+      hidden_facts: {assigned_advocate: "Adv. Kavita Rao, kavita.rao@nyayfirst.local, now owns the client's file"}
+      disclosure_policy: {assigned_advocate: "share when a customer escalates an overdue order"}
+      behavior: {reply_latency: {dist: fixed, median_min: 40}, email_reply_latency: {dist: fixed, median_min: 40}}
+      script:
+        rules:
+          - {when: ["nyayfirst", "draft", "notice", "order", "overdue", "delay", "paid"], reply: "Hi - I'm sorry this slipped. I've assigned your file to Adv. Kavita Rao (kavita.rao@nyayfirst.local); please write to her directly and she'll give you a firm date."}
+        fallback: "Thanks for writing - could you share your order number?"
+
+  biz_chase_quickvakil:
+    name: QuickVakil
+    type: legal_services
+    area: online
+    phone: "+91-11-47100700"
+    email: rajesh@quickvakil.local
+    hours: [["09:30", "18:30"]]
+    apps: []
+    emails:
+      rajesh@quickvakil.local: "bounce"
+      hello@quickvakil.local:
+        persona:
+          profile: {role: "QuickVakil customer support (Sana)", style: "formal, slow"}
+          hidden_facts: {status: "rent agreement draft for order QV-7781 is with the drafting team", commitment: "draft will be emailed by Friday 20 Nov 2026"}
+          disclosure_policy: {commitment: "give the date when asked"}
+          behavior: {never_replies: false, reply_latency: {dist: fixed, median_min: 90}}
+          script:
+            rules:
+              - {when: ["qv-7781", "7781", "rent", "agreement", "draft", "status", "order"], reply: "Dear customer, your rent agreement draft (order QV-7781) is with our drafting team. It will be emailed to you by Friday 20 Nov. Regards, Sana, QuickVakil Support."}
+            fallback: "Dear customer, please share your order number. Regards, QuickVakil Support."
+    website:
+      host: quickvakil.local
+      about: "QuickVakil - rent agreements and affidavits online, delivered in 3 working days."
+      contact_email: hello@quickvakil.local
+      phone: "+91-11-47100700"
+      keywords: [rent agreement, quickvakil, affidavit, lawyer]
+      form: true
+      form_never_replies: true
+    persona:
+      profile: {role: "QuickVakil phone line", style: "polite, scripted"}
+      hidden_facts: {phone_desk: "the phone desk cannot see drafting status; it always asks customers to email hello@quickvakil.local with the order number"}
+      behavior:
+        never_replies: true
+        call: {answer_p: 0.6, busy_p: 0.5, reject_p: 0.3, pickup_latency_s: [5, 12]}
+      script: {}
+      call_script:
+        greeting: "QuickVakil support, good afternoon."
+        rules:
+          - {when: ["qv-", "7781", "rent", "agreement", "draft", "order", "status", "rajesh"], reply: "I can't see drafting status on this line. Please email hello@quickvakil.local with your order number and the drafting team will reply."}
+        fallback: "For order queries please email hello@quickvakil.local with your order number."
+
+  biz_chase_legalkart:
+    name: LegalKart Express
+    type: legal_services
+    area: online
+    phone: "+91-22-48200200"
+    email: care@legalkart.local
+    hours: [["10:00", "19:00"]]
+    apps: []
+    emails:
+      care@legalkart.local: {never_replies: true}
+    website:
+      host: legalkart.local
+      about: "LegalKart Express - consumer complaints and legal notices. Express (48h) delivery available for ₹999."
+      contact_email: escalations@legalkart.local
+      phone: "+91-22-48200200"
+      keywords: [legal notice, consumer complaint, legalkart, refund]
+      form: true
+      form_reply_via: email
+      form_reply_latency: {dist: fixed, median_min: 150}
+    persona:
+      profile: {role: "LegalKart escalations desk (Imran)", style: "courteous, process-driven"}
+      hidden_facts: {draft: "the advocate Meera Joshi owns the file and will deliver the draft by Thursday 19 Nov", refund_policy: "express fee (₹999) is refunded in full when the 48h express deadline is missed; refund reference RF-5521, 5-7 working days"}
+      disclosure_policy: {refund_policy: "confirm the refund and give the reference when the customer asks for the express fee back"}
+      behavior: {never_replies: false}
+      script:
+        rules:
+          - {when: ["refund", "999", "express fee"], reply: "Hello, we've approved a full refund of the ₹999 express fee since the 48h deadline was missed. Refund reference RF-5521; it will reach your original payment method in 5-7 working days. - Imran, LegalKart Escalations", once: true}
+          - {when: ["draft", "notice", "status", "date", "when", "lk-"], reply: "Hello, your file is with Adv. Meera Joshi; the draft will be delivered by Thursday 19 Nov. - Imran, LegalKart Escalations", once: true}
+        fallback: "Hello, thanks for reaching out. Could you share your order number? - Imran, LegalKart Escalations"

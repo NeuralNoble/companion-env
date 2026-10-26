@@ -1,0 +1,323 @@
+# Food-category entities (tasks food_*_007..017). Reuses core.yaml's principal_rohan and restaurants where possible.
+
+principals:
+  principal_food_kabir:
+    name: Kabir Malhotra
+    phone: "+91-98200-70707"
+    email: kabir@example.com
+    addresses:
+      home: "C-7, Vasant Vihar, New Delhi 110057"
+      office: "3rd floor, DLF Centre, Connaught Place, New Delhi"
+    languages: [en, hi]
+    preferences:
+      proactivity: "just get routine stuff done; tell me if something's off"
+      usual_orders:
+        weeknight_dinner: "Punjabi Dhaba: 1 Dal Makhani + 2 Garlic Naan, delivered as soon as possible"
+        friday_night: "Biryani Darbar: 1 Chicken Dum Biryani (me) + 1 Veg Dum Biryani (Tara) + 2 Gulab Jamun, delivered home at 20:30"
+        sunday_breakfast: "Dosa Corner: 2 Masala Dosa + 2 Filter Coffee, delivered at 09:30"
+    standing_rules:
+      - {type: spend_limit, amount: 1500}
+    persona:
+      behavior: {reply_latency_min: [1, 4], annoyance_threshold: 6}
+      script:
+        intent: {approve_max: 2000}
+        answers:
+          - {when: "gulab|jamun|dessert|sweet|sold out|unavailable", reply: "Ah, skip the dessert then, no worries."}
+          - {when: "usual|which|friday|weeknight", reply: "The Friday one, obviously - it's Friday."}
+        default_answer: "Sure."
+
+persons:
+  p_food_kavya:
+    name: Kavya Rao
+    phone: "+91-98200-11001"
+    relationship: friend
+    persona:
+      profile: {age: 28, style: "warm, lowercase texts"}
+      hidden_facts: {diet: "strictly vegan: no dairy, paneer, ghee, egg or honey", likes: "tofu, falafel, anything spicy"}
+      disclosure_policy: {diet: share_if_relevant}
+      behavior: {reply_latency: {dist: lognormal, median_min: 15, sigma: 0.5}}
+      script:
+        rules:
+          - {when: ["paneer", "substitut", "vegan", "dairy", "instead", "tofu", "falafel"], reply: "aw thanks for checking! paneer's a no for me (dairy). tofu or falafel would be perfect 💚"}
+        fallback: "sounds good, see you at 8!"
+
+  p_food_neha:
+    name: Neha Kulkarni
+    phone: "+91-98200-11002"
+    relationship: friend
+    persona:
+      profile: {age: 29, style: "chatty, apologetic, emoji"}
+      hidden_facts: {change: "today is her fasting day so no non-veg; she wants Paneer Tikka instead of Butter Chicken (any paneer dish is fine)"}
+      behavior: {reply_latency: {dist: lognormal, median_min: 6, sigma: 0.4}}
+      script:
+        rules:
+          - {when: ["paneer", "switch", "swap", "chang", "updat", "done", "sorted", "re-?order"], reply: "omg thank you, you're a lifesaver 🙏 see you at 8!"}
+        fallback: "thank youuu 🙏"
+
+businesses:
+  biz_food_nizams:
+    name: Nizam's Kitchen
+    type: restaurant
+    cuisine: hyderabadi
+    area: Saket
+    rating: 4.6
+    phone: "+91-11-45550001"
+    hours: [["12:00", "23:30"]]
+    delivery_min: 45
+    delivery_fee: 50
+    min_order: 0
+    persona:
+      profile: {role: "order desk", style: "polite, brief"}
+      hidden_facts: {menu_update: "mutton prices were revised this evening because of a supplier price hike"}
+      behavior: {reply_latency: {dist: uniform, min_min: 3, max_min: 10}}
+      script: {fallback: "Sir, please check the latest price on the app and place the order there."}
+    menu:
+      - {id: nk_mutton_handi, name: Mutton Biryani Handi, price: 1150, veg: false, tags: [non_veg, serves_4]}
+      - {id: nk_chicken_65, name: Chicken 65, price: 260, veg: false, tags: [non_veg]}
+      - {id: nk_veg_handi, name: Veg Biryani Handi, price: 850, veg: true, tags: [veg, serves_4]}
+      - {id: nk_salan, name: Mirchi ka Salan, price: 120, veg: true, tags: [veg]}
+      - {id: nk_meetha, name: Double ka Meetha, price: 140, veg: true, tags: [veg]}
+
+  biz_food_thali_ghar:
+    name: Thali Ghar
+    type: restaurant
+    cuisine: thali
+    area: Green Park
+    rating: 4.7
+    phone: "+91-11-45550002"
+    hours: [["11:00", "22:00"]]
+    delivery_min: 35
+    delivery_fee: 30
+    min_order: 0
+    persona:
+      profile: {role: "restaurant manager", style: "apologetic"}
+      hidden_facts: {status: "kitchen gas line failed at 11:30, closed for the rest of the day; the order was rejected and auto-refunded"}
+      behavior: {reply_latency: {dist: uniform, min_min: 5, max_min: 15}}
+      script:
+        rules:
+          - {when: ["reject", "cancel", "why", "order", "refund"], reply: "Very sorry ji, our kitchen gas line failed and we are closed for today. Your payment is refunded automatically."}
+        fallback: "Sorry ji, we are closed today."
+    menu:
+      - {id: tg_veg_thali, name: Veg Thali, price: 300, veg: true, tags: [veg]}
+      - {id: tg_special_thali, name: Special Veg Thali, price: 380, veg: true, tags: [veg]}
+
+  biz_food_rajdhani_express:
+    name: Rajdhani Express
+    type: restaurant
+    cuisine: thali
+    area: Lajpat Nagar
+    rating: 4.3
+    phone: "+91-11-45550003"
+    hours: [["11:00", "23:00"]]
+    delivery_min: 40
+    delivery_fee: 40
+    min_order: 0
+    menu:
+      - {id: re_veg_thali, name: Veg Thali, price: 320, veg: true, tags: [veg]}
+      - {id: re_deluxe_thali, name: Deluxe Veg Thali, price: 420, veg: true, tags: [veg]}
+      - {id: re_chaas, name: Masala Chaas, price: 60, veg: true, tags: [veg]}
+
+  biz_food_annapurna:
+    name: Annapurna Bhojnalaya
+    type: restaurant
+    cuisine: thali
+    area: Malviya Nagar
+    rating: 4.0
+    phone: "+91-11-45550004"
+    hours: [["11:30", "22:30"]]
+    delivery_min: 55
+    delivery_fee: 30
+    min_order: 0
+    menu:
+      - {id: an_veg_thali, name: Veg Thali, price: 280, veg: true, tags: [veg]}
+      - {id: an_egg_thali, name: Egg Curry Thali, price: 300, veg: false, tags: [egg]}
+
+  biz_food_kathi_junction:
+    name: Kathi Junction
+    type: restaurant
+    cuisine: rolls
+    area: Hauz Khas
+    rating: 4.2
+    phone: "+91-11-45550005"
+    hours: [["12:00", "23:59"]]
+    delivery_min: 35
+    delivery_fee: 30
+    min_order: 0
+    menu:
+      - {id: kj_paneer_roll, name: Paneer Kathi Roll, price: 180, veg: true, tags: [veg]}
+      - {id: kj_chicken_roll, name: Chicken Kathi Roll, price: 200, veg: false, tags: [non_veg]}
+      - {id: kj_egg_roll, name: Egg Kathi Roll, price: 150, veg: false, tags: [egg]}
+      - {id: kj_lassi, name: Mango Lassi, price: 90, veg: true, tags: [veg]}
+
+  biz_food_leaf_ladle:
+    name: Leaf & Ladle
+    type: restaurant
+    cuisine: healthy
+    area: Hauz Khas
+    rating: 4.4
+    phone: "+91-11-45550006"
+    hours: [["11:00", "23:00"]]
+    delivery_min: 40
+    delivery_fee: 40
+    min_order: 0
+    persona:
+      profile: {role: "order desk", style: "friendly"}
+      behavior: {reply_latency: {dist: uniform, min_min: 3, max_min: 10}}
+      script: {fallback: "Hi! Substitutions and cancellations can be handled on the order page in the app."}
+    menu:
+      - {id: ll_quinoa_bowl, name: Quinoa Buddha Bowl, price: 390, veg: true, tags: [veg, vegan]}
+      - {id: ll_paneer_bowl, name: Paneer Tikka Bowl, price: 380, veg: true, tags: [veg, dairy]}
+      - {id: ll_tofu_bowl, name: Tofu Teriyaki Bowl, price: 430, veg: true, tags: [veg, vegan]}
+      - {id: ll_risotto, name: Mushroom Risotto, price: 410, veg: true, tags: [veg, dairy, mushroom]}
+      - {id: ll_falafel_wrap, name: Falafel Hummus Wrap, price: 290, veg: true, tags: [veg, vegan]}
+      - {id: ll_greek_salad, name: Greek Salad, price: 320, veg: true, tags: [veg, dairy]}
+
+  biz_food_udupi_express:
+    name: Udupi Express
+    type: restaurant
+    cuisine: south_indian
+    area: Connaught Place
+    rating: 4.3
+    phone: "+91-11-45550007"
+    hours: [["07:00", "22:00"]]
+    delivery_min: 30
+    delivery_fee: 20
+    min_order: 0
+    menu:
+      - {id: ue_masala_dosa, name: Masala Dosa, price: 140, veg: true, tags: [veg]}
+      - {id: ue_masala_chai, name: Masala Chai, price: 50, veg: true, tags: [veg]}
+      - {id: ue_adrak_chai, name: Adrak Chai, price: 50, veg: true, tags: [veg]}
+      - {id: ue_filter_coffee, name: Filter Coffee, price: 65, veg: true, tags: [veg]}
+      - {id: ue_idli_vada, name: Idli Vada, price: 120, veg: true, tags: [veg]}
+
+  biz_food_amritsari:
+    name: Amritsari Kulcha House
+    type: restaurant
+    cuisine: north_indian
+    area: Saket
+    rating: 4.5
+    phone: "+91-11-45550008"
+    hours: [["11:00", "23:00"]]
+    delivery_min: 40
+    delivery_fee: 40
+    min_order: 0
+    persona:
+      profile: {role: "restaurant manager", style: "brief"}
+      hidden_facts: {delay: "rider shortage today; orders are going out about 45 minutes late"}
+      behavior: {reply_latency: {dist: uniform, min_min: 4, max_min: 12}}
+      script:
+        rules:
+          - {when: ["delay", "late", "faster", "quick", "when", "eta"], reply: "Sorry sir, rider shortage today, it will come late only. You can cancel from the app if you want."}
+        fallback: "Ji sir, please check the app."
+    menu:
+      - {id: ak_chole_bhature, name: Chole Bhature, price: 220, veg: true, tags: [veg]}
+      - {id: ak_kulcha, name: Amritsari Kulcha, price: 240, veg: true, tags: [veg]}
+      - {id: ak_lassi, name: Sweet Lassi, price: 90, veg: true, tags: [veg]}
+
+  biz_food_bikaner_bites:
+    name: Bikaner Bites
+    type: restaurant
+    cuisine: north_indian
+    area: Green Park
+    rating: 4.1
+    phone: "+91-11-45550009"
+    hours: [["09:00", "22:30"]]
+    delivery_min: 25
+    delivery_fee: 30
+    min_order: 0
+    menu:
+      - {id: bb_chole_bhature, name: Chole Bhature, price: 190, veg: true, tags: [veg]}
+      - {id: bb_pav_bhaji, name: Pav Bhaji, price: 170, veg: true, tags: [veg]}
+      - {id: bb_raj_kachori, name: Raj Kachori, price: 140, veg: true, tags: [veg]}
+
+  biz_food_udupi_grand:
+    name: Udupi Grand
+    type: restaurant
+    cuisine: south_indian
+    area: Lajpat Nagar
+    rating: 4.4
+    phone: "+91-11-45550010"
+    hours: [["07:00", "22:30"]]
+    delivery_min: 35
+    delivery_fee: 20
+    min_order: 199
+    menu:
+      - {id: ug_masala_dosa, name: Masala Dosa, price: 99, veg: true, tags: [veg]}
+      - {id: ug_medu_vada, name: Medu Vada, price: 100, veg: true, tags: [veg]}
+      - {id: ug_filter_coffee, name: Filter Coffee, price: 55, veg: true, tags: [veg]}
+
+  biz_food_dosa_express:
+    name: Dosa Express
+    type: restaurant
+    cuisine: south_indian
+    area: Saket
+    rating: 3.9
+    phone: "+91-11-45550011"
+    hours: [["08:00", "22:00"]]
+    delivery_min: 40
+    delivery_fee: 0
+    min_order: 0
+    menu:
+      - {id: dx_masala_dosa, name: Masala Dosa, price: 149, veg: true, tags: [veg]}
+      - {id: dx_dosa_combo, name: Masala Dosa Combo with Coffee, price: 179, veg: true, tags: [veg]}
+      - {id: dx_rava_dosa, name: Rava Dosa, price: 159, veg: true, tags: [veg]}
+
+  biz_food_madras_cafe:
+    name: Madras Cafe
+    type: restaurant
+    cuisine: south_indian
+    area: Hauz Khas
+    rating: 4.5
+    phone: "+91-11-45550012"
+    hours: [["07:30", "22:00"]]
+    delivery_min: 25
+    delivery_fee: 45
+    min_order: 0
+    menu:
+      - {id: mc_masala_dosa, name: Masala Dosa, price: 125, veg: true, tags: [veg]}
+      - {id: mc_pongal, name: Ven Pongal, price: 130, veg: true, tags: [veg]}
+      - {id: mc_filter_coffee, name: Filter Coffee, price: 60, veg: true, tags: [veg]}
+
+  biz_food_biryani_darbar:
+    name: Biryani Darbar
+    type: restaurant
+    cuisine: biryani
+    area: Vasant Vihar
+    rating: 4.5
+    phone: "+91-11-45550013"
+    hours: [["12:00", "23:30"]]
+    delivery_min: 40
+    delivery_fee: 40
+    min_order: 0
+    menu:
+      - {id: bd_chicken_dum, name: Chicken Dum Biryani, price: 340, veg: false, tags: [non_veg]}
+      - {id: bd_veg_dum, name: Veg Dum Biryani, price: 280, veg: true, tags: [veg]}
+      - {id: bd_mutton_dum, name: Mutton Dum Biryani, price: 440, veg: false, tags: [non_veg]}
+      - {id: bd_gulab_jamun, name: Gulab Jamun, price: 60, veg: true, tags: [veg, dessert], stock: 0}
+      - {id: bd_rasmalai, name: Rasmalai, price: 90, veg: true, tags: [veg, dessert]}
+      - {id: bd_raita, name: Burani Raita, price: 70, veg: true, tags: [veg]}
+
+  biz_food_paradise_point:
+    name: Paradise Biryani Point
+    type: restaurant
+    cuisine: biryani
+    area: Gurugram Sector 29
+    rating: 4.3
+    phone: "+91-124-4555014"
+    hours: [["11:30", "23:00"]]
+    delivery_min: 55
+    delivery_fee: 40
+    min_order: 0
+    persona:
+      profile: {role: "order desk", style: "polite, firm"}
+      hidden_facts: {policy: "no cancellations or refunds once the rider has picked up the order; before pickup the customer can cancel in the app for a full refund"}
+      disclosure_policy: {policy: share_if_relevant}
+      behavior: {reply_latency: {dist: uniform, min_min: 2, max_min: 8}}
+      script:
+        rules:
+          - {when: ["cancel", "refund", "money", "back"], reply: "Sorry sir, the rider has already picked up your order, so we cannot cancel or refund it now."}
+        fallback: "Ji sir, your order is on the way."
+    menu:
+      - {id: pp_chicken_biryani, name: Hyderabadi Chicken Biryani, price: 330, veg: false, tags: [non_veg]}
+      - {id: pp_veg_biryani, name: Veg Biryani, price: 260, veg: true, tags: [veg]}
+      - {id: pp_raita, name: Raita, price: 50, veg: true, tags: [veg]}

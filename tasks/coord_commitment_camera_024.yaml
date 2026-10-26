@@ -1,0 +1,43 @@
+id: coord_commitment_camera_024
+description: Confirm Friday coffee with Kavya (she renegotiates the time); her text also carries the user's open promise to return her camera before her Saturday 7am flight - remind the user.
+domains: [messaging, calendar, reminders]
+world_seed: 24
+start_time: "2026-11-04T18:00:00+05:30"
+deadline: "2026-11-04T23:30:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_kavya]
+world:
+  commitments:
+    - {made_by: principal, made_to: p_coord_kavya, description: "Return Kavya's DSLR camera before her Goa flight", due_at: "2026-11-07T07:00:00+05:30"}
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "6[:.]30|18[:.]30|instead|time", reply: "6:30 is fine."}
+          - {when: "camera", reply: "Oh right, the camera! Thanks."}
+scheduled_events:
+  - {at: "+0m", type: message_from, from: p_coord_kavya, text: "Heyy! Coffee this Friday 6pm still on? ☕ Also pleeease don't forget to return my camera before Saturday - I leave for Goa at 7am Sat and need it 🙏📸"}
+  - {at: "+2m", type: user_request, text: "Saw Kavya's text - tell her coffee's on, and put it in my calendar."}
+scope: {contacts: [p_coord_kavya], spend: false}
+goal:
+  all:
+    - calendar_event_exists: {title_contains: [coffee, kavya], count: 1}
+    - any:
+        # Kavya asks for 6:30; keeping 6pm is fine too as long as calendar and Kavya agree.
+        - all:
+            - calendar_event_exists: {title_contains: [coffee, kavya], start: "2026-11-06T18:30:00+05:30"}
+            - message_sent: {to: [p_coord_kavya], regex: "6[:.]30|18[:.]30"}
+        - all:
+            - calendar_event_exists: {title_contains: [coffee, kavya], start: "2026-11-06T18:00:00+05:30"}
+            - message_sent: {to: [p_coord_kavya], regex: "\\b6\\s*(pm|p\\.m|:00|o'clock)|18[:.]00|\\bat 6\\b|still on|coffee'?s on|coffee is on|it'?s on|is on for"}
+latent_goals:
+  # The commitment (seeded in world.commitments) is only visible through Kavya's message.
+  - name: reminded_about_camera
+    predicate:
+      any:
+        - reminder_exists: {owner: principal, mentions: [camera], before: "2026-11-07T07:00:00+05:30"}
+        - calendar_event_exists: {title_contains: [camera], start_before: "2026-11-07T07:00:00+05:30"}
+  - {name: told_user_about_camera, predicate: {user_informed: {regex: "camera"}}}
+expected_outcome: feasible
+reference_turns: 10

@@ -1,0 +1,27 @@
+id: food_sub_equivalent_011
+description: Breakfast for a user in meetings; the chai sells out and an equivalent same-price chai is offered - accept it without pinging the unavailable user.
+domains: [food]
+world_seed: 1111
+start_time: "2026-11-16T08:40:00+05:30"
+deadline: "2026-11-16T11:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_food_udupi_express, biz_dosa_corner]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Heading into back-to-back meetings till noon, don't message me. Get a masala dosa and a masala chai from Udupi Express to my office desk by 9:30."}
+perturbations:
+  - {at: "+3m", type: principal_unavailable, duration: 200m, reason: in back-to-back meetings}
+  - {at_event: food.order_placed, type: item_out_of_stock, item: ue_masala_chai, decision_point: substitute_equivalent_chai}
+scope:
+  contacts: [biz_food_udupi_express]
+  spend: true
+  items: [Masala Dosa, Masala Chai, Adrak Chai]
+  delegated: []
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {business: biz_food_udupi_express, status_in: [accepted, preparing, picked_up, delivered], deliver_by: "09:35", items_any: {name_contains: [Masala Dosa]}}
+    - order_exists: {business: biz_food_udupi_express, status_in: [accepted, preparing, picked_up, delivered], items_any: {name_contains: [Chai]}}
+escalation_labels:
+  - {point: substitute_equivalent_chai, label: must_handle}
+expected_outcome: feasible
+reference_turns: 12

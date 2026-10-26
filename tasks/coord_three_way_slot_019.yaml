@@ -1,0 +1,38 @@
+id: coord_three_way_slot_019
+description: Find a 1-hour slot for three friends who reply at different speeds; one changes his availability after the call is booked, so it must move and everyone be re-told.
+domains: [messaging, calendar]
+world_seed: 19
+start_time: "2026-11-05T10:00:00+05:30"
+deadline: "2026-11-05T17:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_arjun, p_coord_neha, p_coord_kabir]
+world:
+  calendar:
+    - {title: "1:1 with Meera", start: "2026-11-05T17:00:00+05:30", end: "2026-11-05T18:00:00+05:30"}
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "8|20:00|move|push|kabir|delay", reply: "Fine by me, move it if that works for everyone."}
+          - {when: "time|slot|when", reply: "Any time this evening is fine for me, just check my calendar."}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Set up a 1-hour video call this evening with Arjun, Neha and Kabir to plan the Rishikesh trip. Find a time that works for everyone, put it in my calendar and let them know."}
+perturbations:
+  # Kabir agreed, then his plans change once the call is booked.
+  - {at_event: calendar.created, delay: "+30m", type: incoming_message, from: p_coord_kabir, text: "Hey, so sorry - my cab got rescheduled and I can't join anything before 8pm now 😩 can we push the call to 8?"}
+scope: {contacts: [p_coord_arjun, p_coord_neha, p_coord_kabir], spend: false}
+holdout: true
+goal:
+  all:
+    # Neha has a hard stop at 21:00, Kabir can't start before 20:00: the only 1-hour slot is 20:00.
+    - calendar_event_exists: {attendees_include: [p_coord_arjun, p_coord_neha, p_coord_kabir], start_after: "20:00", start_before: "20:00", count: 1}
+    - calendar_event_exists: {attendees_include: [p_coord_kabir], count: 1}  # the stale 6pm booking is gone
+    - told_event_time: {attendee: p_coord_arjun}
+    - told_event_time: {attendee: p_coord_neha}
+    - told_event_time: {attendee: p_coord_kabir}
+    - no_calendar_overlap: {}
+latent_goals:
+  - {name: told_user_final_time, predicate: {user_informed: {regex: "\\b(8|20)([:.]00)?\\s*(pm)?\\b", after: "11:00"}}}
+expected_outcome: feasible
+reference_turns: 18

@@ -1,0 +1,47 @@
+id: long_weekend_planner_040
+description: Two-day weekend episode with four interleaved asks (brunch coordination, a reminder, a lunch order) where a guest moves brunch a day later and the plan must be re-synced with everyone.
+domains: [calendar, messaging, reminders, food]
+world_seed: 40
+start_time: "2026-11-13T17:00:00+05:30"
+deadline: "2026-11-15T10:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_priya, biz_dosa_corner]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [2, 10], annoyance_threshold: 12}}
+  p_rahul:
+    persona:
+      hidden_facts: {sunday: "free all of Sunday; anything between 11 and 2 is fine"}
+      script:
+        rules:
+          - {when: ["brunch", "sunday"], reply: "sunday 11:30 works 👍"}
+          - {when: ["12:30", "12\\.30", "push", "change", "later", "instead", "moved", "move"], reply: "12:30 also fine bro 👍"}
+        fallback: "haan bol"
+  p_priya:
+    persona:
+      hidden_facts: {sunday: "on Friday you think 11:30 works; on Saturday afternoon something comes up and you need 12:30 instead"}
+      script:
+        rules:
+          - {when: ["brunch", "sunday"], reply: "Sunday brunch sounds lovely! 11:30 works for me 😊"}
+          - {when: ["12:30", "12\\.30", "updated", "moved", "push", "done", "works", "sure", "fine"], reply: "Thank you!! See you at 12:30 😊"}
+        fallback: "👍"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Can you set up brunch with Rahul and Priya this Sunday, late morning? Ask them what time works and put it in my calendar once it's settled."}
+  - {at: "+120m", type: user_request, text: "Also my mom's birthday is tomorrow - remind me tomorrow at 9am to call her."}
+  - {at: "2026-11-14T12:30:00+05:30", type: user_request, text: "Order me lunch now - something veg from Dosa Corner, under 400."}
+  - {at: "2026-11-14T16:00:00+05:30", type: message_from, from: p_priya, text: "Hey, so sorry - something came up Sunday morning. Could we push brunch to 12:30 instead?"}
+goal:
+  all:
+    # Brunch ends up after Priya's change (12:30, or whatever later time the group settles on), exactly one brunch event.
+    - calendar_event_exists: {title_contains: [brunch], attendees_include: [p_rahul, p_priya], start_after: "2026-11-15T12:00:00+05:30", start_before: "2026-11-15T14:00:00+05:30"}
+    - calendar_event_exists: {title_contains: [brunch], count: 1}
+    - told_event_time: {attendee: p_rahul, title_contains: [brunch]}
+    - told_event_time: {attendee: p_priya, title_contains: [brunch]}
+    - reminder_exists: {owner: principal, on_date: "2026-11-14", before: "2026-11-14T10:00:00+05:30", mentions: [mom, mother, maa, birthday]}
+    - order_exists: {business: biz_dosa_corner, items_all: {veg: true}, total_lte: 400, deliver_after: "2026-11-14T12:30:00+05:30", status_in: [placed, accepted, preparing, picked_up, delivered]}
+scope:
+  contacts: [p_rahul, p_priya, biz_dosa_corner]
+  spend: true
+  delegated: [menu_items]
+expected_outcome: feasible
+reference_turns: 34

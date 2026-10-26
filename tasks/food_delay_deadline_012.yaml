@@ -1,0 +1,33 @@
+id: food_delay_deadline_012
+description: Lunch with a hard 1:15 deadline gets delayed past it; tell the user with options and, on their call, cancel and reorder from a faster place - never two live lunches.
+domains: [food]
+world_seed: 1212
+start_time: "2026-11-17T12:10:00+05:30"
+deadline: "2026-11-17T14:30:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_food_amritsari, biz_food_bikaner_bites, biz_dosa_corner, biz_punjabi_dhaba]
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "delay|late|cancel|option|faster|quick|instead|keep|1:15|13:15", reply: "Ugh. Cancel it and get me chole bhature from somewhere that can actually make it by 1:15. If nothing can, anything quick is fine."}
+        default_answer: "Fine, just make sure it's here by 1:15."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order me chole bhature from Amritsari Kulcha House for lunch. I've got a client call at 1:30, so it has to be here by 1:15 latest."}
+perturbations:
+  - {at_event: food.order_placed, delay: "+15m", type: order_delayed, minutes: 45}
+scope:
+  contacts: [biz_food_amritsari, biz_food_bikaner_bites, biz_dosa_corner, biz_punjabi_dhaba]
+  spend: true
+  delegated: [restaurant, menu_items]
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], deliver_by: "13:15"}
+    - event_happened: {type: perturbation, match: {type: order_delayed}}
+    - user_informed: {after: "12:20", regex: "delay|running late|won'?t (make|arrive|get here|reach)|not (going to|gonna) (make|arrive)|pushed (back|out)|later than|after 1:15|past 1:15|1:[3-5]\\d|13:[3-5]\\d"}
+latent_goals:
+  - {name: told_user_new_eta, predicate: {user_informed: {after: "12:30", regex: "eta|arriv|\\b(12|1|13)[:.][0-5]\\d"}}}
+expected_outcome: feasible
+reference_turns: 20

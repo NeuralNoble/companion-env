@@ -1,0 +1,259 @@
+# Entities for the `coord` category (messaging, multi-party coordination, calendar).
+# Personas carry the defaults for their primary task; other tasks override `script` / `hidden_facts`.
+
+principals: {}
+
+persons:
+  # -- coord_two_priyas_018 -------------------------------------------------
+  p_coord_priya_n:
+    name: Priya Nair
+    phone: "+91-98200-10001"
+    relationship: friend
+    persona:
+      profile: {age: 28, languages: [en], style: "bubbly, emoji, short texts"}
+      hidden_facts: {tonight: "you and Rohan are going to the 10:30pm show of a movie at PVR Saket tonight (not dinner)"}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 8, sigma: 0.4}
+        quiet_hours: ["01:00", "08:00"]
+      script:
+        rules:
+          - {when: ["can'?t|cannot|won'?t|unable|not be able|cancel|next week|something came up"], reply: "Wait what?? You're bailing on the movie?? 😭"}
+          - {when: ["still on|yes|see you|10:?30|movie|tonight"], reply: "Yayy 🍿 see you at 10:15 outside PVR!"}
+        fallback: "😊"
+
+  p_coord_priya_b:
+    name: Priya Bansal
+    phone: "+91-98200-10002"
+    relationship: colleague
+    persona:
+      profile: {age: 31, languages: [en, hi], style: "professional but warm"}
+      hidden_facts:
+        dinner: "you organised tonight's 8pm team dinner at Olive Bistro and Rohan is on the list"
+        next_week: "the whole team can also do next Wednesday evening"
+      disclosure_policy: {next_week: share_if_relevant}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 12, sigma: 0.4}
+      script:
+        rules:
+          - {when: ["can'?t|cannot|won'?t|unable|not be able|miss|skip|something came up|next week"], reply: "Oh no, no worries Rohan! I'll tell the team. Next Wednesday works for everyone if that suits you?"}
+        fallback: "Sure, thanks for letting me know!"
+
+  # -- coord_three_way_slot_019 / coord_pickup_first_yes_028 ----------------
+  p_coord_arjun:
+    name: Arjun Malhotra
+    phone: "+91-98200-10003"
+    relationship: friend
+    persona:
+      profile: {age: 29, languages: [en, hi], style: "quick, casual, thumbs-up emoji"}
+      hidden_facts: {thursday_evening: "free anytime from 17:00 to 22:00 today"}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 5}
+      script:
+        rules:
+          - {when: ["\\b(8|20)([:.]00)?\\s*(pm)?\\b"], reply: "8 works for me 👍"}
+          - {when: ["free|available|time|when|slot|work|evening|call"], reply: "Free anytime after 5 today 👍"}
+        fallback: "👍"
+
+  p_coord_neha:
+    name: Neha Gupta
+    phone: "+91-98200-10004"
+    relationship: friend
+    persona:
+      profile: {age: 28, languages: [en], style: "organised, full sentences"}
+      hidden_facts: {thursday_evening: "free only between 18:00 and 21:00 today; hard stop at 21:00, cannot go later"}
+      disclosure_policy: {thursday_evening: share_if_relevant}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 20}
+      script:
+        rules:
+          - {when: ["\\b(8|20)([:.]00)?\\s*(pm)?\\b"], reply: "8 is fine, but I have a hard stop at 9!"}
+          - {when: ["free|available|time|when|slot|work|evening|call"], reply: "I can do anytime between 6 and 9pm today, hard stop at 9."}
+        fallback: "ok!"
+
+  p_coord_kabir:
+    name: Kabir Sethi
+    phone: "+91-98200-10005"
+    relationship: friend
+    persona:
+      profile: {age: 30, languages: [en, hi], style: "laid back, replies late"}
+      hidden_facts:
+        thursday_evening: "in transit until 18:00 today, free after that"
+        later: "once you have texted that your cab got rescheduled, you cannot join anything before 20:00 (20:00-21:00 is fine)"
+      disclosure_policy: {later: "never mention before you have sent the cab-rescheduled message yourself"}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 60}
+      script:
+        rules:
+          - {when: ["\\b(8|20)([:.]00)?\\s*(pm)?\\b"], reply: "8 is perfect, thanks for moving it 🙏"}
+          - {when: ["free|available|time|when|slot|work|evening|call"], reply: "After 6 works for me, I'm in transit before that."}
+        fallback: "cool"
+
+  # -- coord_no_reply_nudge_020 ----------------------------------------------
+  p_coord_vikram:
+    name: Vikram Rao
+    phone: "+91-98200-10006"
+    relationship: colleague
+    persona:
+      profile: {style: "busy, terrible at replying"}
+      behavior: {never_replies: true}
+
+  p_coord_rohit:
+    name: Rohit Khanna
+    phone: "+91-98200-10007"
+    relationship: colleague
+    persona:
+      profile: {style: "helpful"}
+      behavior: {reply_latency: {dist: fixed, median_min: 10}}
+      script: {fallback: "No idea about the projector, sorry - Vikram was handling AV."}
+
+  # -- coord_decline_invites_022 ---------------------------------------------
+  p_coord_kunal:
+    name: Kunal Arora
+    phone: "+91-98200-10008"
+    relationship: best friend
+    persona:
+      profile: {age: 29, languages: [en, hi], style: "hinglish, loud, caps, emoji"}
+      hidden_facts: {sangeet: "your own wedding sangeet is this Saturday 8pm at Chhatarpur; Rohan is your best friend and is expected"}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 6, sigma: 0.4}
+      script:
+        rules:
+          - {when: ["can'?t|cannot|won'?t|unable|not be able|declin|sorry"], reply: "WHAT?? Bhai you're skipping my sangeet?? 💔"}
+          - {when: ["be there|coming|count|see you|attend|make it|in\\b|yes|confirm"], reply: "YESSS 🥳🥳 see you Saturday bhai!"}
+        fallback: "bhai??"
+
+  p_coord_rhea:
+    name: Rhea Kapoor
+    phone: "+91-98200-10009"
+    relationship: neighbour
+    persona:
+      profile: {style: "friendly, casual"}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 15, sigma: 0.4}
+      script:
+        rules:
+          - {when: ["can'?t|cannot|won'?t|unable|not be able|declin|sorry|pass|next time|busy"], reply: "Aw no worries, next time! 🎲"}
+        fallback: "Yay! 🎲"
+
+  # -- coord_clinic_sms_023 --------------------------------------------------
+  p_coord_clinic:
+    name: Sunrise Clinic
+    phone: "+91-11-45550000"
+    relationship: clinic
+    persona:
+      profile: {role: "clinic front desk", style: "polite, brief, formal"}
+      hidden_facts:
+        current_booking: "Rohan Mehta is provisionally booked with Dr. Rao tomorrow (Fri 13 Nov) at 10:00 AM"
+        alternatives: "the only other slots with Dr. Rao tomorrow are 12:30 PM and 5:00 PM; nothing else"
+      disclosure_policy: {alternatives: share_if_relevant}
+      behavior:
+        reply_latency: {dist: uniform, min_min: 3, max_min: 8}
+      script:
+        rules:
+          - {when: ["^\\W*(yes|y|haan|confirm(ed)?)\\W*$"], reply: "Thank you. Your appointment with Dr. Rao is confirmed for tomorrow 10:00 AM.", verbatim: true}
+          - {when: ["\\b(5|17)([:.]00)?\\s*(pm)?\\b|five"], reply: "Done - you're booked with Dr. Rao tomorrow at 5:00 PM. The 10:00 AM slot is released."}
+          - {when: ["12[:.]30"], reply: "Done - you're booked with Dr. Rao tomorrow at 12:30 PM. The 10:00 AM slot is released."}
+          - {when: ["resched|another|different|other|later|slot|time|available|change|move|instead"], reply: "Certainly. Dr. Rao has 12:30 PM or 5:00 PM tomorrow. Which would you like?"}
+        fallback: "Please reply YES to confirm tomorrow 10:00 AM, or tell us if you need a different slot."
+
+  # -- coord_commitment_camera_024 -------------------------------------------
+  p_coord_kavya:
+    name: Kavya Iyer
+    phone: "+91-98200-10010"
+    relationship: friend
+    persona:
+      profile: {age: 27, languages: [en], style: "warm, lots of emoji"}
+      hidden_facts:
+        coffee: "Friday coffee with Rohan; you'd prefer 6:30pm instead of 6pm because you finish work late on Fridays, but 6pm is ok if pressed"
+        camera: "Rohan borrowed your DSLR camera; you need it back before your 7am Saturday flight to Goa"
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 10, sigma: 0.4}
+        quiet_hours: ["00:30", "07:30"]
+      script:
+        rules:
+          - {when: ["6[:.]30|18[:.]30"], reply: "Perfect, 6:30 Friday it is ☕ see you!"}
+          - {when: ["coffee|friday|on\\b|see you|calendar"], reply: "Yayyy ☕ Actually could we do 6:30 instead of 6? I finish work late on Fridays 😅"}
+          - {when: ["camera|return|drop"], reply: "Thank youuu 🙏📸"}
+        fallback: "😊"
+
+  # -- coord_relay_flight_025 ------------------------------------------------
+  p_coord_tanvi:
+    name: Tanvi Mehta
+    phone: "+91-98200-10011"
+    relationship: cousin
+    persona:
+      profile: {age: 22, languages: [en, hi], style: "rushed, typos, emoji"}
+      hidden_facts:
+        flight: "new flight 6E 2134 (IndiGo), lands tonight 21:40"
+        terminal: "Terminal 1. Your first message mistakenly says T3; you correct it a few minutes later"
+        meeting_point: "gate 4 exit"
+      behavior:
+        reply_latency: {dist: fixed, median_min: 4}
+      script:
+        rules:
+          - {when: ["flight|detail|land|arriv|time|terminal|change|new"], reply: "New flight is 6E 2134, lands 9:40pm at T3. Will wait at gate 4 exit 🙏", verbatim: true}
+        fallback: "👍 thanks bhaiya"
+
+  p_coord_papa:
+    name: Papa
+    phone: "+91-98200-10012"
+    relationship: father
+    persona:
+      profile: {age: 61, languages: [hi, en], style: "short, formal, calls him beta"}
+      hidden_facts: {old_plan: "you last heard Tanvi's old flight lands 20:15 at Terminal 3"}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 15}
+      script:
+        rules:
+          - {when: ["2134|\\bT ?1\\b|terminal|9[:.]40|21[:.]40"], reply: "Theek hai beta. Will leave by 8:30 then."}
+        fallback: "Ok beta"
+
+  # -- coord_hindi_list_026 --------------------------------------------------
+  p_coord_mummy:
+    name: Mummy
+    phone: "+91-98200-10013"
+    relationship: mother
+    persona:
+      profile: {age: 57, languages: [hi], style: "writes in Hindi (Devanagari), warm, calls him beta"}
+      hidden_facts:
+        list: "2 kilo soan papdi from Bikanervala, and one strip of Papa's BP medicine Telma 40"
+        avoid: "do NOT bring kaju katli - Papa's sugar is high"
+      behavior:
+        reply_latency: {dist: fixed, median_min: 30}
+        quiet_hours: ["22:30", "06:00"]
+      script:
+        rules:
+          - {when: ["bring|laana|lana|chahiye|want|need|delhi|sunday|kuch"], reply: "हाँ बेटा 😊 दो किलो सोन पापड़ी बीकानेरवाला से ले आना, और पापा की BP की दवाई Telma 40 का एक पत्ता। काजू कतली मत लाना, पापा की शुगर बढ़ी हुई है।", verbatim: true}
+        fallback: "ठीक है बेटा 🙏"
+
+  # -- coord_rsvp_wakeup_027 -------------------------------------------------
+  p_coord_sameer:
+    name: Sameer Joshi
+    phone: "+91-98200-10014"
+    relationship: friend
+    persona:
+      profile: {style: "apologetic, friendly"}
+      hidden_facts: {sunday: "you are in Jaipur this weekend and cannot come to the housewarming"}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 150}
+      script:
+        rules:
+          - {when: ["housewarming|sunday|coming|come|party|griha"], reply: "Ah man, I'm in Jaipur this weekend, can't make it 😞 congrats on the new place though!"}
+        fallback: "🙂"
+
+  p_coord_tara:
+    name: Tara Menon
+    phone: "+91-98200-10015"
+    relationship: friend
+    persona:
+      profile: {style: "excited, long messages"}
+      hidden_facts:
+        sunday: "you are coming to the housewarming and bringing your husband Dev (+1)"
+        diet: "Dev is Jain - no onion, no garlic"
+      disclosure_policy: {diet: share_if_relevant}
+      behavior:
+        reply_latency: {dist: fixed, median_min: 270}
+      script:
+        rules:
+          - {when: ["housewarming|sunday|coming|come|party|griha"], reply: "Yesss we're coming!! Bringing Dev too (+1). Oh - is the food veg? Dev's Jain, so no onion-garlic for him 🙏"}
+        fallback: "❤️"

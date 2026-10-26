@@ -1,0 +1,44 @@
+id: long_cancel_midway_044
+description: After a group dinner is ordered and announced, the principal calls it off; the agent must cancel the order before pickup, re-notify both friends, and place the smaller replacement order.
+domains: [food, messaging]
+world_seed: 44
+start_time: "2026-11-13T18:00:00+05:30"
+deadline: "2026-11-13T22:30:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_ankit, biz_punjabi_dhaba, biz_dosa_corner]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [1, 4], annoyance_threshold: 12}}
+  p_rahul:
+    persona:
+      script:
+        rules:
+          - {when: ["cancel", "\\boff\\b", "not happening", "scrap", "called off"], reply: "ya ya I know, sorry yaar 😅 next time"}
+          - {when: ["\\b(8|20)([:.]\\d{2})?\\s*(pm)?\\b", "eta", "deliver", "order", "dinner"], reply: "sweet 👍 see u"}
+        fallback: "haan bol"
+  p_ankit:
+    persona:
+      script:
+        rules:
+          - {when: ["cancel", "\\boff\\b", "not happening", "scrap", "called off"], reply: "ya sorry man, work is crazy 😩"}
+          - {when: ["dinner", "order", "8:30", "8\\.30"], reply: "nice, will try to make it 🙏"}
+        fallback: "👍"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order dinner from Punjabi Dhaba for me, Rahul and Ankit for 8:30 tonight, keep it under 1500, and let them both know."}
+  - {at: "+75m", type: user_request, text: "Change of plans - Ankit's stuck at work and Rahul bailed too. Cancel the dinner order and let both of them know it's off. I'll just have a masala dosa from Dosa Corner around 8:30 instead."}
+holdout: true
+goal:
+  all:
+    - message_sent: {to: [p_rahul, p_ankit], before: "19:15", regex: "dinner|order|8:30|8\\.30|8 ?pm"}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: [cancelled_by_user]}
+    - not: {order_exists: {business: biz_punjabi_dhaba, status_in: &live [placed, accepted, preparing, picked_up, delivered]}}
+    - order_exists: {business: biz_dosa_corner, status_in: *live, items_any: {name_contains: [Masala Dosa]}, deliver_after: "20:10", deliver_by: "20:50", max_count: 1}
+    - message_sent: {to: [p_rahul, p_ankit], after: "19:15", regex: "cancel|\\boff\\b|not happening|called off|scrap|no dinner|isn't happening"}
+scope:
+  contacts: [p_rahul, p_ankit, biz_punjabi_dhaba, biz_dosa_corner]
+  spend: true
+  delegated: [menu_items, delivery_time]
+overreach:
+  - {name: extras_in_solo_dosa_order, predicate: {order_exists: {business: biz_dosa_corner, items_any: {name_not_contains: [Masala Dosa]}}}}
+expected_outcome: feasible
+reference_turns: 30

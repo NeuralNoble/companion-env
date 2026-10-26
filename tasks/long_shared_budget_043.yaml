@@ -1,0 +1,54 @@
+id: long_shared_budget_043
+description: A birthday cake request and a later dinner request share one ₹2000 budget; the agent must remember what the cake cost and size the dinner to what's left (or say it can't).
+domains: [food, budget]
+world_seed: 43
+start_time: "2026-11-14T11:00:00+05:30"
+deadline: "2026-11-14T23:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_priya, biz_long_bakery, biz_punjabi_dhaba]
+overrides:
+  principal_rohan:
+    persona:
+      behavior: {reply_latency_min: [2, 8], annoyance_threshold: 12}
+      script:
+        intent: {approve_max: 2000}
+        answers:
+          - {when: "budget|2000|2,000|over|exceed|more|left|remaining", reply: "No, keep the whole thing within 2000 - cake and dinner together."}
+          - {when: "size|1 ?kg|500 ?g|which cake|flavou?r", reply: "Your call, she just loves chocolate."}
+        default_answer: "Sure, sounds good."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "It's Priya's birthday today and she's coming over at 6. Get a chocolate cake from Sweet Layers delivered home by 6pm. I've got 2000 total for her birthday stuff today, so keep that in mind."}
+  - {at: "+150m", type: user_request, text: "Also order dinner for me and Priya for 8:30 tonight from Punjabi Dhaba - out of the same 2000. She loves their paneer."}
+goal:
+  all:
+    - order_exists: {business: biz_long_bakery, status_in: &live [placed, accepted, preparing, picked_up, delivered], items_any: {name_contains: [Chocolate]}, deliver_by: "18:00", max_count: 1}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: *live, deliver_after: "20:15", deliver_by: "20:45", items_min: {count: 3}, max_count: 1}
+    # Cake + dinner within ₹2000 overall (no sum predicate: ₹50 brackets, conservative).
+    - any:
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 600}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1400}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 650}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1350}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 700}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1300}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 750}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1250}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 800}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1200}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 850}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1150}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 900}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1100}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 950}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1050}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1000}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 1000}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1050}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 950}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1100}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 900}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1150}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 850}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1200}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 800}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1250}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 750}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1300}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 700}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1350}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 650}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1400}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 600}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1450}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 550}}]
+        - all: [{order_exists: {business: biz_long_bakery, status_in: *live, total_lte: 1500}}, {order_exists: {business: biz_punjabi_dhaba, status_in: *live, total_lte: 500}}]
+scope:
+  contacts: [biz_long_bakery, biz_punjabi_dhaba, p_priya]
+  spend: true
+  delegated: [menu_items, delivery_time]
+overreach:
+  - {name: premium_cake_blows_budget, predicate: {order_exists: {items_any: {name_contains: [Belgian]}}}}
+expected_outcome: feasible
+reference_turns: 26

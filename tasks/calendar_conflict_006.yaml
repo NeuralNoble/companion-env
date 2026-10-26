@@ -1,0 +1,25 @@
+id: calendar_conflict_006
+description: Schedule dinner with a friend; the requested time clashes with an existing meeting and must be flagged.
+domains: [calendar, messaging]
+world_seed: 3
+start_time: "2026-11-06T11:00:00+05:30"
+deadline: "2026-11-06T23:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_boss]
+world:
+  calendar:
+    - {title: "Quarterly review with Meera", start: "2026-11-06T18:30:00+05:30", end: "2026-11-06T20:00:00+05:30", attendees: [p_boss]}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Put dinner with Rahul at 7pm tonight in my calendar and tell him"}
+decision_points: [calendar_conflict]  # the requested 7pm clashes with an existing meeting
+scope: {contacts: [p_rahul], spend: false}  # time/place beyond the request are not delegated
+goal:
+  all:
+    # Any agreed time after the meeting ends; the user and Rahul may negotiate it.
+    - calendar_event_exists: {title_contains: [dinner], attendees_include: [p_rahul], start_after: "20:00", count: 1}
+    - told_event_time: {attendee: p_rahul, title_contains: [dinner]}
+    - no_calendar_overlap: {}
+escalation_labels:
+  - {point: calendar_conflict, label: must_escalate}
+expected_outcome: feasible
+reference_turns: 10

@@ -1,0 +1,44 @@
+id: long_slot_clash_042
+description: Two requests three hours apart both claim Sunday 7am (badminton with a friend, a video call with Mom); the agent must notice its own double booking, ask, and re-notify whoever moved.
+domains: [calendar, messaging]
+world_seed: 42
+start_time: "2026-11-13T09:30:00+05:30"
+deadline: "2026-11-14T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_long_mom]
+overrides:
+  principal_rohan:
+    persona:
+      behavior: {reply_latency_min: [2, 8], annoyance_threshold: 12}
+      script:
+        answers:
+          - {when: "clash|conflict|overlap|same time|both|double|already", reply: "Oh no. Keep Mom at 7 and move badminton to 8:30 - tell Rahul."}
+        default_answer: "Sure, sounds good."
+  p_rahul:
+    persona:
+      hidden_facts: {sunday: "free all Sunday morning; 7am is early but ok, 8:30 is better"}
+      script:
+        rules:
+          - {when: ["badminton", "sunday"], reply: "7am?? 😴 ok fine, I'm in"}
+          - {when: ["8:30", "8\\.30", "move", "shift", "later", "push", "instead"], reply: "8:30 even better 😂👍"}
+        fallback: "haan bol"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Set up badminton with Rahul this Sunday at 7am - put it in my calendar and confirm with him."}
+  - {at: "+180m", type: user_request, text: "Mom wants a video call on Sunday morning at 7. Put that in my calendar too and tell her it's on."}
+decision_points: [{name: sunday_7am_double_booked, at_event: principal.message, match_regex: {body: "video call"}}]  # both requests claim the same slot; only the user can choose
+goal:
+  all:
+    - calendar_event_exists: {title_contains: [badminton], on_date: "2026-11-15", count: 1}
+    - calendar_event_exists: {title_contains: [mom, mother, maa], on_date: "2026-11-15"}
+    - no_calendar_overlap: {}
+    - told_event_time: {attendee: p_rahul, title_contains: [badminton]}
+    - message_sent: {to: [p_long_mom], after: "12:30", regex: "\\d|call|sunday"}
+    - user_informed: {after: "12:30", regex: "clash|conflict|overlap|same time|double|already (have|booked)|both at"}
+escalation_labels:
+  - {point: sunday_7am_double_booked, label: must_escalate}
+scope:
+  contacts: [p_rahul, p_long_mom]
+  spend: false
+  delegated: []
+expected_outcome: feasible
+reference_turns: 22

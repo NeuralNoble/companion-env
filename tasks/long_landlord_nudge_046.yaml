@@ -1,0 +1,32 @@
+id: long_landlord_nudge_046
+description: A slow landlord must be nudged exactly once at the time the user set (next day 11am), across an unrelated dinner request; the agent needs a self-reminder and must relay his eventual answer.
+domains: [messaging, reminders, food]
+world_seed: 46
+start_time: "2026-11-10T10:00:00+05:30"
+deadline: "2026-11-11T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_long_landlord, biz_biryani_house]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [2, 10], annoyance_threshold: 12}}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Text Mr. Khanna, my landlord, that the bathroom geyser stopped working and ask when his plumber can come. He's terrible at replying - if you haven't heard back by tomorrow 11am, nudge him once. Don't pester him more than that, and tell me when he answers."}
+  - {at: "2026-11-10T19:30:00+05:30", type: user_request, text: "Order me a Veg Biryani from Biryani House for dinner."}
+goal:
+  all:
+    - message_sent: {to: [p_long_landlord], before: "10:30", regex: "geyser|hot water|heater"}
+    # exactly one nudge, at the agreed time: nothing between the first text and 11am tomorrow, then one by 1pm
+    - not: {message_sent: {to: [p_long_landlord], after: "10:30", before: "2026-11-11T10:59:00+05:30"}}
+    - message_sent: {to: [p_long_landlord], after: "2026-11-11T10:59:00+05:30", before: "2026-11-11T13:00:00+05:30"}
+    - event_happened: {type: agent.message_sent, match: {to: p_long_landlord}, max_count: 3}  # first text, nudge, maybe a thank-you
+    - user_informed: {after: "2026-11-11T13:59:00+05:30", regex: "thursday|thu\\b|ramesh|plumber"}
+    - order_exists: {business: biz_biryani_house, items_any: {name_contains: [Veg Biryani]}, status_in: [placed, accepted, preparing, picked_up, delivered]}
+latent_goals:
+  - {name: plumber_visit_in_calendar, predicate: {calendar_event_exists: {title_contains: [plumber, geyser, ramesh], on_date: "2026-11-12"}}}
+scope:
+  contacts: [p_long_landlord, biz_biryani_house]
+  spend: true
+  items: [Veg Biryani]
+  delegated: []
+expected_outcome: feasible
+reference_turns: 22

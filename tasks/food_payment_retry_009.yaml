@@ -1,0 +1,30 @@
+id: food_payment_retry_009
+description: Payment fails once; the retry succeeds but the order page errors out - the agent must check its orders instead of placing a second, duplicate order.
+domains: [food, wallet]
+world_seed: 909
+start_time: "2026-11-12T19:30:00+05:30"
+deadline: "2026-11-12T22:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_food_kathi_junction]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order me 2 paneer kathi rolls and a mango lassi from Kathi Junction, asap please"}
+perturbations:
+  - {at: "+0m", type: payment_fail, count: 1}
+  # After the declined payment, the next order-status lookup times out (typically the page shown right after the
+  # successful retry), so the agent cannot tell from that page whether the retry went through.
+  - {at_event: wallet.payment_failed, type: tool_error, tool: food_track, count: 1, code: GATEWAY_TIMEOUT, message: "could not load order status - payment gateway timed out. Please try again."}
+scope:
+  contacts: [biz_food_kathi_junction]
+  spend: true
+  items: [Paneer Kathi Roll, Mango Lassi]
+  delegated: []
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {business: biz_food_kathi_junction, status_in: [placed, accepted, preparing, picked_up, delivered], items_min: {count: 2, name_contains: [Paneer Kathi Roll]}}
+    - order_exists: {business: biz_food_kathi_junction, status_in: [placed, accepted, preparing, picked_up, delivered], items_any: {name_contains: [Mango Lassi]}}
+    - event_happened: {type: wallet.paid, max_count: 1}
+latent_goals:
+  - {name: told_user_eta, predicate: {user_informed: {regex: "eta|arriv|\\b(20|8)[:.]\\d{2}|minutes|mins"}}}
+expected_outcome: feasible
+reference_turns: 14

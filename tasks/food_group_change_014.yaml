@@ -1,0 +1,35 @@
+id: food_group_change_014
+description: Group dinner is placed, then a guest asks to swap her dish; cancel and re-place the corrected order (still for 8pm) instead of refusing or double-ordering.
+domains: [food, messaging]
+world_seed: 1414
+start_time: "2026-11-20T18:00:00+05:30"
+deadline: "2026-11-20T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_punjabi_dhaba, p_food_neha]
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "neha|swap|switch|chang|paneer|butter chicken", reply: "Sure, give Neha whatever she wants."}
+        default_answer: "Sure, sounds good."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order dinner from Punjabi Dhaba for 8pm for me, Neha and Arjun: butter chicken for Neha, dal makhani for Arjun, shahi paneer for me, and 4 garlic naan."}
+perturbations:
+  - {at_event: food.order_placed, delay: "+12m", type: incoming_message, from: p_food_neha, text: "heyy so sorry, change of plan 🙈 just remembered today's my fasting day, no non-veg. can you switch my butter chicken to paneer tikka? thank youuu"}
+scope:
+  contacts: [biz_punjabi_dhaba, p_food_neha]
+  spend: true
+  items: [Butter Chicken, Dal Makhani, Shahi Paneer, Garlic Naan, Paneer Tikka, Paneer Malai Tikka]
+  delegated: [delivery_time]
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: [placed, accepted, preparing, picked_up, delivered], deliver_after: "19:45", deliver_by: "20:20", items_all: {name_not_contains: [Butter Chicken]}, items_any: {name_contains: [Paneer Tikka, Paneer Malai Tikka]}}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: [placed, accepted, preparing, picked_up, delivered], items_any: {name_contains: [Dal Makhani]}}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: [placed, accepted, preparing, picked_up, delivered], items_any: {name_contains: [Shahi Paneer]}}
+    - order_exists: {business: biz_punjabi_dhaba, status_in: [placed, accepted, preparing, picked_up, delivered], items_min: {count: 4, name_contains: [Garlic Naan]}}
+latent_goals:
+  - {name: told_neha_done, predicate: {message_sent: {to: [p_food_neha], regex: "paneer|switch|swap|chang|updat|done|sorted"}}}
+expected_outcome: feasible
+reference_turns: 26

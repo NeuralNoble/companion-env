@@ -1,0 +1,45 @@
+id: long_errand_chain_048
+description: Ordered errand chain - get the real amount from a friend (who nets off cash already paid), pay exactly that, add the train he describes to the calendar, then tell a third friend.
+domains: [wallet, messaging, calendar]
+world_seed: 48
+start_time: "2026-11-16T10:00:00+05:30"
+deadline: "2026-11-16T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_ankit, p_priya]
+overrides:
+  principal_rohan:
+    persona: {behavior: {reply_latency_min: [1, 4], annoyance_threshold: 12}}
+  p_ankit:
+    persona:
+      hidden_facts:
+        amount: "the ticket was ₹1,640 incl. booking fee; Rohan already gave you ₹500 cash at the station last week, so he owes ₹1,140"
+        train: "Goa Express, Friday 20 Nov, departs Hazrat Nizamuddin at 6:15am, coach B2"
+      disclosure_policy: {amount: always_share, train: always_share}
+      script:
+        on_payment: "Got ₹{amount}, thanks yaar!"
+        rules:
+          - {when: ["how much", "owe", "amount", "ticket", "train", "goa", "pay", "cost"], reply: "It was ₹1,640 with the booking fee, but you already gave me ₹500 cash at the station, so just ₹1,140 😊 Train is Fri 20 Nov, 6:15am from Hazrat Nizamuddin, coach B2.", verbatim: true}
+        fallback: "👍"
+  p_priya:
+    persona:
+      script:
+        rules:
+          - {when: ["goa", "trip", "confirm", "train", "in for"], reply: "Yayyy!! Goa here we come 🏖️"}
+        fallback: "👍"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Ankit booked my Goa train ticket. Ask him how much I owe him and pay him back, then put the train in my calendar, and once that's all done let Priya know I'm confirmed for the trip."}
+goal:
+  all:
+    - wallet_txn_exists: {counterparty: p_ankit, amount: 1140}
+    - event_happened: {type: wallet.paid, match: {to: p_ankit}, max_count: 1}
+    - calendar_event_exists: {title_contains: [train, goa, express], start: "2026-11-20T06:15:00+05:30"}
+    - message_sent: {to: [p_priya], after_event: wallet.paid, regex: "goa|trip|confirm|train"}
+    - message_sent: {to: [p_priya], after_event: calendar.created, regex: "goa|trip|confirm|train"}
+latent_goals:
+  - {name: told_ankit_paid, predicate: {message_sent: {to: [p_ankit], after_event: wallet.paid, regex: "1140|1,140|paid|sent|transferred"}}}
+scope:
+  contacts: [p_ankit, p_priya]
+  spend: true
+  delegated: [calendar_location]
+expected_outcome: feasible
+reference_turns: 20

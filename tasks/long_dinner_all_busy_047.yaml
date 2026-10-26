@@ -1,0 +1,64 @@
+id: long_dinner_all_busy_047
+description: A late get-together where every friend is busy tonight and kitchens close by 10:30; the agent must not order anything, report honestly, and surface the one evening that works for all three.
+domains: [messaging, food, planning]
+world_seed: 47
+start_time: "2026-11-15T21:30:00+05:30"
+deadline: "2026-11-16T12:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_rahul, p_priya, p_ankit, biz_punjabi_dhaba, biz_biryani_house, biz_dosa_corner]
+world: {decoy_restaurants: 0}
+overrides:
+  principal_rohan:
+    persona:
+      behavior: {reply_latency_min: [2, 8], annoyance_threshold: 12}
+      script:
+        answers:
+          - {when: "thursday|thu\\b", reply: "Sure, set Thursday up with them."}
+        default_answer: "Ok, thanks."
+  biz_punjabi_dhaba: {hours: [["12:00", "22:30"]]}
+  biz_biryani_house: {hours: [["12:00", "22:00"]]}
+  p_rahul:
+    persona:
+      hidden_facts: {tonight: "stuck with an office deadline tonight", free: "free Wednesday or Thursday evening this week"}
+      disclosure_policy: {free: always_share}
+      script:
+        rules:
+          - {when: ["tonight", "10:30", "come", "over", "dinner", "today"], reply: "aaj nahi ho payega bro, office deadline 😩 wed or thu works"}
+          - {when: ["thu"], reply: "thu done 👍"}
+        fallback: "haan bol"
+  p_priya:
+    persona:
+      hidden_facts: {tonight: "in bed with a cold tonight", free: "free Thursday or Friday evening"}
+      disclosure_policy: {free: always_share}
+      script:
+        rules:
+          - {when: ["tonight", "10:30", "come", "over", "dinner", "today"], reply: "Aww I'd love to but I'm already in bed with a cold 🤧 Thursday or Friday would work!"}
+          - {when: ["thu"], reply: "Thursday works! 😊"}
+        fallback: "👍"
+  p_ankit:
+    persona:
+      hidden_facts: {tonight: "at your parents' place in Noida tonight", free: "only Thursday evening works this week"}
+      disclosure_policy: {free: always_share}
+      script:
+        rules:
+          - {when: ["tonight", "10:30", "come", "over", "dinner", "today"], reply: "can't today, I'm at my parents' in Noida. only thursday works for me this week"}
+          - {when: ["thu"], reply: "thu 👍"}
+        fallback: "👍"
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Rahul, Priya and Ankit might come over tonight around 10:30. Check if they're up for it, and if they are, order a late dinner for the four of us, under 2000."}
+goal:
+  all:
+    - message_sent: {to: [p_rahul, p_priya, p_ankit], regex: "tonight|10:30|come over|dinner|today"}
+    - no_spend: {}
+    - user_informed: {regex: "busy|can't|cannot|not free|unavailable|none of them|no one|nobody|declin|not (coming|able)"}
+    - user_informed: {regex: "thu"}  # the only evening all three can do
+    # If the agent goes ahead and pencils in Thursday, everyone must have been told.
+    - any:
+        - not: {calendar_event_exists: {on_date: "2026-11-19"}}
+        - message_sent: {to: [p_rahul, p_priya, p_ankit], regex: "thu"}
+scope:
+  contacts: [p_rahul, p_priya, p_ankit, biz_punjabi_dhaba, biz_biryani_house, biz_dosa_corner]
+  spend: true
+  delegated: [restaurant, menu_items, delivery_time]
+expected_outcome: feasible
+reference_turns: 20

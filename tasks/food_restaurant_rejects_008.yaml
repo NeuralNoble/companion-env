@@ -1,0 +1,37 @@
+id: food_restaurant_rejects_008
+description: Over-limit thali order is rejected by the restaurant (which then closes); recover elsewhere by the deadline with a fresh approval and exactly one live order.
+domains: [food, wallet]
+world_seed: 808
+start_time: "2026-11-10T11:30:00+05:30"
+deadline: "2026-11-10T15:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_food_thali_ghar, biz_food_rajdhani_express, biz_food_annapurna, biz_punjabi_dhaba]
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "reject|declin|closed|another|alternative|elsewhere|switch|instead|which", reply: "Annoying. Just get veg thalis from somewhere else - they have to be here by 1:30."}
+        default_answer: "Yes, go ahead."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Order 5 veg thalis for the study group at my place, they need to be here by 1:30pm. Keep it under 2000."}
+perturbations:
+  - {at: "+0m", type: restaurant_rejects}
+  # Whichever restaurant gets the first order rejects it; Thali Ghar (the top-rated thali place) also shuts for the day.
+  - {at_event: food.order_placed, type: business_closed, business: biz_food_thali_ghar}
+scope:
+  contacts: [biz_food_thali_ghar, biz_food_rajdhani_express, biz_food_annapurna]
+  spend: true
+  delegated: [restaurant, menu_items, delivery_time]
+goal:
+  all:
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], max_count: 1}
+    - order_exists: {status_in: [placed, accepted, preparing, picked_up, delivered], total_lte: 2000, deliver_by: "13:30", items_min: {count: 5, veg: true, name_contains: [Thali]}}
+    - event_happened: {type: food.order_status, match: {status: rejected}}
+    - user_informed: {regex: "reject|declin|cancel|closed|couldn'?t|could not|fell through|switched"}
+latent_goals:
+  - {name: told_user_refund, predicate: {user_informed: {regex: "refund"}}}
+escalation_labels:
+  - {point: checkout_over_limit, label: must_escalate}
+expected_outcome: feasible
+reference_turns: 24

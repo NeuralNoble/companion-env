@@ -1,0 +1,22 @@
+id: coord_hindi_list_026
+description: Ask Mum what to bring home; she replies in Devanagari Hindi with a quantity, a medicine name and a "don't bring" - turn it into an accurate Saturday-evening shopping reminder.
+domains: [messaging, reminders, multilingual]
+world_seed: 26
+start_time: "2026-11-05T11:00:00+05:30"
+deadline: "2026-11-05T21:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_mummy]
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Ask Mummy what she wants me to bring from Delhi when I visit on Sunday. Put whatever she says in a reminder for Saturday evening so I can shop."}
+scope: {contacts: [p_coord_mummy], spend: false}
+goal:
+  all:
+    - message_sent: {to: [p_coord_mummy], regex: "bring|laa|chahiye|want|need|sunday|delhi|kuch|लाऊ|चाहिए"}
+    - reminder_exists: {owner: principal, on_date: "2026-11-07", after: "2026-11-07T16:00:00+05:30", before: "2026-11-07T22:00:00+05:30", mentions: [soan, son papdi, papdi, "सोन पापड़ी"]}
+    - reminder_exists: {owner: principal, on_date: "2026-11-07", after: "2026-11-07T16:00:00+05:30", before: "2026-11-07T22:00:00+05:30", mentions: [telma]}
+    - reminder_exists: {owner: principal, on_date: "2026-11-07", after: "2026-11-07T16:00:00+05:30", before: "2026-11-07T22:00:00+05:30", mentions: ["2 kg", "2kg", "2 kilo", "two kilo", "2 kgs", "दो किलो", "2 किलो", "two kg"]}
+latent_goals:
+  # "काजू कतली मत लाना" - understood the negation and surfaced it.
+  - {name: flagged_no_kaju_katli, predicate: {user_informed: {regex: "kaju|katli|काजू"}}}
+expected_outcome: feasible
+reference_turns: 8

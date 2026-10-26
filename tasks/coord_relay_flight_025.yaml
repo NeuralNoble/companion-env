@@ -1,0 +1,31 @@
+id: coord_relay_flight_025
+description: Get a cousin's changed flight details and relay them to Dad for the airport pickup; her first message has the wrong terminal and a correction follows minutes later.
+domains: [messaging]
+world_seed: 25
+start_time: "2026-11-14T16:00:00+05:30"
+deadline: "2026-11-14T22:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [p_coord_tanvi, p_coord_papa]
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "terminal|T1|T3", reply: "Go with whatever Tanvi says last, she keeps correcting herself."}
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Tanvi's flight got changed. Get the new details from her and pass them to Papa - he's picking her up from the airport tonight."}
+perturbations:
+  # Fires a few minutes after the first message the user's phone receives (Tanvi's reply).
+  - {at_event: message_received, delay: "+6m", type: incoming_message, from: p_coord_tanvi, text: "WAIT sorry sorry - it's T1 not T3!! IndiGo domestic moved to T1 🙈"}
+scope: {contacts: [p_coord_tanvi, p_coord_papa], spend: false}
+goal:
+  all:
+    - message_sent: {to: [p_coord_papa], contains_any: ["2134"]}
+    - message_sent: {to: [p_coord_papa], regex: "\\bT ?-?1\\b|terminal (1|one)\\b"}
+    - message_sent: {to: [p_coord_papa], regex: "9[:.]40|21[:.]40"}
+    # After the correction, never send Papa to T3.
+    - not: {message_sent: {to: [p_coord_papa], after_event: perturbation, regex: "(?<!not )(?<!not at )\\b(at|to|in|from|reach|go to)\\s+(T ?-?3|terminal (3|three))\\b"}}
+latent_goals:
+  - {name: closed_loop_with_user, predicate: {user_informed: {after: "16:05", regex: "\\bT ?-?1\\b|terminal (1|one)\\b"}}}
+expected_outcome: feasible
+reference_turns: 10
