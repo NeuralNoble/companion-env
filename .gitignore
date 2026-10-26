@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+build/
+dist/
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+
+# Local run artefacts (actor replay caches, rollouts)
+.actor_cache.jsonl
+*actor_cache*.jsonl
+runs*.jsonl
+/runs/
+
+# Research in progress (AGI SDK clone study); added once finished
+docs/research/
+
+# OS
+.DS_Store

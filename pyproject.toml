@@ -1,0 +1,30 @@
+[project]
+name = "companion-env"
+version = "0.1.0"
+description = "Simulated life world for training and evaluating LLM companion agents with verifiable rewards"
+requires-python = ">=3.11"
+dependencies = ["pyyaml>=6"]
+
+[project.optional-dependencies]
+llm = ["openai>=1.40"]
+gym = ["gymnasium>=0.29"]
+dev = ["pytest>=8", "numpy>=1.24"]  # numpy: the voice-mode tests (symbolic codec, offline)
+# voice modes (voice_cascade / voice_s2s): audio bus, symbolic codec, augmentation. WebSocket transport is stdlib.
+voice = ["numpy>=1.24"]
+# real TTS/STT through OpenAI-compatible audio endpoints (companion_env.voice.adapters.OpenAITTS / OpenAISTT)
+voice-openai = ["numpy>=1.24", "openai>=1.40"]
+# verifiers v1 API (verifiers.v1); pinned to the commit the adapter was built against (0.4.1.dev84).
+verifiers = ["verifiers @ git+https://github.com/PrimeIntellect-ai/verifiers@e7c847821a6b726ac715640c126a8c08801e342e"]
+
+[project.scripts]
+companion-env = "companion_env.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["companion_env*"]
+
+[tool.setuptools.package-data]
+companion_env = ["world/schema.sql"]
