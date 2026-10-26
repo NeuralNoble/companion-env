@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-label="One env step, end to end">
+<title>One env step, end to end</title>
+<style>.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;} .m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;} text{dominant-baseline:auto;}</style>
+<defs><marker id="ah-agent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#9d85ff"/></marker><marker id="ah-env" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#4c8dff"/></marker><marker id="ah-world" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#2dd4bf"/></marker><marker id="ah-people" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#f5b83d"/></marker><marker id="ah-verify" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#46d17a"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#f2666a"/></marker><marker id="ah-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#3d444d"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#9da7b3"/></marker><marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#e6edf3"/></marker><marker id="ah-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#7d8590"/></marker></defs>
+<rect x="0.75" y="0.75" width="958.5" height="558.5" rx="14" fill="#0f141b" stroke="#30363d" stroke-width="1.5"/>
+<text x="24.0" y="36.0" class="s" font-size="16" font-weight="650" fill="#e6edf3" text-anchor="start" >One step = one assistant message with any number of tool calls</text>
+<rect x="24.0" y="78.0" width="168.0" height="112.0" rx="10" fill="#1f1a3a" stroke="#9d85ff" stroke-width="1.4" />
+<text x="38.0" y="103.6" class="s" font-size="14.5" font-weight="650" fill="#c9bbff" text-anchor="start" >1  Observation</text>
+<text x="38.0" y="131.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >system prompt, chat</text>
+<text x="38.0" y="150.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >history, last tool</text>
+<text x="38.0" y="169.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >results, &lt;events&gt;</text>
+<path d="M193.0,134.0 L201.0,134.0" fill="none" stroke="#9da7b3" stroke-width="1.6" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="202.0" y="78.0" width="168.0" height="112.0" rx="10" fill="#1f1a3a" stroke="#9d85ff" stroke-width="1.4" />
+<text x="216.0" y="103.6" class="s" font-size="14.5" font-weight="650" fill="#c9bbff" text-anchor="start" >2  Assistant turn</text>
+<text x="216.0" y="131.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >N tool calls;</text>
+<text x="216.0" y="150.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >plain text becomes</text>
+<text x="216.0" y="169.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >message_user</text>
+<path d="M371.0,134.0 L379.0,134.0" fill="none" stroke="#9da7b3" stroke-width="1.6" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="380.0" y="78.0" width="168.0" height="112.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
+<text x="394.0" y="103.6" class="s" font-size="14.5" font-weight="650" fill="#a5c8ff" text-anchor="start" >3  Execute in order</text>
+<text x="394.0" y="131.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >each call reads or</text>
+<text x="394.0" y="150.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >writes the world DB</text>
+<text x="394.0" y="169.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >via a tool</text>
+<path d="M549.0,134.0 L557.0,134.0" fill="none" stroke="#9da7b3" stroke-width="1.6" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="558.0" y="78.0" width="168.0" height="112.0" rx="10" fill="#2e2109" stroke="#f5b83d" stroke-width="1.4" />
+<text x="572.0" y="103.6" class="s" font-size="14.5" font-weight="650" fill="#fcd38a" text-anchor="start" >4  Advance the clock</text>
+<text x="572.0" y="131.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >+ tool cost (sim s);</text>
+<text x="572.0" y="150.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >fire every event</text>
+<text x="572.0" y="169.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >now due</text>
+<path d="M727.0,134.0 L735.0,134.0" fill="none" stroke="#9da7b3" stroke-width="1.6" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="736.0" y="78.0" width="168.0" height="112.0" rx="10" fill="#0d2616" stroke="#46d17a" stroke-width="1.4" />
+<text x="750.0" y="103.6" class="s" font-size="14.5" font-weight="650" fill="#9be8b4" text-anchor="start" >5  Return</text>
+<text x="750.0" y="131.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >tool results + one</text>
+<text x="750.0" y="150.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >&lt;events&gt; message;</text>
+<text x="750.0" y="169.0" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >reward when done</text>
+<path d="M820.0,76.0 L820.0,62.0 L108.0,62.0 L108.0,75.0" fill="none" stroke="#7d8590" stroke-width="1.3" stroke-dasharray="4 4" marker-end="url(#ah-faint)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="449.4" y="53.6" width="61.3" height="16.9" rx="4" fill="#0f141b"/>
+<text x="480.0" y="66.0" class="s" font-size="13" font-weight="500" fill="#7d8590" text-anchor="middle" >next turn</text>
+<rect x="24.0" y="236.0" width="912.0" height="186.0" rx="14" fill="none" stroke="#3d444d" stroke-width="1.4" stroke-dasharray="5 4" />
+<path d="M464.0,192.0 L464.0,234.0" fill="none" stroke="#4c8dff" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="40.0" y="262.0" class="s" font-size="14" font-weight="650" fill="#e6edf3" text-anchor="start" >Zoom on step 3:  browser_click(ref=&quot;e14&quot;)  at 16:48:00, from the real dinner episode</text>
+<rect x="38.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
+<text x="49.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Browser</text>
+<text x="49.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >resolves [e14]</text>
+<text x="49.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >&quot;Add Butter</text>
+<text x="49.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >Chicken to cart&quot;</text>
+<path d="M175.0,332.0 L187.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="188.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
+<text x="199.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Form POST</text>
+<text x="199.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >same-process</text>
+<text x="199.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >WSGI-style call</text>
+<text x="199.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >to food.local</text>
+<path d="M325.0,332.0 L337.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="338.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
+<text x="349.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >App route</text>
+<text x="349.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >FoodApp handler</text>
+<text x="349.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >for the cart</text>
+<text x="349.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >action</text>
+<path d="M475.0,332.0 L487.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="488.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
+<text x="499.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >Backend</text>
+<text x="499.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >apps/food.py</text>
+<text x="499.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >validates and</text>
+<text x="499.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >adds the item</text>
+<path d="M625.0,332.0 L637.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="638.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
+<text x="649.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >World DB</text>
+<text x="649.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >cart row +</text>
+<text x="649.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >event log</text>
+<text x="649.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >food.cart_add</text>
+<path d="M775.0,332.0 L787.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="788.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
+<text x="799.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Snapshot</text>
+<text x="799.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >page re-rendered</text>
+<text x="799.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >→ text tree</text>
+<text x="799.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >with new refs</text>
+<text x="40.0" y="408.0" class="s" font-size="13.5" font-weight="400" fill="#9da7b3" text-anchor="start" >Then the clock moves +5 s (browser_click&#x27;s cost) and the next click runs at 16:48:05.</text>
+<text x="24.0" y="452.0" class="s" font-size="15" font-weight="650" fill="#e6edf3" text-anchor="start" >Three timing rules</text>
+<rect x="24.0" y="468.0" width="100.6" height="24.0" rx="12.0" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.1" />
+<text x="74.3" y="484.6" class="m" font-size="13" font-weight="600" fill="#a5c8ff" text-anchor="middle" >plain call</text>
+<text x="150.0" y="484.5" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >clock += the tool&#x27;s cost, then every event now due fires</text>
+<rect x="24.0" y="498.0" width="52.2" height="24.0" rx="12.0" fill="#2e2109" stroke="#f5b83d" stroke-width="1.1" />
+<text x="50.1" y="514.5" class="m" font-size="13" font-weight="600" fill="#fcd38a" text-anchor="middle" >wait</text>
+<text x="150.0" y="514.5" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >jump straight to the next matching event (capped at 48 h)</text>
+<rect x="24.0" y="528.0" width="84.5" height="24.0" rx="12.0" fill="#0d2616" stroke="#46d17a" stroke-width="1.1" />
+<text x="66.2" y="544.5" class="m" font-size="13" font-weight="600" fill="#9be8b4" text-anchor="middle" >end_task</text>
+<text x="150.0" y="544.5" class="s" font-size="13.5" font-weight="400" fill="#e6edf3" text-anchor="start" >go idle until the deadline; a new request or a problem wakes the agent</text>
+</svg>

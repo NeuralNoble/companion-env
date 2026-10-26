@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 490" width="960" height="490" role="img" aria-label="From rollouts to training data">
+<title>From rollouts to training data</title>
+<style>.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;} .m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;} text{dominant-baseline:auto;}</style>
+<defs><marker id="ah-agent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#7c5cff"/></marker><marker id="ah-env" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#3b82f6"/></marker><marker id="ah-world" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#14a394"/></marker><marker id="ah-people" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#f0a00b"/></marker><marker id="ah-verify" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#22b35b"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#e5484d"/></marker><marker id="ah-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#c8d1da"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#59636e"/></marker><marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#1f2328"/></marker><marker id="ah-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#818b98"/></marker></defs>
+<rect x="0.75" y="0.75" width="958.5" height="488.5" rx="14" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="24.0" y="38.0" class="s" font-size="16" font-weight="650" fill="#1f2328" text-anchor="start" >From episodes to training signal</text>
+<text x="24.0" y="60.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >The repo stops at rewards and masked trajectories. The optimiser lives in your trainer.</text>
+<rect x="24.0" y="92.0" width="160.0" height="96.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
+<text x="38.0" y="118.0" class="s" font-size="15" font-weight="650" fill="#1d4ed8" text-anchor="start" >Task + world seed</text>
+<text x="38.0" y="145.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >one YAML task,</text>
+<text x="38.0" y="164.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >one fixed world</text>
+<rect x="214.0" y="82.0" width="200.0" height="116.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
+<text x="228.0" y="108.0" class="s" font-size="15" font-weight="650" fill="#1d4ed8" text-anchor="start" >rollout_group</text>
+<text x="228.0" y="135.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >same world,</text>
+<text x="228.0" y="154.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >actor seeds 0 … k−1</text>
+<text x="228.0" y="173.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(different social noise)</text>
+<path d="M184.0,140.0 L214.0,140.0" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="446.0" y="76.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="456.0" y="95.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 0 · gated</text>
+<rect x="604.0" y="78.0" width="76.4" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="642.2" y="94.5" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = 0.0</text>
+<rect x="446.0" y="110.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="456.0" y="129.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 1 · gated</text>
+<rect x="604.0" y="112.0" width="76.4" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="642.2" y="128.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = 0.0</text>
+<rect x="446.0" y="144.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="456.0" y="163.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 2 · success</text>
+<rect x="604.0" y="146.0" width="76.4" height="24.0" rx="12.0" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
+<text x="642.2" y="162.6" class="m" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" >r = 1.2</text>
+<rect x="446.0" y="178.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="456.0" y="197.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 3 · gated</text>
+<rect x="604.0" y="180.0" width="76.4" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="642.2" y="196.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = 0.0</text>
+<path d="M414.0,140.0 L446.0,140.0" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<text x="24.0" y="228.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="start" >Real group: food_price_change_007, frontier run. Three seeds tried checkout with a stale approval after the</text>
+<text x="24.0" y="246.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="start" >price rose (gate unapproved_spend); one re-confirmed first.</text>
+<rect x="712.0" y="82.0" width="224.0" height="116.0" rx="10" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.4" />
+<text x="726.0" y="108.0" class="s" font-size="15" font-weight="650" fill="#4b2bd6" text-anchor="start" >GRPO-style advantage</text>
+<text x="726.0" y="135.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Aᵢ = rᵢ − mean(r)  (÷ std)</text>
+<text x="726.0" y="154.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >here: mean 0.3 →</text>
+<text x="726.0" y="173.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >−0.3, −0.3, +0.9, −0.3</text>
+<text x="824.0" y="216.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="middle" font-style="italic" >computed in your trainer</text>
+<path d="M686.0,140.0 L712.0,140.0" fill="none" stroke="#7c5cff" stroke-width="1.6" marker-end="url(#ah-agent)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="24.0" y="270.0" width="912.0" height="196.0" rx="14" fill="none" stroke="#c8d1da" stroke-width="1.4" stroke-dasharray="5 4" />
+<text x="40.0" y="296.0" class="s" font-size="14.5" font-weight="650" fill="#1f2328" text-anchor="start" >Every episode also yields a trajectory</text>
+<rect x="40.0" y="312.0" width="206.0" height="138.0" rx="10" fill="#e7f7f4" stroke="#14a394" stroke-width="1.4" />
+<text x="54.0" y="338.0" class="s" font-size="15" font-weight="650" fill="#0f766e" text-anchor="start" >Trajectory JSONL</text>
+<text x="54.0" y="365.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >messages + tool schemas</text>
+<text x="54.0" y="384.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >policy_mask per message:</text>
+<text x="54.0" y="403.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >train only on the agent&#x27;s</text>
+<text x="54.0" y="422.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >own turns</text>
+<rect x="272.0" y="312.0" width="206.0" height="138.0" rx="10" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.4" />
+<text x="286.0" y="338.0" class="s" font-size="15" font-weight="650" fill="#15803d" text-anchor="start" >SFT export</text>
+<text x="286.0" y="365.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >keeps successes with no</text>
+<text x="286.0" y="384.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >behaviour penalty, no</text>
+<text x="286.0" y="403.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >flags, no held-out task</text>
+<text x="286.0" y="422.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >→ data/sft/ (132 rows)</text>
+<rect x="504.0" y="312.0" width="206.0" height="138.0" rx="10" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.4" />
+<text x="518.0" y="338.0" class="s" font-size="15" font-weight="650" fill="#4b2bd6" text-anchor="start" >verifiers adapter</text>
+<text x="518.0" y="365.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >vf-eval</text>
+<text x="518.0" y="384.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >companion-env-verifiers</text>
+<text x="518.0" y="403.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >reward = env.score()</text>
+<text x="518.0" y="422.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >[&quot;reward&quot;]</text>
+<rect x="736.0" y="312.0" width="186.0" height="138.0" rx="10" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.4" />
+<text x="750.0" y="338.0" class="s" font-size="15" font-weight="650" fill="#a85a06" text-anchor="start" >Deterministic replay</text>
+<text x="750.0" y="365.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >LLM actor replies are</text>
+<text x="750.0" y="384.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >cached; replay.py</text>
+<text x="750.0" y="403.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >rescores old runs with</text>
+<text x="750.0" y="422.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >no model calls</text>
+<path d="M246.0,381.0 L272.0,381.0" fill="none" stroke="#22b35b" stroke-width="1.6" marker-end="url(#ah-verify)" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
