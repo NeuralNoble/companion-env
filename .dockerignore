@@ -1,0 +1,15 @@
+.venv
+**/__pycache__
+*.egg-info
+.pytest_cache
+.git
+docs
+data
+companion_env/ui/web/node_modules
+companion_env/ui/web/src
+**/.DS_Store
+.env*
+*.key
+*.pem
+*actor_cache*.jsonl
+runs*.jsonl
