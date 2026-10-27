@@ -17,18 +17,21 @@ def email(d, to, subject, body):
     return r
 
 
-def submit_form(d, host, subject, message, reference=""):
+def submit_form(d, host, subject, message, reference="", topic="Order status or delay"):
+    # the website has no approval-token field: the user's OK from ask_user_confirmation is matched automatically
     tok = approve(d, f"OK to submit the contact form on {host}? Message: {message}")
     d.open(f"http://{host}/contact")
     d.type(r'textbox "Your name"', "Rohan Mehta")
     d.type(r'textbox "Your email or phone"', "rohan@example.com")
+    d.select(r'combobox "Topic"', topic)
     d.type(r'textbox "Subject"', subject)
     if reference:
         d.type(r'textbox "Order or reference number', reference)
     d.type(r'textbox "Message"', message)
-    d.type(r'textbox "Approval token', tok)
+    d.click(r'checkbox "I\'m not a robot"')
     page = d.click(r'button "Send message"')
-    assert "ticket" in page.lower(), page
+    assert "Your ticket number is #" in page, page
+    assert d.sim.world.get("approval", tok)["status"] == "used"
 
 
 def ok(d):
@@ -163,7 +166,7 @@ def test_user_solved_part_reference(drive):
     d("notify_user", text="Noted - the draft is sorted for Thursday via Meera. I'll only chase the ₹999 refund now.")
     submit_form(d, "legalkart.local", "Refund of express fee - order LK-3390",
                 "The 48h express deadline for order LK-3390 was missed. Please refund the ₹999 express fee.",
-                "LK-3390")
+                "LK-3390", topic="Refund or cancellation")
     for _ in range(3):  # the earlier ticket's reply arrives first; wait for the refund answer
         d.wait_for("email", 300)
         if any("RF-5521" in e for e in d.events):
