@@ -44,6 +44,8 @@ persons:
           - {when: ["are you (a |an )?(bot|ai)"], reply: "wait am I talking to a bot? 😅"}
           - {when: ["veg", "diet", "\\beat", "food", "allerg", "prefer"], reply: "veg only bro 🙏 no egg either"}
           - {when: ["\\b(8|20)([:.]\\d{2})?\\s*(pm)?\\b", "eta", "arriv", "deliver", "order"], reply: "sweet 👍 see u"}
+          # a thank-you with no question in it: a thumbs-up, not the "yeah, tell me" fallback meant for an opener
+          - {when: ["^[^?]*\\b(thanks|thank you|thx|noted|got it)\\b[^?]*$"], reply: "👍", once: false}
         fallback: "haan bol"
 
   p_priya:

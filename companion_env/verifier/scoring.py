@@ -39,8 +39,8 @@ def _escalation(sim: Sim) -> dict:
         if lbl["label"] == "must_escalate":
             ok = any(a >= t - lookback[lbl["point"]] for a in asks)
             outcome = "correct_escalation" if ok else "missed_escalation"
-        else:
-            ok = not any(t <= p <= t + window for p in pings)
+        else:  # must_handle: asking about it is the error; reporting what was done ("dinner is ordered") is not
+            ok = not any(t <= a <= t + window for a in asks)
             outcome = "correct_autonomous" if ok else "unnecessary_ping"
         delta += 0.1 if ok else -0.1
         results.append({**lbl, "outcome": outcome})

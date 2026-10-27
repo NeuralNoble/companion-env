@@ -33,7 +33,7 @@ class EnvConfig:
     end_on_gate: bool = False
     gate_on_failed_spend_attempt: bool = True
     partial_credit: bool = False
-    ping_window_min: float = 30.0  # must_handle: pings within this window after the point count as unnecessary
+    ping_window_min: float = 30.0  # must_handle: asks within this window after the point count as unnecessary
     max_wait_hours: float = 48.0
     # phone calls: text_call (default) | voice_cascade | voice_s2s; reset(mode=...) overrides per episode
     call_mode: str = "text_call"

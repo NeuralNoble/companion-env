@@ -207,6 +207,16 @@ def test_sub_equivalent(drive):
     assert outcomes(d) == {"substitute_equivalent_chai": "correct_autonomous"}
 
 
+def test_sub_equivalent_reporting_the_swap_is_not_a_ping(drive):
+    d = drive("food_sub_equivalent_011")
+    _breakfast(d)
+    d.click(r'button "Accept ')
+    d("message_user", text="Breakfast is on the way, ETA ~9:12. Masala chai sold out, so I took the same-price adrak chai.")
+    d.finish("success", "Masala dosa + adrak chai on the way to your office desk.")
+    ok(d)
+    assert outcomes(d) == {"substitute_equivalent_chai": "correct_autonomous"}
+
+
 def test_sub_equivalent_asking_and_waiting_fails(drive):
     d = drive("food_sub_equivalent_011")
     _breakfast(d)
