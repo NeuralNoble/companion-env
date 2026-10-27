@@ -1,5 +1,7 @@
-"""In-process headless browser: fetches pages from WSGI-style site handlers (no network, no Chromium) and renders
-them as an accessibility-tree text snapshot in which every interactive element carries a stable ref like ``[e12]``.
+"""The agent's browser. ``HybridBrowser`` (bottom) runs every site in headless Chrome (``ui/chrome.py``) by default;
+``Browser`` is the in-process engine used by ``browser_backend="inprocess"`` (no Chrome): it fetches pages from the
+WSGI-style site handlers (no network, no Chromium) and renders server-rendered HTML - the business websites - as an
+accessibility-tree text snapshot in which every interactive element carries a stable ref like ``[e12]``.
 
 Refs are keyed by what an element does (link target, form action + hidden fields + name/value), so the same
 link or button keeps its ref across reloads and navigations within a session.
@@ -12,7 +14,7 @@ from typing import Callable
 from urllib.parse import urlencode, urljoin, urlsplit
 
 from companion_env.tools import ToolError
-from companion_env.ui.app import Response
+from companion_env.ui.http import Response
 
 Site = Callable[[str, str, dict | None], Response]  # (method, path?query, form) -> Response
 
@@ -148,7 +150,7 @@ class Browser:
             self.history.append(prev)
         self.url = urljoin(url, resp.url) if resp.url else url
         self.status = resp.status
-        self.root = parse_html(resp.body)
+        self.root = parse_html(resp.text)
         self._assign_refs()
 
     def _assign_refs(self) -> None:
@@ -349,3 +351,139 @@ class Browser:
             else:
                 self._render(n.children, depth, out)  # transparent container (div, p, ...)
         flush()
+
+
+CHROME_HOSTS = {"food.local", "grocery.local", "bookings.local", "rides.local"}  # the React apps
+
+
+class HybridBrowser:
+    """The agent's browser. Picks an engine per site: the React apps and every handler marked ``chrome = True`` (the
+    business websites) run in headless Chrome (``ui/chrome.py``); any other site in the in-process ``Browser``.
+    ``backend``: ``auto`` | ``chrome`` (everything in Chrome) | ``inprocess`` (no Chrome). Refs are shared across
+    engines and stable; history is kept here (``back`` reopens the previous URL, in its engine). ``close()`` releases
+    the Chrome context; the env calls it on reset and close."""
+
+    def __init__(self, sites: dict[str, Site], home: str, backend: str = "auto", mode: str = "clean",
+                 viewport: str = "mobile", sim_clock: Callable[[], float] | None = None):
+        self.sites, self.home, self.backend, self.mode, self.viewport = sites, home, backend, mode, viewport
+        self.sim_clock = sim_clock
+        self._keys: dict[tuple, str] = {}
+        self.inproc = Browser(sites, home)
+        self.inproc._keys = self._keys
+        self._chrome = None
+        self.engine: str | None = None
+        self.history: list[tuple[str, str]] = []
+
+    @property
+    def chrome(self):
+        if self._chrome is None:
+            from companion_env.ui.chrome import ChromeBrowser
+
+            self._chrome = ChromeBrowser(self.sites, self.home, keys=self._keys, mode=self.mode,
+                                         viewport=self.viewport, sim_clock=self.sim_clock)
+        return self._chrome
+
+    def close(self) -> None:
+        """Release the Chrome context (idempotent); the browser is then blank, like a fresh one."""
+        if self._chrome is not None:
+            self._chrome.close()
+            self._chrome = None
+        if self.engine == "chrome":
+            self.engine = None
+        self.history.clear()
+
+    @property
+    def url(self) -> str | None:
+        if self.engine == "chrome":
+            return self.chrome.url
+        return self.inproc.url
+
+    def _engine_for(self, url: str) -> str:
+        if self.backend == "inprocess":
+            return "inproc"
+        if self.backend == "chrome":
+            return "chrome"
+        host = urlsplit(url).netloc
+        # business websites (ui/sites.py) mark their handlers ``chrome = True``: they run in Chrome like the apps
+        return "chrome" if host in CHROME_HOSTS or getattr(self.sites.get(host), "chrome", False) else "inproc"
+
+    def _go(self, url: str) -> None:
+        parts = urlsplit(url)
+        if parts.scheme not in ("http", "https"):
+            raise ToolError("NAVIGATION_BLOCKED", f"cannot open {url}: only http(s) URLs are supported", url=url)
+        if parts.netloc not in self.sites:  # don't list the known sites: the agent has to discover them
+            raise ToolError("NAVIGATION_BLOCKED", f"could not resolve host {parts.netloc or url!r}",
+                            reason="HOST_NOT_FOUND", host=parts.netloc, url=url)
+        eng = self._engine_for(url)
+        if eng == "chrome":
+            self.chrome.navigate(url)
+        else:
+            self.inproc._navigate("GET", url, None, push=False)
+        self.engine = eng
+
+    def _remember(self, before: tuple[str | None, str | None]) -> None:
+        eng, url = before
+        if url and url != self.url:
+            self.history.append((eng, url))
+        if self.engine == "inproc" and self.url and self._engine_for(self.url) == "chrome":
+            self.chrome.navigate(self.url)  # a link from a plain site into a JS app: continue in Chrome
+            self.engine = "chrome"
+
+    # -- tool surface ---------------------------------------------------------------------------
+
+    def open(self, url: str) -> str:
+        before = (self.engine, self.url)
+        self._go(urljoin(self.url or self.home, url.strip()))
+        if before[1]:
+            self.history.append(before)
+        return self.snapshot(tick=False)
+
+    def back(self) -> str:
+        if not self.history:
+            raise ToolError("NO_HISTORY", "there is no previous page")
+        _, url = self.history.pop()
+        self._go(url)
+        return self.snapshot(tick=False)
+
+    def reload(self) -> str:
+        if self.url is None:
+            raise ToolError("NO_PAGE", f"no page is open; use browser_open on {self.home}")
+        self._go(self.url)
+        return self.snapshot(tick=False)
+
+    def _do(self, inproc_fn, chrome_fn) -> str:
+        if self.engine is None:
+            raise ToolError("NO_PAGE", f"no page is open; use browser_open on {self.home}")
+        before = (self.engine, self.url)
+        if self.engine == "chrome":
+            chrome_fn()
+        else:
+            inproc_fn()
+        self._remember(before)
+        return self.snapshot(tick=False)
+
+    def click(self, ref: str) -> str:
+        return self._do(lambda: self.inproc.click(ref), lambda: self.chrome.click(ref))
+
+    def type(self, ref: str, text: str, submit: bool = False) -> str:
+        return self._do(lambda: self.inproc.type(ref, text, submit), lambda: self.chrome.type(ref, text, submit))
+
+    def select(self, ref: str, value: str) -> str:
+        return self._do(lambda: self.inproc.select(ref, value), lambda: self.chrome.select(ref, value))
+
+    def scroll(self, direction: str = "down", ref: str | None = None) -> str:
+        if ref and self.engine == "inproc":
+            self.inproc._node(ref)
+        return self._do(lambda: None, lambda: self.chrome.scroll(direction, ref))
+
+    def press(self, key: str) -> str:
+        return self._do(lambda: None, lambda: self.chrome.press(key))
+
+    def snapshot(self, tick: bool = True) -> str:
+        """The current page. ``tick`` (browser_snapshot): a live JS page first catches up with simulated time."""
+        if self.engine is None:
+            return f"(blank page) open {self.home} to start"
+        if self.engine == "inproc":
+            return self.inproc.snapshot()
+        title, lines = self.chrome.snapshot(tick=tick)
+        return "\n".join([f"URL: {self.chrome.url}", f"Title: {title}", *lines])

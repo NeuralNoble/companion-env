@@ -207,8 +207,8 @@ def _day(sim: Sim, t: float) -> str:
     return "Today" if d == today else ("Tomorrow" if (d - today).days == 1 else f"{sim.clock.dt(t):%a %d %b}")
 
 
-def checkout(sim: Sim, slot_id: str = "express", address: str = "home", approval_token: str | None = None) -> dict:
-    check_injected_failure(sim, "grocery_checkout")
+def validate_checkout(sim: Sim, slot_id: str = "express") -> tuple[dict, dict, float, float, float]:
+    """The checks checkout makes before payment: (cart, slot, start, end, eta). Raises ToolError."""
     cfg = config(sim)
     c = cart(sim)
     if not c["items"]:
@@ -233,6 +233,12 @@ def checkout(sim: Sim, slot_id: str = "express", address: str = "home", approval
         if slot["start"] < sim.clock.now + 30 * 60:
             raise ToolError("SLOT_CLOSED", "that slot no longer takes orders; pick a later one")
         start, end, eta = slot["start"], slot["end"], slot["start"] + 20 * 60
+    return c, slot, start, end, eta
+
+
+def checkout(sim: Sim, slot_id: str = "express", address: str = "home", approval_token: str | None = None) -> dict:
+    check_injected_failure(sim, "grocery_checkout")
+    c, slot, start, end, eta = validate_checkout(sim, slot_id)
     addresses = sim.world.principal()["addresses"] or {}
     addr = addresses.get(address, address)
     oid = sim.world.new_id("gro")

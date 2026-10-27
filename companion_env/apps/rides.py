@@ -1,4 +1,5 @@
-"""Ride-hailing backend (ZipRide at rides.local): place book + travel-time model, quotes per ride type with
+"""Ride-hailing backend behind the Ubar app at rides.local (the config's company name, default "ZipRide", names the
+app only when a task changes it): place book + travel-time model, quotes per ride type with
 time-varying surge and expiry, booking through the wallet approval gate, driver assignment over sim time,
 driver cancellation and reassignment, user cancellation fees, scheduled rides, completion with a final fare
 (within ``fare_variance`` of the quote) and receipts.
@@ -32,6 +33,44 @@ CANCELLABLE = ("scheduled", "searching", "driver_assigned", "arrived")
 PROGRESS = ["searching", "driver_assigned", "arrived", "on_trip", "completed"]
 SCHEDULE_LEAD = 15 * 60  # a scheduled ride starts looking for a driver 15 min before pickup
 BOARDING = 2 * 60
+
+
+# What a driver drives on each ride type. A driver record has one car (the task's data, e.g. "Maruti Dzire (white)");
+# on a ride of another class - a bike taxi, an auto, a hatchback for Mini, an SUV for XL - the driver is shown with a
+# vehicle of that class instead (stable per driver and ride type), so an auto never arrives as a sedan.
+FLEET = {
+    "bike": ["Hero Splendor Plus (black)", "Honda Shine (grey)", "Bajaj Pulsar 150 (blue)", "TVS Apache RTR 160 (red)",
+             "Honda Activa 6G (white)", "TVS Jupiter (grey)"],
+    "auto": ["Bajaj RE auto rickshaw (green and yellow)", "TVS King auto rickshaw (green and yellow)",
+             "Piaggio Ape City auto rickshaw (green and yellow)", "Mahindra Alfa auto rickshaw (green and yellow)"],
+    "mini": ["Maruti WagonR (blue)", "Maruti Swift (white)", "Hyundai Grand i10 (grey)", "Maruti Celerio (silver)",
+             "Tata Tiago (white)", "Maruti Alto K10 (red)"],
+    "sedan": ["Maruti Dzire (white)", "Hyundai Aura (silver)", "Honda Amaze (grey)", "Toyota Etios (white)",
+              "Tata Tigor EV (teal)", "Hyundai Xcent (black)"],
+    "xl": ["Maruti Ertiga (white)", "Toyota Innova Crysta (silver)", "Kia Carens (grey)", "Mahindra Marazzo (white)"],
+}
+_MODEL_CLASS = {v.split(" (")[0].lower(): k for k, vs in FLEET.items() for v in vs}
+
+
+def vehicle(sim: Sim, d: dict, ride_type: str) -> dict:
+    """{"car": "Model (colour)", "plate": ...} the driver ``d`` arrives in on a ``ride_type`` ride. The driver's own
+    car when it fits the ride type (or the type/car is one this table doesn't know: task data wins for cars);
+    otherwise a vehicle of the right class with a matching plate series (bikes ...S.., autos 1R..)."""
+    own = {"car": d["car"], "plate": d["plate"]}
+    fleet = FLEET.get(ride_type)
+    have = _MODEL_CLASS.get((d["car"] or "").split(" (")[0].lower())
+    if fleet is None or have == ride_type or (have is None and ride_type not in ("bike", "auto")):
+        return own
+    rng = seeded(sim, "vehicle", d["id"], ride_type)
+    car = rng.choice(fleet)
+    digits, letters = rng.randrange(1000, 9999), "ABCDEFGHJKLMNPRSTUVWXYZ"
+    if ride_type == "bike":
+        plate = f"DL {rng.randrange(1, 13):02d} S{rng.choice(letters)} {digits}"
+    elif ride_type == "auto":
+        plate = f"DL 1R{rng.choice(letters)} {digits}"
+    else:
+        plate = f"DL {rng.randrange(1, 13):02d} {rng.choice('CDKLMRST')}{rng.choice(letters)} {digits}"
+    return {"car": car, "plate": plate}
 
 
 def config(sim: Sim) -> dict:
@@ -271,7 +310,8 @@ def _assign(sim: Sim, r: dict) -> None:
                 drivers_json=[*(r["drivers"] or []), d["id"]])
     sim.log("rides.driver_assigned", {"ride_id": r["id"], "driver": d["id"], "eta": eta,
                                       "reassigned": len(r["drivers"]) > 1}, actor="env")
-    _notify(sim, r, f"driver {d['name']} ({d['car']}, {d['plate']}) assigned, arriving at "
+    v = vehicle(sim, d, r["ride_type"])
+    _notify(sim, r, f"driver {d['name']} ({v['car']}, {v['plate']}) assigned, arriving at "
                     f"{sim.clock.dt(eta):%H:%M}", wake=False)
     sim.queue.push(eta, "ride_tick", ride_id=r["id"], stage="arrive", driver=d["id"])
 

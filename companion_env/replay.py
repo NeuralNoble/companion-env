@@ -59,8 +59,8 @@ def main(argv: list[str] | None = None) -> None:
     out = open(args.out, "w") if args.out else None
     for line in open(args.runs):
         rec = json.loads(line)
-        env = CompanionEnv(tasks, EnvConfig(actor_mode="llm", max_turns=args.max_turns), backend)
-        score = replay(env, rec)
+        with CompanionEnv(tasks, EnvConfig(actor_mode="llm", max_turns=args.max_turns), backend) as env:
+            score = replay(env, rec)
         old = rec.get("score") or {}
         print(json.dumps({"task_id": rec["task_id"], "actor_seed": rec["actor_seed"],
                           "old": {"reward": old.get("reward"), "success": old.get("success")},

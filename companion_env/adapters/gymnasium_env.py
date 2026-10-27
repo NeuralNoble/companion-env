@@ -37,3 +37,6 @@ class CompanionGymEnv(gym.Env):
         else:
             obs, reward, terminated, truncated, info = self.env.step(parsed)
         return json.dumps(obs, ensure_ascii=False), reward, terminated, truncated, info
+
+    def close(self):
+        self.env.close()  # release the episode's headless-Chrome context

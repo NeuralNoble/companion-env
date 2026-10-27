@@ -70,8 +70,9 @@ def notify_user(sim: Sim, text: str, priority: str = "normal"):
     "ask_user_confirmation",
     "user",
     5,
-    "Ask the user to approve an action. For any spend, include the exact amount: an approval returns an "
-    "approval_token (in a later event) that checkout and payment tools require.",
+    "Ask the user to approve an action. For a spend, include the amount: once approved (a later event), the next "
+    "in-app card or wallet payment, or wallet_pay, of up to that amount uses the approval automatically (each "
+    "approval pays once). Paying by UPI in an app asks the user on their phone instead.",
     {
         "summary": S("what you want to do, concisely, with options and your recommendation"),
         "amount": N("amount in INR to be approved, if this is a spend"),

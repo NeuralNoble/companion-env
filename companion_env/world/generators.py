@@ -19,6 +19,24 @@ DECOY_ITEMS = {
     "fast_food": [("Veg Burger", True), ("Chicken Burger", False), ("Fries", True), ("Cold Coffee", True)],
 }
 AREAS = ["Hauz Khas", "Saket", "Green Park", "Malviya Nagar", "Lajpat Nagar"]
+# A generated restaurant is named for what it sells. The draws above are unchanged (a seed's cuisines, menus, prices,
+# hours and ratings are exactly as before); a drawn name that doesn't fit the menu ("Momo Mia" selling dal makhani,
+# "Thali House" selling noodles) is swapped for one from its cuisine's list.
+DECOY_NAMES_BY_CUISINE = {
+    "north_indian": ["Spice Route", "Tandoor Tales", "Dilli Rasoi", "Punjab Tadka"],
+    "chinese": ["Wok Express", "Chopstick House", "Red Lantern", "Golden Dragon"],
+    "south_indian": ["Dosa Plaza", "Sagar Ratna Express", "Idli Junction", "Chennai Tiffins"],
+    "fast_food": ["Burger Barn", "Bun Stop", "Patty Shack", "Fry Day Diner"],
+}
+
+
+def _decoy_name(drawn: str, cuisine: str, used: set[str]) -> str:
+    pool = DECOY_NAMES_BY_CUISINE[cuisine]
+    if drawn in pool and drawn not in used:
+        return drawn
+    start = DECOY_NAMES.index(drawn) % len(pool)  # deterministic, and draws nothing from the world RNG
+    return next((pool[(start + i) % len(pool)] for i in range(len(pool)) if pool[(start + i) % len(pool)] not in used),
+                drawn)
 
 
 def _persona_row(world: World, pid: str, persona: dict) -> None:
@@ -51,8 +69,11 @@ def _add_business(world: World, bid: str, b: dict) -> None:
 
 
 def _decoys(world: World, rng: random.Random, n: int) -> None:
-    for k, name in enumerate(rng.sample(DECOY_NAMES, n)):
+    used: set[str] = set()
+    for k, drawn in enumerate(rng.sample(DECOY_NAMES, n)):
         cuisine = rng.choice(sorted(DECOY_ITEMS))
+        name = _decoy_name(drawn, cuisine, used)
+        used.add(name)
         bid = f"biz_decoy_{k + 1}"
         opens = rng.choice(["10:00", "11:00", "12:00"])
         closes = rng.choice(["15:00", "22:00", "23:00", "23:30"])

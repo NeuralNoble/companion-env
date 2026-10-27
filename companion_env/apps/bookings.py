@@ -25,7 +25,6 @@ from companion_env.sim import Sim, on_event
 from companion_env.tools import ToolError
 
 HOLD_MINUTES = 5
-CATEGORY_LABELS = {"restaurant": "Restaurants", "clinic": "Clinics", "salon": "Salons"}
 ACTIVE = ("confirmed",)
 
 

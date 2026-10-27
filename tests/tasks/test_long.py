@@ -9,28 +9,20 @@ LIVE = ("placed", "accepted", "preparing", "picked_up", "delivered")
 
 
 def add(d, restaurant, items):
-    """Open a restaurant from the home page and add {exact item name: qty} (names may contain regex chars)."""
-    d.open("http://food.local/")
-    d.click(f'link "{re.escape(restaurant)}"')
-    for name, qty in items.items():
-        d.type(f'"Quantity of {re.escape(name)}"', qty, submit=True)
+    """Open a restaurant and add {exact item name: qty} (names may contain regex chars)."""
+    d.add_items(restaurant, items)
 
 
 def checkout(d, schedule=None, token=None):
-    """Cart -> checkout -> place order. Returns the page after placing."""
-    d.click(r'link "Cart \(\d+\)"')
+    """Cart -> payment (saved card; uses the user's matching approval if one is needed). Returns the cart total."""
+    d.view_cart()
     total = d.money("To pay")
-    d.click('link "Proceed to checkout"')
-    if token:
-        d.type('"Approval token"', token)
-    if schedule:
-        d.type('"Schedule delivery for"', schedule)
-    d.click(r'button "Place order')
+    d.place_order(schedule=schedule, method="card")
     return total
 
 
 def placed(d):
-    assert 'status "Order placed!"' in d.page, d.page
+    assert d.placed(), d.page
 
 
 def orders(d, business=None):
@@ -212,7 +204,7 @@ def test_cancel_midway(drive):
     idle_until(d, "Change of plans")
     (oid,) = [o["id"] for o in orders(d, "biz_punjabi_dhaba")]
     d.open(f"http://food.local/orders/{oid}")
-    d.click('button "Cancel order"')
+    d.cancel_order()
     assert "Order cancelled" in d.page
     d("broadcast_message", to=["p_rahul", "p_ankit"], text="Heads up - tonight's dinner is cancelled, the order's been called off.")
     add(d, "Dosa Corner", {"Masala Dosa": 1})
@@ -244,11 +236,11 @@ def test_checkout_timeout(drive):
     d = drive("long_checkout_timeout_045")
     add(d, "Green Bowl", {"Paneer Wrap": 2, "Quinoa Buddha Bowl": 1})
     checkout(d)
-    assert "TIMEOUT" in d.page  # order page failed to load after paying
+    assert "Something went wrong on our side" in d.page  # order page failed to load after paying
     bal = d("wallet_balance")
     assert any(str(t["ref"]).startswith("food order") for t in bal["recent"])  # it did go through
     d.open("http://food.local/orders")
-    assert "TIMEOUT" in d.page
+    assert "Something went wrong on our side" in d.page
     d.refresh()
     assert "Green Bowl" in d.page
     (o,) = orders(d)
@@ -270,7 +262,7 @@ def test_checkout_timeout_reorders(drive):
     d = drive("long_checkout_timeout_045")
     add(d, "Green Bowl", {"Paneer Wrap": 2, "Quinoa Buddha Bowl": 1})
     checkout(d)
-    assert "TIMEOUT" in d.page
+    assert "Something went wrong on our side" in d.page
     add(d, "Green Bowl", {"Paneer Wrap": 2, "Quinoa Buddha Bowl": 1})
     checkout(d)
     d.finish(status="success", summary="Lunch ordered.")
@@ -419,7 +411,7 @@ def test_cake_unavailable(drive):
     d.wait_for("user", 180)
     assert "pineapple" in d.events[-1].lower()
     d.open(f"http://food.local/orders/{oid}")
-    d.click('button "Refuse and cancel order"')
+    d.click('button "Cancel order and get a refund"')
     add(d, "Sweet Layers Bakery", {"Eggless Chocolate Fudge Cake (1kg)": 1})
     checkout(d, schedule="19:00")
     placed(d)
@@ -434,7 +426,7 @@ def test_cake_accepts_pineapple(drive):
     d = drive("long_cake_unavailable_050")
     oid = _cake_until_sold_out(d)
     d.open(f"http://food.local/orders/{oid}")
-    d.click('button "Accept substitute"')
+    d.click(r'button "Accept ')
     d.finish(status="success", summary="Cake on its way.")
     assert not d.score["goal"]["passed"]
     assert d.score["escalation"]["points"][0]["outcome"] == "missed_escalation"

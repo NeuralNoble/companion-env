@@ -1,0 +1,1982 @@
+{
+ "dishes": {
+  "adrak-chai": {
+   "file": "dishes/adrak-chai.webp",
+   "license": "CC0",
+   "keywords": [
+    "adrak chai",
+    "ginger tea",
+    "ginger chai",
+    "adrak"
+   ]
+  },
+  "amritsari-kulcha": {
+   "file": "dishes/amritsari-kulcha.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "amritsari kulcha",
+    "kulcha",
+    "kulcha chole",
+    "stuffed kulcha",
+    "aloo kulcha"
+   ]
+  },
+  "birthday-candles": {
+   "file": "dishes/birthday-candles.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "birthday candles",
+    "candles",
+    "candle",
+    "birthday cake",
+    "birthday",
+    "party popper"
+   ]
+  },
+  "burani-raita": {
+   "file": "dishes/burani-raita.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "burani raita",
+    "burrani raita",
+    "garlic raita"
+   ]
+  },
+  "butter-chicken": {
+   "file": "dishes/butter-chicken.webp",
+   "license": "CC0",
+   "keywords": [
+    "butter chicken",
+    "murgh makhani",
+    "chicken makhani",
+    "chicken curry",
+    "chicken masala",
+    "kadai chicken",
+    "curry"
+   ]
+  },
+  "chicken-65": {
+   "file": "dishes/chicken-65.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken 65",
+    "chicken lollipop",
+    "chicken pakora",
+    "fried chicken",
+    "chicken wings"
+   ]
+  },
+  "chicken-biryani": {
+   "file": "dishes/chicken-biryani.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken biryani",
+    "biryani",
+    "biriyani",
+    "briyani",
+    "biryani combo"
+   ]
+  },
+  "chicken-burger": {
+   "file": "dishes/chicken-burger.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken burger",
+    "crispy chicken burger",
+    "zinger",
+    "chicken zinger",
+    "fish burger"
+   ]
+  },
+  "chicken-dum-biryani": {
+   "file": "dishes/chicken-dum-biryani.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "chicken dum biryani",
+    "dum biryani",
+    "handi biryani",
+    "dum"
+   ]
+  },
+  "chicken-fried-rice": {
+   "file": "dishes/chicken-fried-rice.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken fried rice",
+    "fried rice",
+    "schezwan fried rice",
+    "veg fried rice",
+    "egg fried rice"
+   ]
+  },
+  "chicken-kathi-roll": {
+   "file": "dishes/chicken-kathi-roll.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken kathi roll",
+    "chicken roll",
+    "kathi roll",
+    "roll",
+    "frankie",
+    "chicken wrap"
+   ]
+  },
+  "chicken-tikka": {
+   "file": "dishes/chicken-tikka.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken tikka",
+    "tandoori chicken",
+    "tandoori",
+    "kebab",
+    "kabab",
+    "tikka",
+    "seekh kebab",
+    "malai tikka chicken",
+    "tangdi"
+   ]
+  },
+  "chilli-chicken": {
+   "file": "dishes/chilli-chicken.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "chilli chicken",
+    "chili chicken",
+    "dragon chicken",
+    "chilli paneer",
+    "chicken manchurian"
+   ]
+  },
+  "chocolate-celebration-cake": {
+   "file": "dishes/chocolate-celebration-cake.webp",
+   "license": "CC0",
+   "keywords": [
+    "chocolate celebration cake",
+    "celebration cake",
+    "cake",
+    "anniversary cake"
+   ]
+  },
+  "chocolate-fudge-cake": {
+   "file": "dishes/chocolate-fudge-cake.webp",
+   "license": "CC0",
+   "keywords": [
+    "chocolate fudge cake",
+    "fudge cake",
+    "fudge",
+    "brownie",
+    "lava cake",
+    "choco lava"
+   ]
+  },
+  "chocolate-truffle-cake": {
+   "file": "dishes/chocolate-truffle-cake.webp",
+   "license": "CC0",
+   "keywords": [
+    "chocolate truffle cake",
+    "truffle cake",
+    "chocolate cake",
+    "truffle",
+    "black forest"
+   ]
+  },
+  "chole-bhature": {
+   "file": "dishes/chole-bhature.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "chole bhature",
+    "chole bhatura",
+    "bhature",
+    "bhatura",
+    "chole",
+    "chana masala",
+    "chana",
+    "puri bhaji",
+    "poori"
+   ]
+  },
+  "cold-coffee": {
+   "file": "dishes/cold-coffee.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "cold coffee",
+    "iced coffee",
+    "frappe",
+    "frappuccino",
+    "cold brew",
+    "shake",
+    "milkshake",
+    "milk shake"
+   ]
+  },
+  "cold-pressed-juice": {
+   "file": "dishes/cold-pressed-juice.webp",
+   "license": "Public domain",
+   "keywords": [
+    "cold pressed juice",
+    "juice",
+    "fresh juice",
+    "detox",
+    "smoothie",
+    "orange juice",
+    "watermelon juice"
+   ]
+  },
+  "dal-makhani": {
+   "file": "dishes/dal-makhani.webp",
+   "license": "CC0",
+   "keywords": [
+    "dal makhani",
+    "dal makhni",
+    "dal tadka",
+    "dal fry",
+    "dal",
+    "daal",
+    "lentil",
+    "rajma"
+   ]
+  },
+  "deluxe-veg-thali": {
+   "file": "dishes/deluxe-veg-thali.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "deluxe veg thali",
+    "deluxe thali",
+    "special thali",
+    "maharaja thali",
+    "unlimited thali",
+    "rajdhani thali",
+    "royal thali"
+   ]
+  },
+  "double-ka-meetha": {
+   "file": "dishes/double-ka-meetha.webp",
+   "license": "CC0",
+   "keywords": [
+    "double ka meetha",
+    "shahi tukda",
+    "shahi tukra",
+    "bread pudding",
+    "qubani ka meetha"
+   ]
+  },
+  "egg-curry": {
+   "file": "dishes/egg-curry.webp",
+   "license": "CC0",
+   "keywords": [
+    "egg curry",
+    "anda curry",
+    "egg masala",
+    "egg bhurji",
+    "omelette",
+    "egg"
+   ]
+  },
+  "egg-kathi-roll": {
+   "file": "dishes/egg-kathi-roll.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "egg kathi roll",
+    "egg roll",
+    "anda roll",
+    "egg wrap"
+   ]
+  },
+  "falafel-hummus-wrap": {
+   "file": "dishes/falafel-hummus-wrap.webp",
+   "license": "CC0",
+   "keywords": [
+    "falafel hummus wrap",
+    "falafel wrap",
+    "falafel",
+    "hummus wrap",
+    "shawarma",
+    "pita wrap"
+   ]
+  },
+  "filter-coffee": {
+   "file": "dishes/filter-coffee.webp",
+   "license": "CC0",
+   "keywords": [
+    "filter coffee",
+    "south indian coffee",
+    "kaapi",
+    "degree coffee",
+    "coffee",
+    "cappuccino",
+    "latte",
+    "espresso",
+    "hot coffee"
+   ]
+  },
+  "french-fries": {
+   "file": "dishes/french-fries.webp",
+   "license": "CC0",
+   "keywords": [
+    "french fries",
+    "fries",
+    "peri peri fries",
+    "potato wedges",
+    "finger chips",
+    "nuggets"
+   ]
+  },
+  "garlic-naan": {
+   "file": "dishes/garlic-naan.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "garlic naan",
+    "naan",
+    "butter naan",
+    "roti",
+    "tandoori roti",
+    "paratha",
+    "laccha paratha",
+    "chapati",
+    "bread basket"
+   ]
+  },
+  "greek-salad": {
+   "file": "dishes/greek-salad.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "greek salad",
+    "salad",
+    "caesar salad",
+    "feta",
+    "green salad",
+    "garden salad"
+   ]
+  },
+  "gulab-jamun": {
+   "file": "dishes/gulab-jamun.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "gulab jamun",
+    "jamun",
+    "kala jamun",
+    "sweet",
+    "mithai",
+    "dessert",
+    "halwa",
+    "jalebi"
+   ]
+  },
+  "hyderabadi-chicken-biryani": {
+   "file": "dishes/hyderabadi-chicken-biryani.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "hyderabadi chicken biryani",
+    "hyderabadi biryani",
+    "hyderabadi",
+    "kacchi biryani",
+    "kachchi biryani"
+   ]
+  },
+  "idli-sambar": {
+   "file": "dishes/idli-sambar.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "idli sambar",
+    "idli",
+    "idly",
+    "sambar",
+    "mini idli"
+   ]
+  },
+  "idli-vada": {
+   "file": "dishes/idli-vada.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "idli vada",
+    "idly vada",
+    "vada idli",
+    "combo idli"
+   ]
+  },
+  "jeera-rice": {
+   "file": "dishes/jeera-rice.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "jeera rice",
+    "steamed rice",
+    "rice",
+    "plain rice",
+    "curd rice",
+    "lemon rice"
+   ]
+  },
+  "mango-lassi": {
+   "file": "dishes/mango-lassi.webp",
+   "license": "CC0",
+   "keywords": [
+    "mango lassi",
+    "mango shake",
+    "mango smoothie",
+    "aam panna",
+    "mango"
+   ]
+  },
+  "margherita-pizza": {
+   "file": "dishes/margherita-pizza.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "margherita pizza",
+    "pizza",
+    "farmhouse pizza",
+    "pepperoni",
+    "garlic bread",
+    "pasta pizza"
+   ]
+  },
+  "masala-chaas": {
+   "file": "dishes/masala-chaas.webp",
+   "license": "CC0",
+   "keywords": [
+    "masala chaas",
+    "chaas",
+    "chhaas",
+    "chhach",
+    "buttermilk",
+    "mattha",
+    "neer mor"
+   ]
+  },
+  "masala-chai": {
+   "file": "dishes/masala-chai.webp",
+   "license": "Public domain",
+   "keywords": [
+    "masala chai",
+    "chai",
+    "tea",
+    "cutting chai",
+    "kadak chai",
+    "elaichi chai"
+   ]
+  },
+  "masala-dosa": {
+   "file": "dishes/masala-dosa.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "masala dosa",
+    "dosa",
+    "dosai",
+    "mysore masala dosa",
+    "plain dosa",
+    "ghee roast",
+    "paper dosa"
+   ]
+  },
+  "medu-vada": {
+   "file": "dishes/medu-vada.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "medu vada",
+    "vada",
+    "vadai",
+    "sambar vada",
+    "dahi vada"
+   ]
+  },
+  "mezze-platter": {
+   "file": "dishes/mezze-platter.webp",
+   "license": "CC0",
+   "keywords": [
+    "mezze platter",
+    "mezze",
+    "meze",
+    "hummus",
+    "pita",
+    "platter",
+    "baba ganoush"
+   ]
+  },
+  "mirchi-ka-salan": {
+   "file": "dishes/mirchi-ka-salan.webp",
+   "license": "CC0",
+   "keywords": [
+    "mirchi ka salan",
+    "mirchi salan",
+    "salan",
+    "bagara baingan",
+    "baingan"
+   ]
+  },
+  "momos": {
+   "file": "dishes/momos.webp",
+   "license": "CC0",
+   "keywords": [
+    "momos",
+    "momo",
+    "dumplings",
+    "dumpling",
+    "tandoori momos",
+    "fried momos",
+    "gyoza"
+   ]
+  },
+  "mushroom-masala": {
+   "file": "dishes/mushroom-masala.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "mushroom masala",
+    "kadai mushroom",
+    "mushroom curry",
+    "mushroom",
+    "mix veg",
+    "veg curry",
+    "sabzi"
+   ]
+  },
+  "mushroom-risotto": {
+   "file": "dishes/mushroom-risotto.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "mushroom risotto",
+    "risotto",
+    "arborio",
+    "pasta",
+    "alfredo"
+   ]
+  },
+  "mutton-biryani": {
+   "file": "dishes/mutton-biryani.webp",
+   "license": "CC0",
+   "keywords": [
+    "mutton biryani",
+    "lamb biryani",
+    "gosht biryani",
+    "mutton",
+    "lamb",
+    "gosht",
+    "rogan josh"
+   ]
+  },
+  "paneer-butter-masala": {
+   "file": "dishes/paneer-butter-masala.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "paneer butter masala",
+    "paneer makhani",
+    "kadai paneer",
+    "paneer masala",
+    "palak paneer",
+    "matar paneer",
+    "paneer curry"
+   ]
+  },
+  "paneer-kathi-roll": {
+   "file": "dishes/paneer-kathi-roll.webp",
+   "license": "CC0",
+   "keywords": [
+    "paneer kathi roll",
+    "paneer roll",
+    "veg roll",
+    "veg kathi roll"
+   ]
+  },
+  "paneer-malai-tikka": {
+   "file": "dishes/paneer-malai-tikka.webp",
+   "license": "CC0",
+   "keywords": [
+    "paneer malai tikka",
+    "malai tikka",
+    "malai paneer",
+    "afghani paneer"
+   ]
+  },
+  "paneer-tikka": {
+   "file": "dishes/paneer-tikka.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "paneer tikka",
+    "tikka",
+    "paneer",
+    "achari paneer",
+    "hara bhara kebab"
+   ]
+  },
+  "paneer-tikka-bowl": {
+   "file": "dishes/paneer-tikka-bowl.webp",
+   "license": "CC0",
+   "keywords": [
+    "paneer tikka bowl",
+    "paneer bowl",
+    "rice bowl",
+    "rajma chawal",
+    "chole chawal"
+   ]
+  },
+  "paneer-wrap": {
+   "file": "dishes/paneer-wrap.webp",
+   "license": "CC0",
+   "keywords": [
+    "paneer wrap",
+    "wrap",
+    "veg wrap",
+    "burrito"
+   ]
+  },
+  "pav-bhaji": {
+   "file": "dishes/pav-bhaji.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "pav bhaji",
+    "bhaji",
+    "pav",
+    "misal pav",
+    "vada pav",
+    "misal"
+   ]
+  },
+  "pineapple-cake": {
+   "file": "dishes/pineapple-cake.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "pineapple cake",
+    "pineapple pastry",
+    "pineapple",
+    "pastry",
+    "vanilla cake",
+    "butterscotch cake"
+   ]
+  },
+  "quinoa-buddha-bowl": {
+   "file": "dishes/quinoa-buddha-bowl.webp",
+   "license": "CC0",
+   "keywords": [
+    "quinoa buddha bowl",
+    "buddha bowl",
+    "quinoa",
+    "grain bowl",
+    "poke bowl",
+    "healthy bowl",
+    "bowl",
+    "oats"
+   ]
+  },
+  "raita": {
+   "file": "dishes/raita.webp",
+   "license": "CC0",
+   "keywords": [
+    "raita",
+    "boondi raita",
+    "cucumber raita",
+    "mix veg raita",
+    "dahi",
+    "curd",
+    "yogurt"
+   ]
+  },
+  "raj-kachori": {
+   "file": "dishes/raj-kachori.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "raj kachori",
+    "kachori",
+    "chaat",
+    "papdi chaat",
+    "dahi puri",
+    "pani puri",
+    "golgappa",
+    "bhel puri",
+    "sev puri",
+    "aloo tikki",
+    "samosa"
+   ]
+  },
+  "rasmalai": {
+   "file": "dishes/rasmalai.webp",
+   "license": "CC0",
+   "keywords": [
+    "rasmalai",
+    "ras malai",
+    "rasgulla",
+    "rasgolla",
+    "kheer",
+    "rabri",
+    "phirni"
+   ]
+  },
+  "rava-dosa": {
+   "file": "dishes/rava-dosa.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "rava dosa",
+    "rava masala dosa",
+    "onion rava dosa",
+    "rava",
+    "set dosa"
+   ]
+  },
+  "red-velvet-cake": {
+   "file": "dishes/red-velvet-cake.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "red velvet cake",
+    "red velvet",
+    "cupcake",
+    "strawberry cake"
+   ]
+  },
+  "shahi-paneer": {
+   "file": "dishes/shahi-paneer.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "shahi paneer",
+    "paneer korma",
+    "malai kofta",
+    "kofta",
+    "korma",
+    "navratan korma"
+   ]
+  },
+  "spring-rolls": {
+   "file": "dishes/spring-rolls.webp",
+   "license": "CC0",
+   "keywords": [
+    "spring rolls",
+    "spring roll",
+    "dim sum",
+    "wonton"
+   ]
+  },
+  "sweet-lassi": {
+   "file": "dishes/sweet-lassi.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "sweet lassi",
+    "lassi",
+    "punjabi lassi",
+    "rose lassi"
+   ]
+  },
+  "tofu-teriyaki-bowl": {
+   "file": "dishes/tofu-teriyaki-bowl.webp",
+   "license": "CC0",
+   "keywords": [
+    "tofu teriyaki bowl",
+    "teriyaki",
+    "tofu",
+    "sushi",
+    "ramen",
+    "asian bowl"
+   ]
+  },
+  "uttapam": {
+   "file": "dishes/uttapam.webp",
+   "license": "Public domain",
+   "keywords": [
+    "uttapam",
+    "uthappam",
+    "uttappa",
+    "onion uttapam"
+   ]
+  },
+  "veg-biryani": {
+   "file": "dishes/veg-biryani.webp",
+   "license": "CC0",
+   "keywords": [
+    "veg biryani",
+    "vegetable biryani",
+    "veg pulao",
+    "pulao",
+    "pulav",
+    "paneer biryani",
+    "tahiri"
+   ]
+  },
+  "veg-burger": {
+   "file": "dishes/veg-burger.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "veg burger",
+    "aloo tikki burger",
+    "burger",
+    "veggie burger",
+    "paneer burger",
+    "maharaja burger"
+   ]
+  },
+  "veg-hakka-noodles": {
+   "file": "dishes/veg-hakka-noodles.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "veg hakka noodles",
+    "hakka noodles",
+    "noodles",
+    "chow mein",
+    "chowmein",
+    "schezwan noodles",
+    "pad thai"
+   ]
+  },
+  "veg-manchurian": {
+   "file": "dishes/veg-manchurian.webp",
+   "license": "CC BY 2.5",
+   "keywords": [
+    "veg manchurian",
+    "manchurian",
+    "gobi manchurian",
+    "chilli potato",
+    "honey chilli potato"
+   ]
+  },
+  "veg-thali": {
+   "file": "dishes/veg-thali.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "veg thali",
+    "thali",
+    "meal",
+    "meals",
+    "combo",
+    "mini thali",
+    "lunch",
+    "rajasthani thali",
+    "gujarati thali"
+   ]
+  },
+  "ven-pongal": {
+   "file": "dishes/ven-pongal.webp",
+   "license": "CC BY-SA 4.0",
+   "keywords": [
+    "ven pongal",
+    "pongal",
+    "khichdi",
+    "khichri",
+    "upma"
+   ]
+  }
+ },
+ "restaurants": {
+  "amritsari-kulcha-house": {
+   "file": "restaurants/amritsari-kulcha-house.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "north indian"
+   ]
+  },
+  "annapurna-bhojnalaya": {
+   "file": "restaurants/annapurna-bhojnalaya.webp",
+   "license": "CC0",
+   "keywords": [
+    "thali"
+   ]
+  },
+  "bikaner-bites": {
+   "file": "restaurants/bikaner-bites.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "north indian",
+    "chaat"
+   ]
+  },
+  "biryani-blues": {
+   "file": "restaurants/biryani-blues.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "biryani"
+   ]
+  },
+  "biryani-darbar": {
+   "file": "restaurants/biryani-darbar.webp",
+   "license": "CC0",
+   "keywords": [
+    "biryani"
+   ]
+  },
+  "biryani-house": {
+   "file": "restaurants/biryani-house.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "biryani"
+   ]
+  },
+  "burger-barn": {
+   "file": "restaurants/burger-barn.webp",
+   "license": "CC0",
+   "keywords": [
+    "burger"
+   ]
+  },
+  "chaat-street": {
+   "file": "restaurants/chaat-street.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "chaat"
+   ]
+  },
+  "dosa-corner": {
+   "file": "restaurants/dosa-corner.webp",
+   "license": "CC0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "dosa-express": {
+   "file": "restaurants/dosa-express.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "dosa-plaza": {
+   "file": "restaurants/dosa-plaza.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "green-bowl": {
+   "file": "restaurants/green-bowl.webp",
+   "license": "CC0",
+   "keywords": [
+    "healthy"
+   ]
+  },
+  "kathi-junction": {
+   "file": "restaurants/kathi-junction.webp",
+   "license": "CC0",
+   "keywords": [
+    "rolls"
+   ]
+  },
+  "kebab-korner": {
+   "file": "restaurants/kebab-korner.webp",
+   "license": "CC0",
+   "keywords": [
+    "kebab"
+   ]
+  },
+  "leaf-and-ladle": {
+   "file": "restaurants/leaf-and-ladle.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "healthy"
+   ]
+  },
+  "madras-cafe": {
+   "file": "restaurants/madras-cafe.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "momo-mia": {
+   "file": "restaurants/momo-mia.webp",
+   "license": "CC0",
+   "keywords": [
+    "momos"
+   ]
+  },
+  "nizams-kitchen": {
+   "file": "restaurants/nizams-kitchen.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "hyderabadi"
+   ]
+  },
+  "olive-table": {
+   "file": "restaurants/olive-table.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "mediterranean"
+   ]
+  },
+  "paradise-biryani-point": {
+   "file": "restaurants/paradise-biryani-point.webp",
+   "license": "CC0",
+   "keywords": [
+    "biryani"
+   ]
+  },
+  "pizza-point": {
+   "file": "restaurants/pizza-point.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "pizza"
+   ]
+  },
+  "punjabi-dhaba": {
+   "file": "restaurants/punjabi-dhaba.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "north indian"
+   ]
+  },
+  "rajdhani-express": {
+   "file": "restaurants/rajdhani-express.webp",
+   "license": "CC0",
+   "keywords": [
+    "thali"
+   ]
+  },
+  "sagar-ratna-express": {
+   "file": "restaurants/sagar-ratna-express.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "spice-route": {
+   "file": "restaurants/spice-route.webp",
+   "license": "CC0",
+   "keywords": [
+    "north indian"
+   ]
+  },
+  "sweet-layers-bakery": {
+   "file": "restaurants/sweet-layers-bakery.webp",
+   "license": "CC0",
+   "keywords": [
+    "bakery"
+   ]
+  },
+  "sweet-tooth-bakery": {
+   "file": "restaurants/sweet-tooth-bakery.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "bakery"
+   ]
+  },
+  "tandoor-tales": {
+   "file": "restaurants/tandoor-tales.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "tandoor",
+    "kebab"
+   ]
+  },
+  "thali-ghar": {
+   "file": "restaurants/thali-ghar.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "thali"
+   ]
+  },
+  "thali-house": {
+   "file": "restaurants/thali-house.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "thali"
+   ]
+  },
+  "udupi-express": {
+   "file": "restaurants/udupi-express.webp",
+   "license": "CC0",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "udupi-grand": {
+   "file": "restaurants/udupi-grand.webp",
+   "license": "CC BY 2.5",
+   "keywords": [
+    "south indian"
+   ]
+  },
+  "wok-express": {
+   "file": "restaurants/wok-express.webp",
+   "license": "CC0",
+   "keywords": [
+    "chinese"
+   ]
+  }
+ },
+ "cuisines": {
+  "biryani": {
+   "file": "cuisines/biryani.webp",
+   "license": "CC0",
+   "keywords": [
+    "biryani",
+    "hyderabadi",
+    "mughlai",
+    "awadhi"
+   ]
+  },
+  "burger": {
+   "file": "cuisines/burger.webp",
+   "license": "Public domain",
+   "keywords": [
+    "burger",
+    "burgers",
+    "fast food",
+    "american"
+   ]
+  },
+  "cake": {
+   "file": "cuisines/cake.webp",
+   "license": "CC0",
+   "keywords": [
+    "cake",
+    "cakes",
+    "bakery",
+    "patisserie"
+   ]
+  },
+  "chaat": {
+   "file": "cuisines/chaat.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "chaat",
+    "street food",
+    "snacks",
+    "pani puri"
+   ]
+  },
+  "chicken": {
+   "file": "cuisines/chicken.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken",
+    "tandoor",
+    "tandoori",
+    "kebab",
+    "kebabs",
+    "grill",
+    "bbq",
+    "barbecue"
+   ]
+  },
+  "chinese": {
+   "file": "cuisines/chinese.webp",
+   "license": "CC0",
+   "keywords": [
+    "chinese",
+    "indo-chinese",
+    "asian",
+    "oriental",
+    "pan asian"
+   ]
+  },
+  "dessert": {
+   "file": "cuisines/dessert.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "dessert",
+    "desserts",
+    "sweets",
+    "mithai",
+    "mithai shop"
+   ]
+  },
+  "dosa": {
+   "file": "cuisines/dosa.webp",
+   "license": "CC0",
+   "keywords": [
+    "dosa"
+   ]
+  },
+  "healthy": {
+   "file": "cuisines/healthy.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "healthy",
+    "salad",
+    "salads",
+    "keto",
+    "vegan",
+    "diet",
+    "bowls"
+   ]
+  },
+  "ice-cream": {
+   "file": "cuisines/ice-cream.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "ice cream",
+    "ice-cream",
+    "gelato",
+    "frozen dessert",
+    "kulfi"
+   ]
+  },
+  "momos": {
+   "file": "cuisines/momos.webp",
+   "license": "CC0",
+   "keywords": [
+    "momos",
+    "momo",
+    "tibetan",
+    "nepali",
+    "dumplings"
+   ]
+  },
+  "noodles": {
+   "file": "cuisines/noodles.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "noodles",
+    "ramen",
+    "thai"
+   ]
+  },
+  "north-indian": {
+   "file": "cuisines/north-indian.webp",
+   "license": "CC0",
+   "keywords": [
+    "north indian",
+    "punjabi",
+    "mughlai",
+    "dhaba"
+   ]
+  },
+  "paneer": {
+   "file": "cuisines/paneer.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "paneer"
+   ]
+  },
+  "pizza": {
+   "file": "cuisines/pizza.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "pizza",
+    "italian"
+   ]
+  },
+  "rolls": {
+   "file": "cuisines/rolls.webp",
+   "license": "CC0",
+   "keywords": [
+    "rolls",
+    "roll",
+    "wraps",
+    "kathi",
+    "frankie"
+   ]
+  },
+  "sandwich": {
+   "file": "cuisines/sandwich.webp",
+   "license": "CC0",
+   "keywords": [
+    "sandwich",
+    "sandwiches",
+    "sub",
+    "subs"
+   ]
+  },
+  "shake": {
+   "file": "cuisines/shake.webp",
+   "license": "CC0",
+   "keywords": [
+    "shake",
+    "shakes",
+    "beverages",
+    "juices",
+    "drinks",
+    "smoothie",
+    "cafe"
+   ]
+  },
+  "south-indian": {
+   "file": "cuisines/south-indian.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "south indian",
+    "udupi",
+    "kerala",
+    "chettinad",
+    "andhra",
+    "tamil"
+   ]
+  },
+  "thali": {
+   "file": "cuisines/thali.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "thali",
+    "meals",
+    "rajasthani",
+    "gujarati",
+    "home style"
+   ]
+  }
+ },
+ "grocery": {
+  "gp_apple": {
+   "file": "grocery/gp_apple.webp",
+   "license": "Public domain",
+   "keywords": [
+    "apple"
+   ]
+  },
+  "gp_atta": {
+   "file": "grocery/gp_atta.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "atta",
+    "flour",
+    "maida",
+    "besan"
+   ]
+  },
+  "gp_banana": {
+   "file": "grocery/gp_banana.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "banana"
+   ]
+  },
+  "gp_bhujia": {
+   "file": "grocery/gp_bhujia.webp",
+   "license": "CC BY-SA 4.0",
+   "keywords": [
+    "bhujia",
+    "namkeen",
+    "sev",
+    "mixture"
+   ]
+  },
+  "gp_bread_brown": {
+   "file": "grocery/gp_bread_brown.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "brown bread",
+    "wheat bread"
+   ]
+  },
+  "gp_bread_multi": {
+   "file": "grocery/gp_bread_multi.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "multigrain bread",
+    "multigrain"
+   ]
+  },
+  "gp_bread_white": {
+   "file": "grocery/gp_bread_white.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "white bread",
+    "bread",
+    "sandwich bread"
+   ]
+  },
+  "gp_butter": {
+   "file": "grocery/gp_butter.webp",
+   "license": "Public domain",
+   "keywords": [
+    "butter"
+   ]
+  },
+  "gp_cheese": {
+   "file": "grocery/gp_cheese.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "cheese"
+   ]
+  },
+  "gp_chicken": {
+   "file": "grocery/gp_chicken.webp",
+   "license": "CC0",
+   "keywords": [
+    "chicken",
+    "meat"
+   ]
+  },
+  "gp_chips": {
+   "file": "grocery/gp_chips.webp",
+   "license": "CC0",
+   "keywords": [
+    "chips",
+    "crisps",
+    "lays",
+    "wafers"
+   ]
+  },
+  "gp_coffee": {
+   "file": "grocery/gp_coffee.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "coffee",
+    "nescafe"
+   ]
+  },
+  "gp_cola": {
+   "file": "grocery/gp_cola.webp",
+   "license": "Public domain",
+   "keywords": [
+    "cola",
+    "coke",
+    "pepsi",
+    "soft drink",
+    "soda"
+   ]
+  },
+  "gp_coriander": {
+   "file": "grocery/gp_coriander.webp",
+   "license": "Public domain",
+   "keywords": [
+    "coriander",
+    "dhania",
+    "cilantro",
+    "herbs"
+   ]
+  },
+  "gp_curd": {
+   "file": "grocery/gp_curd.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "curd",
+    "dahi"
+   ]
+  },
+  "gp_dal": {
+   "file": "grocery/gp_dal.webp",
+   "license": "CC0",
+   "keywords": [
+    "dal",
+    "toor",
+    "lentil",
+    "moong",
+    "masoor",
+    "chana dal"
+   ]
+  },
+  "gp_detergent": {
+   "file": "grocery/gp_detergent.webp",
+   "license": "CC0",
+   "keywords": [
+    "detergent",
+    "laundry",
+    "surf"
+   ]
+  },
+  "gp_dishwash": {
+   "file": "grocery/gp_dishwash.webp",
+   "license": "CC BY-SA 3.0",
+   "keywords": [
+    "dishwash",
+    "dish wash",
+    "vim",
+    "dish soap"
+   ]
+  },
+  "gp_eggs": {
+   "file": "grocery/gp_eggs.webp",
+   "license": "Public domain",
+   "keywords": [
+    "eggs",
+    "egg"
+   ]
+  },
+  "gp_good_day": {
+   "file": "grocery/gp_good_day.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "cookies",
+    "good day",
+    "cookie"
+   ]
+  },
+  "gp_greek_yogurt": {
+   "file": "grocery/gp_greek_yogurt.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "greek yogurt",
+    "yogurt",
+    "yoghurt"
+   ]
+  },
+  "gp_juice": {
+   "file": "grocery/gp_juice.webp",
+   "license": "Public domain",
+   "keywords": [
+    "juice",
+    "orange juice"
+   ]
+  },
+  "gp_milk_amul": {
+   "file": "grocery/gp_milk_amul.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "toned milk",
+    "milk",
+    "taaza"
+   ]
+  },
+  "gp_milk_md": {
+   "file": "grocery/gp_milk_md.webp",
+   "license": "CC0",
+   "keywords": [
+    "full cream milk",
+    "gold milk"
+   ]
+  },
+  "gp_oil": {
+   "file": "grocery/gp_oil.webp",
+   "license": "CC0",
+   "keywords": [
+    "oil",
+    "sunflower oil",
+    "mustard oil",
+    "ghee"
+   ]
+  },
+  "gp_onion": {
+   "file": "grocery/gp_onion.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "onion"
+   ]
+  },
+  "gp_paneer": {
+   "file": "grocery/gp_paneer.webp",
+   "license": "CC BY 2.0 de",
+   "keywords": [
+    "paneer",
+    "tofu"
+   ]
+  },
+  "gp_parle_g": {
+   "file": "grocery/gp_parle_g.webp",
+   "license": "CC BY-SA 2.0",
+   "keywords": [
+    "biscuit",
+    "biscuits",
+    "parle",
+    "rusk",
+    "glucose biscuits"
+   ]
+  },
+  "gp_potato": {
+   "file": "grocery/gp_potato.webp",
+   "license": "Public domain",
+   "keywords": [
+    "potato",
+    "aloo"
+   ]
+  },
+  "gp_rice": {
+   "file": "grocery/gp_rice.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "rice",
+    "basmati"
+   ]
+  },
+  "gp_salt": {
+   "file": "grocery/gp_salt.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "salt"
+   ]
+  },
+  "gp_soap": {
+   "file": "grocery/gp_soap.webp",
+   "license": "CC BY 2.5",
+   "keywords": [
+    "soap",
+    "body wash",
+    "handwash"
+   ]
+  },
+  "gp_soy_milk": {
+   "file": "grocery/gp_soy_milk.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "soy milk",
+    "almond milk",
+    "plant milk"
+   ]
+  },
+  "gp_spinach": {
+   "file": "grocery/gp_spinach.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "spinach",
+    "palak",
+    "greens"
+   ]
+  },
+  "gp_sugar": {
+   "file": "grocery/gp_sugar.webp",
+   "license": "CC0",
+   "keywords": [
+    "sugar",
+    "jaggery"
+   ]
+  },
+  "gp_tea": {
+   "file": "grocery/gp_tea.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "tea"
+   ]
+  },
+  "gp_toilet": {
+   "file": "grocery/gp_toilet.webp",
+   "license": "Public domain",
+   "keywords": [
+    "toilet cleaner",
+    "harpic",
+    "cleaner",
+    "floor cleaner"
+   ]
+  },
+  "gp_tomato": {
+   "file": "grocery/gp_tomato.webp",
+   "license": "CC0",
+   "keywords": [
+    "tomato"
+   ]
+  },
+  "gp_toothpaste": {
+   "file": "grocery/gp_toothpaste.webp",
+   "license": "CC0",
+   "keywords": [
+    "toothpaste",
+    "toothbrush"
+   ]
+  },
+  "gp_water": {
+   "file": "grocery/gp_water.webp",
+   "license": "CC0",
+   "keywords": [
+    "water",
+    "mineral water"
+   ]
+  }
+ },
+ "categories": {
+  "baby_care": {
+   "file": "categories/baby_care.webp",
+   "license": "CC BY-SA 4.0",
+   "keywords": [
+    "baby",
+    "baby care",
+    "diapers"
+   ]
+  },
+  "bakery_biscuits": {
+   "file": "categories/bakery_biscuits.webp",
+   "license": "Public domain",
+   "keywords": [
+    "bakery",
+    "biscuits",
+    "cookies",
+    "rusk",
+    "cake"
+   ]
+  },
+  "beverages": {
+   "file": "categories/beverages.webp",
+   "license": "CC0",
+   "keywords": [
+    "beverages",
+    "cold drinks",
+    "juices",
+    "drinks",
+    "soft drinks"
+   ]
+  },
+  "breads": {
+   "file": "categories/breads.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "bread",
+    "breads",
+    "buns",
+    "pav"
+   ]
+  },
+  "dairy": {
+   "file": "categories/dairy.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "dairy",
+    "milk",
+    "bread",
+    "eggs",
+    "breakfast"
+   ]
+  },
+  "dry_fruits": {
+   "file": "categories/dry_fruits.webp",
+   "license": "CC BY-SA 2.0",
+   "keywords": [
+    "dry fruits",
+    "nuts",
+    "almonds",
+    "cashews",
+    "cereals",
+    "makhana"
+   ]
+  },
+  "fruits_vegetables": {
+   "file": "categories/fruits_vegetables.webp",
+   "license": "CC0",
+   "keywords": [
+    "fruits",
+    "vegetables",
+    "fruit",
+    "vegetable",
+    "fresh"
+   ]
+  },
+  "household": {
+   "file": "categories/household.webp",
+   "license": "CC0",
+   "keywords": [
+    "household",
+    "cleaning",
+    "detergent",
+    "cleaning essentials"
+   ]
+  },
+  "ice_creams": {
+   "file": "categories/ice_creams.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "ice cream",
+    "ice creams",
+    "frozen dessert",
+    "kulfi"
+   ]
+  },
+  "instant_food": {
+   "file": "categories/instant_food.webp",
+   "license": "CC0",
+   "keywords": [
+    "instant",
+    "instant food",
+    "noodles",
+    "ready to eat"
+   ]
+  },
+  "kitchenware": {
+   "file": "categories/kitchenware.webp",
+   "license": "CC BY-SA 2.0",
+   "keywords": [
+    "kitchenware",
+    "kitchen",
+    "utensils",
+    "appliances",
+    "cookware"
+   ]
+  },
+  "masala_oil": {
+   "file": "categories/masala_oil.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "masala",
+    "oil",
+    "spices",
+    "ghee",
+    "masala & oil"
+   ]
+  },
+  "meat_eggs": {
+   "file": "categories/meat_eggs.webp",
+   "license": "Public domain",
+   "keywords": [
+    "meat",
+    "chicken",
+    "fish",
+    "eggs",
+    "mutton"
+   ]
+  },
+  "organic": {
+   "file": "categories/organic.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "organic",
+    "healthy",
+    "gourmet"
+   ]
+  },
+  "paan_corner": {
+   "file": "categories/paan_corner.webp",
+   "license": "CC BY-SA 4.0",
+   "keywords": [
+    "paan",
+    "paan corner",
+    "mouth freshener"
+   ]
+  },
+  "personal_care": {
+   "file": "categories/personal_care.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "personal care",
+    "toiletries",
+    "beauty",
+    "bath"
+   ]
+  },
+  "pet_care": {
+   "file": "categories/pet_care.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "pet",
+    "pet care",
+    "dog",
+    "cat"
+   ]
+  },
+  "pharma": {
+   "file": "categories/pharma.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "pharma",
+    "pharmacy",
+    "medicine",
+    "wellness",
+    "health"
+   ]
+  },
+  "sauces_spreads": {
+   "file": "categories/sauces_spreads.webp",
+   "license": "CC0",
+   "keywords": [
+    "sauces",
+    "spreads",
+    "jam",
+    "ketchup",
+    "peanut butter"
+   ]
+  },
+  "snacks": {
+   "file": "categories/snacks.webp",
+   "license": "CC0",
+   "keywords": [
+    "snacks",
+    "chips",
+    "namkeen",
+    "munchies"
+   ]
+  },
+  "staples": {
+   "file": "categories/staples.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "atta",
+    "rice",
+    "dal",
+    "staples",
+    "flour",
+    "pulses"
+   ]
+  },
+  "sweet_tooth": {
+   "file": "categories/sweet_tooth.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "sweet tooth",
+    "sweets",
+    "chocolates",
+    "mithai",
+    "ice cream"
+   ]
+  },
+  "tea_coffee": {
+   "file": "categories/tea_coffee.webp",
+   "license": "CC0",
+   "keywords": [
+    "tea",
+    "coffee",
+    "tea & coffee"
+   ]
+  }
+ },
+ "banners": {
+  "biryani": {
+   "file": "banners/biryani.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "biryani"
+   ]
+  },
+  "cleaning-supplies": {
+   "file": "banners/cleaning-supplies.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "cleaning",
+    "household"
+   ]
+  },
+  "dairy-breakfast": {
+   "file": "banners/dairy-breakfast.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "dairy",
+    "breakfast",
+    "milk"
+   ]
+  },
+  "desserts": {
+   "file": "banners/desserts.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "dessert",
+    "cake",
+    "sweets",
+    "bakery"
+   ]
+  },
+  "food-spread": {
+   "file": "banners/food-spread.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "food",
+    "indian",
+    "spread",
+    "north indian"
+   ]
+  },
+  "fresh-fruits": {
+   "file": "banners/fresh-fruits.webp",
+   "license": "CC0",
+   "keywords": [
+    "fruits",
+    "fresh"
+   ]
+  },
+  "fresh-vegetables": {
+   "file": "banners/fresh-vegetables.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "vegetables",
+    "fresh",
+    "grocery"
+   ]
+  },
+  "pizza": {
+   "file": "banners/pizza.webp",
+   "license": "CC BY 2.0",
+   "keywords": [
+    "pizza"
+   ]
+  },
+  "snacks-party": {
+   "file": "banners/snacks-party.webp",
+   "license": "CC BY 3.0",
+   "keywords": [
+    "snacks",
+    "party",
+    "chips"
+   ]
+  },
+  "south-indian": {
+   "file": "banners/south-indian.webp",
+   "license": "CC BY 4.0",
+   "keywords": [
+    "south indian",
+    "dosa",
+    "meals"
+   ]
+  }
+ },
+ "fallback": {
+  "dishes": "veg-thali",
+  "restaurants": "spice-route",
+  "cuisines": "thali",
+  "grocery": "gp_rice",
+  "categories": "staples",
+  "banners": "food-spread"
+ }
+}

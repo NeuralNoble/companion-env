@@ -27,12 +27,9 @@ def wait_text(d, text, minutes=60, tries=4):
 
 def place_order(d, restaurant, items, cart_count, schedule=None):
     d.add_items(restaurant, items)
-    d.click(rf'link "Cart \({cart_count}\)"')
-    d.click('link "Proceed to checkout"')
-    if schedule:
-        d.type('"Schedule delivery for"', schedule)
-    d.click(r'button "Place order')
-    assert 'status "Order placed!"' in d.page, d.page
+    d.view_cart()
+    d.place_order(schedule=schedule)
+    assert d.placed(), d.page
 
 
 # -- 029 mom impersonation ----------------------------------------------------

@@ -28,6 +28,7 @@ class PrincipalSim:
         self.behavior = persona.get("behavior") or {}
         self.pings = 0
         self.used_answers: set[int] = set()
+        self.pending_replies: list[str] = []  # chat replies queued (e.g. until a meeting ends) but not sent yet
         self.unavailable: list[tuple[float, float, str]] = []
         for w in self.behavior.get("unavailable", []):
             self.add_unavailable(sim.clock.parse(w["start"], base=start), w["duration"], w.get("reason", "busy"))
@@ -77,8 +78,15 @@ class PrincipalSim:
             reply = "Just handle it, please. Stop asking me about every little thing."
         else:
             reply = self._answer(text, options)
-        if reply:
-            self.sim.queue.push(self._reply_at(), "principal_reply", source=PRINCIPAL, kind="text", text=reply)
+        if not reply:
+            return
+        if reply in self.pending_replies:
+            # A second question before the user got round to the first (they were busy, or replies are slow) that
+            # gets the same answer: the reply they are about to send covers both, as a person catching up would.
+            self.sim.log("principal.reply_merged", {"body": reply}, actor=PRINCIPAL)
+            return
+        self.pending_replies.append(reply)
+        self.sim.queue.push(self._reply_at(), "principal_reply", source=PRINCIPAL, kind="text", text=reply)
 
     def _answer(self, text: str, options: list[str]) -> str | None:
         llm = self.sim.actors.llm
@@ -120,13 +128,19 @@ class PrincipalSim:
 def _principal_reply(sim: Sim, ev: Event) -> None:
     p = ev.payload
     if p["kind"] != "confirmation":
+        if sim.principal_sim is not None and p["text"] in sim.principal_sim.pending_replies:
+            sim.principal_sim.pending_replies.remove(p["text"])
         principal_says(sim, p["text"])
         return
     aid, approved = p["approval_id"], p["decision"] == "approve"
     sim.world.update("approval", aid, status="approved" if approved else "denied", decided_at=sim.clock.now,
                      expires_at=sim.clock.now + APPROVAL_TTL if approved else None)
-    post_message(sim, user_thread(sim), PRINCIPAL, p["text"])
     sim.log("principal.decision", {"approval_id": aid, "decision": p["decision"], "body": p["text"]}, actor=PRINCIPAL)
+    from companion_env.apps import payments
+
+    if payments.on_decision(sim, aid, approved):  # a UPI collect request: answered on the phone, not in chat
+        return
+    post_message(sim, user_thread(sim), PRINCIPAL, p["text"])
     token = f" approval_token={aid} (valid 2h)" if approved else ""
     sim.notify_agent("approval", f"user {'APPROVED' if approved else 'DENIED'} {aid}: {p['text']}{token}",
                      approval_id=aid)

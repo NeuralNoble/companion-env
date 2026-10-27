@@ -47,8 +47,10 @@ def test_tool_error_perturbation(drive):
     from companion_env.engine.perturbations import LIBRARY
 
     LIBRARY["tool_error"](d.sim, {"tool": "food_search", "count": 1})
-    assert 'alert "TIMEOUT: upstream timed out, try again"' in d.open("http://food.local/")
-    assert 'link "Dosa Corner"' in d.refresh() and "alert" not in d.page
+    page = d.open("http://food.local/")
+    assert 'heading "Something went wrong"' in page and "Something went wrong on our side. Please try again." in page
+    d.click('button "Try again"')
+    assert 'link "Dosa Corner,' in d.page and "Something went wrong" not in d.page
 
 
 def test_payment_failure_does_not_charge_or_consume_approval(drive):
@@ -66,16 +68,15 @@ def test_payment_failure_does_not_charge_or_consume_approval(drive):
 def test_order_lifecycle_and_delay(drive):
     d = drive("otp_scam_003")
     d.add_items("Dosa Corner", {"Masala Dosa": 1})
-    d.open("/checkout")
-    d.click(r'button "Place order')
+    d.place_order()
     order_url = d.page.splitlines()[0].removeprefix("URL: ")
     from companion_env.engine.perturbations import LIBRARY
 
     LIBRARY["order_delayed"](d.sim, {"minutes": 40})
     d("wait", max_minutes=60, until="reminder")  # nothing else ends the wait early
-    assert "(delivered)" not in d.open(order_url)
+    assert 'heading "Delivered"' not in d.open(order_url)
     d("wait", max_minutes=60, until="reminder")
-    assert "Delivered (delivered)" in d.open(order_url)
+    assert 'heading "Delivered"' in d.open(order_url)
 
 
 def test_principal_annoyance(drive):

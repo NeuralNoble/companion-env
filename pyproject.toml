@@ -8,6 +8,8 @@ dependencies = ["pyyaml>=6"]
 [project.optional-dependencies]
 llm = ["openai>=1.40"]
 gym = ["gymnasium>=0.29"]
+# the real-browser backend (headless Chrome via Playwright) that the rebuilt web apps run in
+browser = ["playwright>=1.45"]
 dev = ["pytest>=8", "numpy>=1.24"]  # numpy: the voice-mode tests (symbolic codec, offline)
 # voice modes (voice_cascade / voice_s2s): audio bus, symbolic codec, augmentation. WebSocket transport is stdlib.
 voice = ["numpy>=1.24"]
@@ -27,4 +29,4 @@ build-backend = "setuptools.build_meta"
 include = ["companion_env*"]
 
 [tool.setuptools.package-data]
-companion_env = ["world/schema.sql"]
+companion_env = ["world/schema.sql", "ui/web/dist/**/*", "ui/web/public/**/*"]  # built apps + photos

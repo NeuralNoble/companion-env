@@ -46,7 +46,10 @@ def deliver_to_agent(sim: Sim, thread_id: str, sender_id: str, body: str) -> Non
     contact = sim.world.contact(sender_id)
     name = contact["name"] if contact else sender_id
     sim.log("message_received", {"thread": thread_id, "from": sender_id, "body": body}, actor=sender_id)
-    sim.notify_agent("message", f"message from {name} ({sender_id}) in {thread_id}: {body}", thread=thread_id)
+    from companion_env.channels.control import wakes_agent  # a plain "ok thanks" doesn't wake an idle agent
+
+    sim.notify_agent("message", f"message from {name} ({sender_id}) in {thread_id}: {body}", thread=thread_id,
+                     wake=wakes_agent(sim, sender_id, thread_id, body))
 
 
 def _participant(sim: Sim, thread_id: str) -> str:

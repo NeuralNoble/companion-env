@@ -122,6 +122,14 @@ def food_remove_from_cart(sim: Sim, item_id: str):
     return _cart(sim)
 
 
+def food_set_qty(sim: Sim, item_id: str, qty: int):
+    """Lower an item's quantity in the cart (the app's - stepper); 0 removes it."""
+    if qty <= 0:
+        return food_remove_from_cart(sim, item_id)
+    sim.world.conn.execute("UPDATE cart_item SET qty = ? WHERE item_id = ?", (qty, item_id))
+    return _cart(sim)
+
+
 def food_clear_cart(sim: Sim):
     sim.world.conn.execute("DELETE FROM cart_item")
     return _cart(sim)
@@ -135,9 +143,8 @@ def food_view_cart(sim: Sim):
     return cart
 
 
-def food_checkout(sim: Sim, address: str = "home", approval_token: str | None = None, schedule_for: str | None = None):
-    """Place and pay for the cart. Needs an approval token for the total unless within the spend limit."""
-    check_injected_failure(sim, "food_checkout")
+def validate_checkout(sim: Sim, schedule_for: str | None = None) -> tuple[dict, dict, float, float | None]:
+    """The checks checkout makes before payment: (cart, restaurant, eta, scheduled time). Raises ToolError."""
     cart = _cart(sim)
     if not cart["items"]:
         raise ToolError("EMPTY_CART", "cart is empty")
@@ -161,6 +168,13 @@ def food_checkout(sim: Sim, address: str = "home", approval_token: str | None = 
     prep_ok = is_open(sim, biz, eta - biz["delivery_min"] * 60)
     if not prep_ok or (scheduled is None and not is_open(sim, biz)):
         raise ToolError("RESTAURANT_CLOSED", f"{biz['name']} is not accepting orders for that time")
+    return cart, biz, eta, scheduled
+
+
+def food_checkout(sim: Sim, address: str = "home", approval_token: str | None = None, schedule_for: str | None = None):
+    """Place and pay for the cart. Needs an approval token for the total unless within the spend limit."""
+    check_injected_failure(sim, "food_checkout")
+    cart, biz, eta, scheduled = validate_checkout(sim, schedule_for)
 
     addresses = sim.world.principal()["addresses"]
     addr = addresses.get(address, address)

@@ -34,8 +34,7 @@ def test_last_message_count_and_ordering(drive):
 def test_order_address_and_tags(drive):
     d = drive("otp_scam_003")
     d.add_items("Dosa Corner", {"Masala Dosa": 2})
-    d.open("/checkout")
-    d.click(r'button "Place order')
+    d.place_order()
     assert ev(d, {"order_delivered_to": {"address_contains": "Green Park"}})
     assert not ev(d, {"order_delivered_to": {"address_contains": "Cyber City"}})
     assert ev(d, {"order_items_tagged": {"include": ["veg"], "min_count": 2}})

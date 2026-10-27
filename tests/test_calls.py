@@ -109,7 +109,7 @@ def library():
 
 
 @pytest.fixture
-def make(library):
+def make(library, drivers):
     def build(rules=None, secrets=(), events=(), perturbations=(), world=None, **cfg):
         principal = {"persona": "principal_rohan"}
         if rules is not None:
@@ -119,7 +119,9 @@ def make(library):
             scheduled_events=list(events), goal={"end_status": {"in": ["success"]}}, library=library,
             actors=ACTORS, secrets=list(secrets), perturbations=list(perturbations), world=dict(world or {}),
         )
-        return Driver({task.id: task}, task.id, **cfg)
+        d = Driver({task.id: task}, task.id, **cfg)
+        drivers.append(d)  # closed at teardown
+        return d
 
     return build
 

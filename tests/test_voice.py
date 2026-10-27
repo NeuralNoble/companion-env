@@ -54,7 +54,7 @@ def library():
 
 
 @pytest.fixture
-def make(library):
+def make(library, drivers):
     def build(goal=None, task_voice=None, actor_seed=0, **cfg):
         """``task_voice``: the task's ``voice`` block; ``voice=`` (in cfg) is ``EnvConfig.voice``."""
         task = TaskSpec(
@@ -62,7 +62,9 @@ def make(library):
             principal={"persona": "principal_rohan"}, scheduled_events=[], library=library,
             goal=goal or {"end_status": {"in": ["success"]}}, actors=[*ACTORS, *VOICE_ENTITIES["persons"]],
             actor_seed=actor_seed, voice=task_voice or {})
-        return Driver({task.id: task}, task.id, **cfg)
+        d = Driver({task.id: task}, task.id, **cfg)
+        drivers.append(d)  # closed at teardown
+        return d
 
     return build
 
