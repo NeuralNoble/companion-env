@@ -132,7 +132,8 @@ class CompanionEnv:
         obs = [{"role": "system", "content": self._system_prompt()}]
         obs += self._event_messages()
         self._obs_wall = time.monotonic()
-        info = {"tools": self.tool_schemas(), "task_id": task.id, "sim_time": clock.iso()}
+        info = {"tools": self.tool_schemas(), "task_id": task.id, "sim_time": clock.iso(),
+                "world_seed": task.world_seed, "actor_seed": task.actor_seed}
         if call_mode != "text_call":
             info["call_mode"] = call_mode
         return obs, info

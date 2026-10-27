@@ -81,8 +81,9 @@ def _tool_line(schema: dict) -> str:
 
 def cmd_reset(a) -> None:
     res = _http(a.server, "/reset", {"task_id": a.task, "world_seed": a.world_seed, "actor_seed": a.actor_seed})
-    sess = {"server": a.server, "episode_id": res["episode_id"], "task_id": a.task, "world_seed": a.world_seed,
-            "actor_seed": a.actor_seed, "tools": res["info"]["tools"], "messages": res["observation"],
+    sess = {"server": a.server, "episode_id": res["episode_id"], "task_id": a.task,
+            "world_seed": res["info"]["world_seed"], "actor_seed": res["info"]["actor_seed"],
+            "tools": res["info"]["tools"], "messages": res["observation"],
             "policy_mask": [False] * len(res["observation"]), "turns": 0, "over": False}
     _save(a.session, sess)
     _print_messages(res["observation"], {})
@@ -155,7 +156,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--task", required=True)
     r.add_argument("--session", required=True, help="file that keeps this episode's state and transcript")
     r.add_argument("--server", default=DEFAULT_SERVER)
-    r.add_argument("--world-seed", type=int, default=0)
+    r.add_argument("--world-seed", type=int, help="default: the task's own world")
     r.add_argument("--actor-seed", type=int, default=0)
     s = sub.add_parser("step", help="take one turn: one or more tool calls, or a chat message to the user")
     s.add_argument("--session", required=True)
