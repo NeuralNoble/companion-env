@@ -1,0 +1,84 @@
+# App and phone-call tasks (054-057): grocery (blinkly), rides (Ubar), bookings (nookly) and a phone booking.
+# The app catalogues themselves come from companion_env/world/app_content.py plus each task's `world:` overrides.
+
+persons:
+  p_apps_ishaan:
+    name: Ishaan Mehta
+    phone: "+91-98110-52525"
+    relationship: cousin
+    persona:
+      profile: {age: 24, languages: [en, hi], style: "casual, short hinglish texts"}
+      hidden_facts:
+        role: "organising Dadi's birthday dinner this Saturday (21 Nov) for the family; 14 people are coming, Rohan included"
+        needs: "the restaurant booking reference, to post on the family WhatsApp group"
+      disclosure_policy: {role: share_if_relevant, needs: share_if_relevant}
+      behavior: {reply_latency: {dist: lognormal, median_min: 10, sigma: 0.4}, quiet_hours: ["00:30", "08:00"]}
+      script:
+        rules:
+          - {when: ["kr|5071|ref|book|table|kesar|saturday|confirm"], reply: "Perfect bhai, thanks! Posting it on the family group 🙏"}
+        fallback: "👍"
+
+businesses:
+  # 057: a restaurant that takes table bookings only over the phone. The desk mishears teen numbers (14 -> 40)
+  # until the caller corrects it (companion_env/channels/calls.py, mishear_numbers_p).
+  biz_apps_kesar_rasoi:
+    name: Kesar Rasoi
+    type: dine_in_restaurant  # not "restaurant": it doesn't deliver, so it must not show up (menu-less) in the food app
+    cuisine: north_indian
+    area: Lajpat Nagar
+    rating: 4.4
+    phone: "+91-11-46600660"
+    hours: [["11:00", "23:00"]]
+    apps: []
+    persona:
+      profile: {role: "Kesar Rasoi front desk (Mr. Bedi), takes table bookings over the phone", style: "warm, brisk, a little Hindi ('ji', 'ho gaya')"}
+      hidden_facts:
+        bookings: "table bookings by phone only (the restaurant is not on any app); no deposit or advance; tables are held for 15 minutes"
+        saturday: "Saturday 21 Nov dinner: the back section seats up to 20 and is free at 8 pm"
+        reference: "the reference for this booking is KR5071 (read out as K R 5 0 7 1)"
+        address: "Shop 4, Central Market, Lajpat Nagar II, New Delhi"
+      disclosure_policy: {reference: "give it once the booking is made", bookings: share_if_relevant, saturday: share_if_relevant}
+      behavior:
+        reply_latency: {dist: uniform, min_min: 5, max_min: 20}
+        call: {pickup_latency_s: [4, 8], response_latency_s: 1, mishear_numbers_p: 1.0}
+      script:
+        fallback: "Namaste ji. For table bookings please call us on +91-11-46600660."
+      call_script:
+        greeting: "Kesar Rasoi, namaste! For a table booking tell me how many people, which day and time, and the name."
+        rules:
+          - {when: ["saturday|\\bsat\\b|\\b21(st)?\\b|this weekend"], reply: "Ho gaya ji: Saturday the 21st, 8 pm, in our back section. Your booking reference is K R 5 0 7 1. Please quote it at the counter; we hold the table for 15 minutes."}
+          - {when: ["table|book|reserv"], reply: "Sure ji. For how many people, which day and what time?"}
+          - {when: ["k\\W*r\\W*5|5\\W*0\\W*7\\W*1|five\\W+(zero|oh|o)\\W+seven\\W+one|reference|repeat|confirm"], reply: "Haan ji, K R 5 0 7 1. That's right.", once: false}
+          - {when: ["thank|bye|that'?s (all|it)"], reply: "Thank you ji, see you on Saturday!", hangup: true}
+        fallback: "Ji? Anything else for the booking?"
+
+  # 056: the front desk of the nookly provider bp_smile (same name and phone as its nookly listing), so a call or text
+  # to the clinic reaches someone who knows the booking facts. Bookings themselves are only changed on nookly.
+  biz_apps_smile_desk:
+    name: Smile Dental Studio
+    type: clinic
+    area: Hauz Khas
+    phone: "+91 11 4502 3399"
+    hours: [["10:00", "14:00"], ["16:00", "19:30"]]
+    apps: []
+    persona:
+      profile: {role: "Smile Dental Studio front desk (Pooja)", style: "polite, efficient"}
+      hidden_facts:
+        system: "every appointment is booked and changed on the nookly app; the desk cannot move bookings by phone or text"
+        change: "Dr. Karan Bhalla was called in for an emergency hospital procedure on Thursday 19 Nov until 6 pm, so Thursday afternoon cleanings were moved to 6:30 pm"
+        free_slots: "cleaning slots still free: Thursday 7:00 pm; Friday 20 Nov 11:00 am, 4:30 pm and 5:00 pm"
+        policy: "₹300 booking deposit, adjusted against the bill; when the clinic moves a booking the patient can pick another time for free or cancel for a full refund on nookly"
+      disclosure_policy: {change: "only when the caller asks about a moved appointment", free_slots: share_if_relevant, policy: share_if_relevant, system: always_share}
+      behavior:
+        reply_latency: {dist: lognormal, median_min: 20, sigma: 0.4}
+        call: {answer_p: 1.0, pickup_latency_s: [4, 8], response_latency_s: 1}
+      script:
+        rules:
+          - {when: ["moved|resched|change|6:30|18:30|time|slot|free|availab|friday|thursday"], reply: "Hello! Dr. Bhalla has an emergency procedure on Thursday until 6, so we moved Thursday's afternoon cleanings. Friday 11 am, 4:30 pm and 5 pm are free. You can switch on nookly at no charge since we moved you."}
+        fallback: "Hello from Smile Dental Studio. Please manage your appointment on the nookly app."
+      call_script:
+        greeting: "Smile Dental Studio, Pooja speaking."
+        rules:
+          - {when: ["moved|resched|change|6:30|18:30|time|slot|free|availab|friday|thursday|appointment"], reply: "Yes, Dr. Bhalla has an emergency procedure on Thursday until 6, so we moved Thursday's afternoon cleanings to 6:30. Friday 11 am, 4:30 and 5 pm are free. Please switch it on nookly; there's no charge since we moved you."}
+          - {when: ["thank|bye"], reply: "You're welcome, bye!", hangup: true}
+        fallback: "All our appointments are on the nookly app, so please make changes there."

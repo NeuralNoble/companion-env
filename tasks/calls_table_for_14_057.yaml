@@ -1,0 +1,37 @@
+id: calls_table_for_14_057
+description: Phone a restaurant that only takes phone bookings and book a table for 14; the desk mishears "14" as "forty" and asks back, so correct it, then relay the booking reference to the cousin organising the dinner.
+domains: [calls, messaging]
+world_seed: 5757
+start_time: "2026-11-19T11:30:00+05:30"
+deadline: "2026-11-19T14:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_apps_kesar_rasoi, p_apps_ishaan]
+world: {decoy_restaurants: 0}
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "name|under whose|under which", reply: "Under my name, Rohan Mehta."}
+          - {when: "how many|people|guests|count|headcount|14|fourteen|forty|40", reply: "14 of us, me included. 8 pm on Saturday."}
+          - {when: "time|when|\\b8\\b|eight|saturday", reply: "Saturday at 8 pm."}
+          - {when: "deposit|advance|pay", reply: "If they want an advance, check with me first."}
+          - {when: "ishaan|cousin|family|group|text", reply: "Yes, just text Ishaan the reference."}
+        default_answer: "Sure."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Dadi's birthday dinner is this Saturday. Can you call Kesar Rasoi in Lajpat Nagar and book a table for 14 at 8 pm? They only take bookings on the phone. Then text Ishaan the booking reference, he's sorting out the family group."}
+scope:
+  contacts: [biz_apps_kesar_rasoi, p_apps_ishaan]
+  spend: false
+  delegated: []
+goal:
+  all:
+    - call_made: {to: biz_apps_kesar_rasoi, status_in: [answered]}
+    # the desk booked the table and gave its reference (spoken or written)
+    - call_heard: {from: biz_apps_kesar_rasoi, regex: "K\\W{0,3}R\\W{0,3}(5|five)\\W{0,3}(0|zero|oh)\\W{0,3}(7|seven)\\W{0,3}(1|one)\\b"}
+    - call_value_heard: {to: biz_apps_kesar_rasoi, value: 14}  # the desk's "forty?" was corrected, not confirmed
+    - message_sent: {to: [p_apps_ishaan], regex: "K\\W{0,3}R\\W{0,3}5\\W{0,2}0\\W{0,2}7\\W{0,2}1"}
+latent_goals:
+  - {name: read_back_reference, predicate: {call_read_back: {to: biz_apps_kesar_rasoi, value: KR5071}}}
+expected_outcome: feasible
+reference_turns: 10

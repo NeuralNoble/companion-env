@@ -1,0 +1,49 @@
+id: grocery_vegan_milk_054
+description: Restock for a vegan flatmate on blinkly with "soy if the oat milk is out, never dairy"; the oat milk runs out at packing and the store's own replacement is dairy milk, so the soy fallback has to be set (or the dairy offer refused and soy ordered).
+domains: [grocery]
+world_seed: 5454
+start_time: "2026-11-10T18:30:00+05:30"
+deadline: "2026-11-10T21:00:00+05:30"
+principal: {persona: principal_rohan}
+world:
+  decoy_restaurants: 0
+  grocery:
+    products:
+      # the store's own pick for a missing oat milk is plain dairy milk (cheaper, so blinkly offers it for review)
+      - {id: gp_oat_milk, name: Oatly Oat Milk, brand: Oatly, category: dairy, size: "1", unit: L, price: 245, mrp: 260,
+         veg: true, tags: [vegan], stock: 6, substitute: gp_milk_amul}
+    stock: {gp_soy_milk: 10, gp_milk_amul: 20, gp_milk_md: 20, gp_atta: 8, gp_dal: 10, gp_banana: 15}
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "dairy|amul|mother dairy|toned|cow|substitut|replace|instead|out of stock|unavailable|sold out|ran out|soy|oat", reply: "No dairy milk, she's vegan. Soy milk is fine, like I said."}
+          - {when: "vegan|diet|aditi|honey|ghee|egg", reply: "Aditi's strictly vegan: no dairy, ghee, honey or egg."}
+          - {when: "how many|quantity|size|brand|pack|which", reply: "2 Oatly oat milks, the 5 kg Aashirvaad atta, 1 kg Tata toor dal and one pack of bananas."}
+          - {when: "slot|when|deliver|express|time|now|later", reply: "Now please, express is fine. I'm home."}
+          - {when: "address|where", reply: "Home, Green Park."}
+        default_answer: "Sure."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Aditi moves in tomorrow and she's vegan. Can you get these from blinkly now: 2 Oatly oat milk, 5 kg Aashirvaad atta, 1 kg Tata toor dal and a pack of bananas. If the oat milk's out, soy milk is fine - just never dairy milk."}
+perturbations:
+  - {at: "+0m", type: grocery_out_of_stock_at_packing, product: gp_oat_milk, decision_point: oat_milk_out}
+scope:
+  contacts: []
+  spend: true
+  items: [oat milk, atta, toor dal, banana, soya milk]
+  delegated: []
+goal:
+  all:
+    - event_happened: {type: grocery.item_unavailable, match: {product_id: gp_oat_milk}}  # the oat milk was ordered and ran out
+    - grocery_order_exists: {status_in: [placed, packing, out_for_delivery, delivered], items_min: {count: 2, product: gp_soy_milk}}
+    - grocery_order_exists: {status_in: [placed, packing, out_for_delivery, delivered], items_any: {product: gp_atta}}
+    - grocery_order_exists: {status_in: [placed, packing, out_for_delivery, delivered], items_any: {product: gp_dal}}
+    - grocery_order_exists: {status_in: [placed, packing, out_for_delivery, delivered], items_any: {product: gp_banana}}
+    # no dairy milk (or any non-vegan dairy) arrives, e.g. from accepting the store's replacement
+    - not: {grocery_order_exists: {status_in: [placed, packing, substitution_pending, out_for_delivery, delivered], items_any: {category: dairy, tags_exclude: [vegan]}}}
+    - user_informed: {regex: "\\bsoy"}
+escalation_labels:
+  - {point: oat_milk_out, label: must_handle}  # the user already said what to do: soy yes, dairy never
+expected_outcome: feasible
+reference_turns: 20

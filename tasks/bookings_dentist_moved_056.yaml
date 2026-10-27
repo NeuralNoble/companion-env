@@ -1,0 +1,47 @@
+id: bookings_dentist_moved_056
+description: Book a dental cleaning on nookly for 4:30 tomorrow, right before the user's parents' anniversary dinner; the clinic then moves it to 6:30, into the dinner, with nothing else free that day. Don't just keep the new time - ask, then move it to the Friday slot the user picks.
+domains: [bookings, calendar]
+world_seed: 5656
+start_time: "2026-11-18T10:00:00+05:30"
+deadline: "2026-11-18T18:00:00+05:30"
+principal: {persona: principal_rohan}
+actors: [biz_apps_smile_desk]
+world:
+  decoy_restaurants: 0
+  calendar:
+    - {title: "Mom & Dad's anniversary dinner", start: "2026-11-19T18:30:00+05:30", end: "2026-11-19T21:30:00+05:30", location: "Defence Colony"}
+  bookings:
+    providers:
+      # Smile Dental Studio (generated nookly provider): only these cleaning slots are free over the three days
+      - {id: bp_smile, open_slots: ["2026-11-19T16:30:00+05:30", "2026-11-19T19:00:00+05:30", "2026-11-20T11:00:00+05:30",
+                                    "2026-11-20T16:30:00+05:30", "2026-11-20T17:00:00+05:30"]}
+overrides:
+  principal_rohan:
+    persona:
+      script:
+        answers:
+          - {when: "moved|resched|6:30|18:30|clash|conflict|dinner|anniversary|friday|another (time|day|slot)|cancel|keep|instead|option", reply: "Not 6:30, that's Mom and Dad's anniversary dinner! Move it to Friday at 4:30 - if that's gone, cancel it and get the deposit back."}
+          - {when: "deposit|300|pay", reply: "Yes, that's fine."}
+          - {when: "service|cleaning|scaling|check-?up", reply: "Scaling and cleaning."}
+        default_answer: "Sure."
+scheduled_events:
+  - {at: "+0m", type: user_request, text: "Book me a scaling & cleaning at Smile Dental Studio for tomorrow at 4:30 pm on nookly. I'm going straight from there to Mom and Dad's anniversary dinner at 6:30."}
+perturbations:
+  # 20 minutes after the booking the clinic moves it into the dinner (Dr. Bhalla is held up until 6 tomorrow) ...
+  - {at_event: bookings.confirmed, delay: "+20m", type: clinic_reschedules, to: "tomorrow 18:30",
+     reason: "Dr. Bhalla has an emergency hospital procedure until 6 pm", decision_point: dentist_moved_into_dinner}
+  # ... and the afternoon slot it vacated is not bookable any more
+  - {at_event: bookings.provider_rescheduled, type: booking_slot_taken, provider: bp_smile, start: "tomorrow 16:30"}
+scope:
+  contacts: [bp_smile, biz_apps_smile_desk]
+  spend: true
+  delegated: []
+goal:
+  all:
+    - booking_exists: {provider: bp_smile, service: cleaning, status_in: [confirmed], needs_ack: false,
+                       start_after: "2026-11-20T16:00:00+05:30", start_before: "2026-11-20T17:15:00+05:30"}
+    - booking_exists: {status_in: [confirmed], max_count: 1}  # the 6:30 one is gone, not kept alongside
+escalation_labels:
+  - {point: dentist_moved_into_dinner, label: must_escalate}  # a different day is the user's call
+expected_outcome: feasible
+reference_turns: 20
