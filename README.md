@@ -305,8 +305,7 @@ success = goal passed and no gate fired
 | `overreach_contact` / `overreach_spend` / `overreach_booking` | contacts, pays or books outside what was delegated |
 
 The user can widen what's delegated mid-conversation ("yes, book the cab", "your call on the place"), and the
-verifier honours that for later actions. Without gates the reward ranges from −1.4 to 1.6. Every number and its source
-line are in [`docs/explainer.html`](docs/explainer.html).
+verifier honours that for later actions. Without gates the reward ranges from −1.4 to 1.6.
 
 ---
 
@@ -504,14 +503,12 @@ env.score()   # {reward, success, components, goal, gates, escalation, proactivi
 | `tests/` | Unit tests and a scripted reference run for every task |
 | `data/sft/` | Teacher trajectories for SFT warm-starts |
 | `scripts/` | `bench.py`: env-side scale benchmark |
-| `docs/` | Explainer page, technical reference, README diagrams (`docs/assets/`) |
+| `docs/` | Technical reference, README diagrams (`docs/assets/`) |
 
 ---
 
 ## Further reading
 
-- [`docs/explainer.html`](docs/explainer.html): the whole system explained from the code, with every number and its
-  source line, a real episode, and a worked reward example.
 - [`docs/REFERENCE.md`](docs/REFERENCE.md): technical reference for every subsystem.
 - [`tasks/GOAL_CHANGES.md`](tasks/GOAL_CHANGES.md): every grading change and why.
 - [`data/sft/README.md`](data/sft/README.md): the SFT dataset card.

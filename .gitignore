@@ -24,3 +24,7 @@ docs/assets/readme_preview/
 
 # OS
 .DS_Store
+
+# Explainer pages are kept local only, never committed
+**/*explainer*.html
+docs/explainer_preview/
