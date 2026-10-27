@@ -46,12 +46,15 @@ class OpenAIPolicy:
 
 
 def rollout(env: CompanionEnv, policy, task_id: str, world_seed: int | None = None,
-            actor_seed: int | None = None, truncate_after: int | None = None) -> Trajectory:
+            actor_seed: int | None = None, truncate_after: int | None = None,
+            keep_pages: int | None = None) -> Trajectory:
     """``policy(messages, tools) -> assistant message dict`` (OpenAI chat format, may contain tool_calls).
 
     ``truncate_after``: context pressure. Every N policy turns the history the policy sees is replaced by the
     system prompt plus a state digest (companion_env.context.summary); the trajectory keeps everything, with
     ``context_resets`` marking where the policy's view restarted.
+    ``keep_pages``: show the policy only the newest N page snapshots in full (companion_env.context.elide_pages);
+    the trajectory keeps every snapshot.
     """
     obs, info = env.reset(task_id, world_seed, actor_seed)
     traj = Trajectory(task_id, env.sim.task.world_seed, env.sim.task.actor_seed)
@@ -70,6 +73,10 @@ def rollout(env: CompanionEnv, policy, task_id: str, world_seed: int | None = No
             traj.context_resets.append(len(traj.messages))
             traj.add(digest, False)
             since_reset = 0
+        if keep_pages is not None:
+            from companion_env.context import elide_pages
+
+            view = elide_pages(view, keep_pages)
         msg: dict[str, Any] = policy(view, tools)
         msg.setdefault("role", "assistant")
         traj.add(msg, True)

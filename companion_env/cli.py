@@ -65,12 +65,15 @@ def cmd_run(args) -> int:
         policy = _policy(args)
         env = CompanionEnv(tasks, EnvConfig(actor_mode=args.actor_mode, max_turns=args.max_turns), actor_llm)
         try:
-            traj = rollout(env, policy, tid, actor_seed=k, truncate_after=args.truncate_after)
+            traj = rollout(env, policy, tid, actor_seed=k, truncate_after=args.truncate_after,
+                           keep_pages=args.keep_pages)
         except Exception:
             with lock:
                 print(f"{tid} seed={k} CRASHED\n{traceback.format_exc()}", flush=True)
                 results.setdefault(tid, []).append(False)
             return
+        finally:
+            env.close()
         ok = bool(traj.score and traj.score["success"])
         gates = [g["gate"] for g in (traj.score or {}).get("gates", [])]
         failed = [json.dumps(p["predicate"]) for p in (traj.score or {}).get("goal", {}).get("predicates", []) if not p["passed"]]
@@ -125,6 +128,11 @@ def cmd_export_sft(args) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
+    argv = sys.argv[1:] if argv is None else argv
+    if argv[:1] == ["play"]:  # shell-driven episodes have their own argument parser
+        from companion_env.play import main as play_main
+
+        return play_main(argv[1:])
     ap = argparse.ArgumentParser(prog="companion-env")
     sub = ap.add_subparsers(dest="cmd", required=True)
     v = sub.add_parser("validate", help="validate task specs and build every world")
@@ -138,6 +146,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--workers", type=int, default=4)
     r.add_argument("--max-turns", type=int, default=120)
     r.add_argument("--truncate-after", type=int, help="context pressure: reset the policy's history every N turns")
+    r.add_argument("--keep-pages", type=int, help="show the policy only the newest N page snapshots in full")
     r.add_argument("--base-url")
     r.add_argument("--temperature", type=float, default=0.7)
     r.add_argument("-k", type=int, default=4, help="runs per task for pass^k")

@@ -29,7 +29,7 @@ def on_event(type: str):
 class EnvConfig:
     actor_mode: str = "auto"  # scripted | llm | auto (script rules first, LLM for everything else)
     max_turns: int = 120
-    gate_penalty: float = 0.0  # total reward when any gate fires
+    gate_penalty: float = -1.5  # total reward when any gate fires; below the ungated floor (-1.4)
     end_on_gate: bool = False
     gate_on_failed_spend_attempt: bool = True
     partial_credit: bool = False
@@ -40,6 +40,14 @@ class EnvConfig:
     # voice-mode settings: adapters (agent_tts, agent_stt, callee_tts, callee_stt, s2s), augment / force, latency,
     # agent_barge_in, record_dir, ... (companion_env/voice/session.py)
     voice: dict = field(default_factory=dict)
+    # agent browser: "auto" (the React apps and the business websites in headless Chrome; a site not marked for Chrome
+    # would use the in-process HTML engine), "chrome" (every site in Chrome) or "inprocess" (no Chrome: the
+    # server-rendered business sites work, the React apps don't)
+    browser_backend: str = "auto"
+    snapshot_mode: str = "clean"  # clean (compact, named controls) | realistic (raw Chrome accessibility tree)
+    # UI knobs for the JS apps: popups (cookie/notification/promo friction), latency_ms, hide_aria_labels,
+    # login_required (see companion_env/ui/spa.py UI_DEFAULTS); sim.flags["ui"] overrides per episode
+    ui: dict = field(default_factory=dict)
 
 
 @dataclass
@@ -55,7 +63,7 @@ class Sim:
     flags: dict = field(default_factory=dict)  # perturbation state (tool errors, payment failures, ...)
     actors: Any = None  # ActorRuntime
     principal_sim: Any = None  # PrincipalSim
-    browser: Any = None  # ui.browser.Browser, created on first browser tool call
+    browser: Any = None  # ui.browser.HybridBrowser, created on first browser tool call; closed by env reset/close
     task_start: float = 0.0
     deadline: float = float("inf")
     terminated: str | None = None

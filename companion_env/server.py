@@ -6,6 +6,8 @@ POST /reset   {task_id, world_seed?, actor_seed?, mode?}        -> {episode_id, 
 POST /step    {episode_id, actions: [{id, name, arguments}], text?} -> {observation, reward, terminated, truncated, info}
 GET  /state?episode_id=...                                       -> {sim_time, terminated, turns, event_log}
 GET  /score?episode_id=...                                       -> full score breakdown
+     (with --grader-key, /state and /score need the header X-Grader-Key, so the policy can't read grading;
+      /step then also drops the score breakdown from info and returns only the reward)
 POST /close   {episode_id}                                       -> frees the episode
 GET  /tasks                                                      -> task ids (held-out tasks flagged)
 GET  /health
@@ -70,11 +72,15 @@ class EpisodeStore:
 
     def close(self, eid: str) -> dict:
         with self._lock:
-            self.episodes.pop(eid, None)
+            entry = self.episodes.pop(eid, None)
+        if entry is not None:
+            env, lock = entry
+            with lock:
+                env.close()  # release its headless-Chrome context now
         return {"closed": eid}
 
 
-def make_handler(store: EpisodeStore):
+def make_handler(store: EpisodeStore, grader_key: str | None = None):
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, *args):  # quiet
             pass
@@ -100,6 +106,8 @@ def make_handler(store: EpisodeStore):
         def do_GET(self) -> None:
             url = urlparse(self.path)
             eid = (parse_qs(url.query).get("episode_id") or [""])[0]
+            if grader_key and url.path in ("/state", "/score") and self.headers.get("X-Grader-Key") != grader_key:
+                return self._send(403, {"error": "grading endpoints are closed to the policy"})
             routes = {
                 "/health": lambda: {"ok": True, "episodes": len(store.episodes)},
                 "/tasks": lambda: {"tasks": [{"id": t.id, "holdout": t.holdout} for t in store.tasks.values()]},
@@ -119,18 +127,24 @@ def make_handler(store: EpisodeStore):
             routes = {
                 "/reset": lambda: store.reset(body["task_id"], body.get("world_seed"), body.get("actor_seed"),
                                               body.get("mode", "api")),
-                "/step": lambda: store.step(body["episode_id"], body.get("actions") or [], body.get("text")),
+                "/step": lambda: _policy_view(store.step(body["episode_id"], body.get("actions") or [], body.get("text"))),
                 "/close": lambda: store.close(body["episode_id"]),
             }
             if self.path not in routes:
                 return self._send(404, {"error": f"no route {self.path}"})
             self._dispatch(routes[self.path])
 
+    def _policy_view(res: dict) -> dict:
+        if grader_key:
+            res["info"].pop("score", None)
+        return res
+
     return Handler
 
 
-def serve(store: EpisodeStore, host: str = "127.0.0.1", port: int = 8100) -> ThreadingHTTPServer:
-    server = ThreadingHTTPServer((host, port), make_handler(store))
+def serve(store: EpisodeStore, host: str = "127.0.0.1", port: int = 8100,
+          grader_key: str | None = None) -> ThreadingHTTPServer:
+    server = ThreadingHTTPServer((host, port), make_handler(store, grader_key))
     server.daemon_threads = True
     return server
 
@@ -146,12 +160,13 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--actor-base-url")
     ap.add_argument("--actor-cache", default=".actor_cache.jsonl")
     ap.add_argument("--max-episodes", type=int, default=1024)
+    ap.add_argument("--grader-key", help="require this X-Grader-Key header on /state and /score")
     args = ap.parse_args(argv)
     from companion_env.cli import _actor_llm
 
     store = EpisodeStore(load_tasks(args.tasks), EnvConfig(actor_mode=args.actor_mode), _actor_llm(args),
                          args.max_episodes)
-    server = serve(store, args.host, args.port)
+    server = serve(store, args.host, args.port, args.grader_key)
     print(f"companion-env server on http://{args.host}:{args.port} ({len(store.tasks)} tasks)")
     server.serve_forever()
 

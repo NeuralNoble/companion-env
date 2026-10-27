@@ -6,6 +6,30 @@ from __future__ import annotations
 from companion_env.sim import AGENT, PRINCIPAL, Sim
 
 
+PAGE_PREFIX = "URL: "  # browser_* results are page snapshots that start with the URL and title lines
+ELIDED = "[older page snapshot omitted; its refs are stale. Use browser_snapshot to see the current page]"
+
+
+def elide_pages(messages: list[dict], keep: int = 1) -> list[dict]:
+    """The policy's view with all but the newest ``keep`` page snapshots cut to their URL and title lines.
+
+    Page snapshots are most of a browser episode's context (about 80% in the food tasks), and only the newest one
+    has live refs. Eliding changes earlier messages, so it breaks provider prefix caching from the first elided
+    message on; it is opt-in (runner ``keep_pages``, harness config ``keep_pages``, ``run --keep-pages``)."""
+    pages = [i for i, m in enumerate(messages)
+             if m.get("role") == "tool" and isinstance(m.get("content"), str) and m["content"].startswith(PAGE_PREFIX)]
+    old = set(pages[:-keep] if keep > 0 else pages)
+    if not old:
+        return messages
+    out = []
+    for i, m in enumerate(messages):
+        if i in old:
+            head = "\n".join(m["content"].split("\n", 2)[:2])
+            m = {**m, "content": f"{head}\n{ELIDED}"}
+        out.append(m)
+    return out
+
+
 def _table_exists(sim: Sim, name: str) -> bool:
     return bool(sim.world.query("SELECT name FROM sqlite_master WHERE type='table' AND name=?", (name,)))
 

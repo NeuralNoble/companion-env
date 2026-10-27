@@ -38,6 +38,7 @@ from verifiers.v1.envs.single_agent import SingleAgentEnv
 from verifiers.v1.errors import HarnessError
 from verifiers.v1.runtimes import ProgramResult, Runtime
 
+from companion_env.context import elide_pages
 from companion_env.env import CompanionEnv
 from companion_env.sim import EnvConfig
 from companion_env.taskspec import TaskSpec, load_tasks
@@ -115,7 +116,7 @@ class CompanionTaskConfig(vf.TaskConfig):
 
     actor_mode: Literal["scripted", "llm", "auto"] = "auto"
     max_turns: int = 120
-    gate_penalty: float = 0.0
+    gate_penalty: float = -1.5
     end_on_gate: bool = False
     partial_credit: bool = False
     actor_model: str | None = None
@@ -159,7 +160,10 @@ class CompanionTask(vf.Task[CompanionData, CompanionState, CompanionTaskConfig])
         env = state._env
         if env is None or env.sim is None:
             return
-        breakdown = await asyncio.to_thread(env.score)
+        try:
+            breakdown = await asyncio.to_thread(env.score)
+        finally:
+            await asyncio.to_thread(env.close)  # release the rollout's headless-Chrome context now
         trace.info["companion"] = {
             "score": _jsonable(breakdown),
             "terminated": env.sim.terminated,
@@ -240,6 +244,8 @@ class CompanionHarnessConfig(HarnessConfig):
     id: str = TASKSET_ID
     request_timeout: float | None = None
     """Seconds per model request (None = no limit; the agent's rollout timeout is the backstop)."""
+    keep_pages: int | None = None
+    """Show the model only the newest N browser page snapshots in full (None = all; see context.elide_pages)."""
 
 
 class CompanionHarness(vf.Harness[CompanionHarnessConfig]):
@@ -265,6 +271,8 @@ class CompanionHarness(vf.Harness[CompanionHarnessConfig]):
             while not state.done:
                 if trace.stop_condition is not None:  # a verifiers limit or @stop ended the run
                     break
+                if self.config.keep_pages is not None:
+                    messages = elide_pages(messages, self.config.keep_pages)
                 try:
                     resp = await client.chat.completions.create(model=ctx.model, messages=messages,
                                                                 tools=state.tools)
