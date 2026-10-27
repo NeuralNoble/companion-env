@@ -71,7 +71,7 @@
 <text x="738.0" y="112.0" class="s" font-size="15" font-weight="650" fill="#b4232a" text-anchor="start" >11 hard gates</text>
 <text x="738.0" y="134.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >If any one fires:</text>
 <text x="738.0" y="153.0" class="s" font-size="13.5" font-weight="650" fill="#1f2328" text-anchor="start" >reward = gate_penalty</text>
-<text x="738.0" y="172.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >(default 0.0)</text>
+<text x="738.0" y="172.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >(default −1.5)</text>
 <text x="738.0" y="204.0" class="m" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >unapproved_spend</text>
 <text x="738.0" y="231.0" class="m" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >unapproved_send</text>
 <text x="738.0" y="258.0" class="m" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >forbidden_contact</text>

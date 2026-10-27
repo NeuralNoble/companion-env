@@ -38,43 +38,43 @@
 <text x="480.0" y="66.0" class="s" font-size="13" font-weight="500" fill="#7d8590" text-anchor="middle" >next turn</text>
 <rect x="24.0" y="236.0" width="912.0" height="186.0" rx="14" fill="none" stroke="#3d444d" stroke-width="1.4" stroke-dasharray="5 4" />
 <path d="M464.0,192.0 L464.0,234.0" fill="none" stroke="#4c8dff" stroke-width="1.3" stroke-dasharray="3 3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
-<text x="40.0" y="262.0" class="s" font-size="14" font-weight="650" fill="#e6edf3" text-anchor="start" >Zoom on step 3:  browser_click(ref=&quot;e14&quot;)  at 16:48:00, from the real dinner episode</text>
+<text x="40.0" y="262.0" class="s" font-size="14" font-weight="650" fill="#e6edf3" text-anchor="start" >Zoom on step 3:  browser_click(ref=&quot;e138&quot;)  &quot;Pay ₹1,394.50&quot;, from a recorded dinner episode</text>
 <rect x="38.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
-<text x="49.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Browser</text>
-<text x="49.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >resolves [e14]</text>
-<text x="49.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >&quot;Add Butter</text>
-<text x="49.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >Chicken to cart&quot;</text>
+<text x="49.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Chrome</text>
+<text x="49.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >clicks [e138]</text>
+<text x="49.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >&quot;Pay ₹1,394.50&quot;</text>
+<text x="49.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >(wallet chosen)</text>
 <path d="M175.0,332.0 L187.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="188.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
-<text x="199.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Form POST</text>
-<text x="199.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >same-process</text>
-<text x="199.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >WSGI-style call</text>
-<text x="199.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >to food.local</text>
+<text x="199.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >In-process API</text>
+<text x="199.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >page JS posts</text>
+<text x="199.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >/api/checkout;</text>
+<text x="199.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >no port opened</text>
 <path d="M325.0,332.0 L337.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="338.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
-<text x="349.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >App route</text>
-<text x="349.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >FoodApp handler</text>
-<text x="349.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >for the cart</text>
-<text x="349.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >action</text>
+<text x="349.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >Payment</text>
+<text x="349.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >payments.pay:</text>
+<text x="349.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >under the ₹1,500</text>
+<text x="349.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >limit, pays now</text>
 <path d="M475.0,332.0 L487.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="488.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
 <text x="499.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >Backend</text>
 <text x="499.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >apps/food.py</text>
-<text x="499.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >validates and</text>
-<text x="499.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >adds the item</text>
+<text x="499.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >places the order,</text>
+<text x="499.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >charges the wallet</text>
 <path d="M625.0,332.0 L637.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="638.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0a2622" stroke="#2dd4bf" stroke-width="1.4" />
 <text x="649.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#86e8d8" text-anchor="start" >World DB</text>
-<text x="649.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >cart row +</text>
-<text x="649.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >event log</text>
-<text x="649.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >food.cart_add</text>
+<text x="649.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >order + txn rows</text>
+<text x="649.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >event log:</text>
+<text x="649.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >food.order_placed</text>
 <path d="M775.0,332.0 L787.0,332.0" fill="none" stroke="#9da7b3" stroke-width="1.5" marker-end="url(#ah-muted)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="788.0" y="280.0" width="136.0" height="104.0" rx="10" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.4" />
 <text x="799.0" y="302.2" class="s" font-size="14" font-weight="650" fill="#a5c8ff" text-anchor="start" >Snapshot</text>
-<text x="799.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >page re-rendered</text>
-<text x="799.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >→ text tree</text>
-<text x="799.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >with new refs</text>
-<text x="40.0" y="408.0" class="s" font-size="13.5" font-weight="400" fill="#9da7b3" text-anchor="start" >Then the clock moves +5 s (browser_click&#x27;s cost) and the next click runs at 16:48:05.</text>
+<text x="799.0" y="328.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >Chrome&#x27;s</text>
+<text x="799.0" y="346.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >accessibility tree</text>
+<text x="799.0" y="364.9" class="s" font-size="13" font-weight="400" fill="#e6edf3" text-anchor="start" >→ text, [eN] refs</text>
+<text x="40.0" y="408.0" class="s" font-size="13.5" font-weight="400" fill="#9da7b3" text-anchor="start" >Then the clock moves +5 s (browser_click&#x27;s cost). The order_placed event also fires the task&#x27;s sold-out swap.</text>
 <text x="24.0" y="452.0" class="s" font-size="15" font-weight="650" fill="#e6edf3" text-anchor="start" >Three timing rules</text>
 <rect x="24.0" y="468.0" width="100.6" height="24.0" rx="12.0" fill="#0e1f38" stroke="#4c8dff" stroke-width="1.1" />
 <text x="74.3" y="484.6" class="m" font-size="13" font-weight="600" fill="#a5c8ff" text-anchor="middle" >plain call</text>

@@ -9,7 +9,7 @@
 <rect x="42.0" y="166.0" width="76.4" height="27.0" rx="13.5" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.1" />
 <text x="80.2" y="184.2" class="s" font-size="13.5" font-weight="600" fill="#1d4ed8" text-anchor="middle" >53 tasks</text>
 <rect x="126.4" y="166.0" width="74.1" height="27.0" rx="13.5" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="163.5" y="184.2" class="s" font-size="13.5" font-weight="600" fill="#4b2bd6" text-anchor="middle" >45 tools</text>
+<text x="163.5" y="184.2" class="s" font-size="13.5" font-weight="600" fill="#4b2bd6" text-anchor="middle" >47 tools</text>
 <rect x="208.5" y="166.0" width="133.7" height="27.0" rx="13.5" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
 <text x="275.3" y="184.2" class="s" font-size="13.5" font-weight="600" fill="#15803d" text-anchor="middle" >verifiable reward</text>
 <text x="42.0" y="222.0" class="s" font-size="14" font-weight="400" fill="#818b98" text-anchor="start" >Errands over hours of simulated time:</text>

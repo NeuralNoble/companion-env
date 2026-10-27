@@ -6,6 +6,8 @@ __pycache__/
 .pytest_cache/
 build/
 dist/
+# the built web apps ship with the repo, so running the env needs no Node toolchain
+!companion_env/ui/web/dist/
 
 # Secrets and local config
 .env
@@ -28,3 +30,6 @@ docs/assets/readme_preview/
 # Explainer pages are kept local only, never committed
 **/*explainer*.html
 docs/explainer_preview/
+
+# Full-size UI captures (~57 MB) stay local; the README uses compressed copies in docs/assets/screens/
+docs/screenshots/v2/
