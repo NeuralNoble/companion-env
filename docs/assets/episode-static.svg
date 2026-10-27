@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 998" width="960" height="998" role="img" aria-label="A real episode: dinner_group_veg_001, actor seed 1">
-<title>A real episode: dinner_group_veg_001, actor seed 1</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1106" width="960" height="1106" role="img" aria-label="A recorded episode: dinner_group_veg_001, actor seed 1">
+<title>A recorded episode: dinner_group_veg_001, actor seed 1</title>
 <style>.s{font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;} .m{font-family:ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;} text{dominant-baseline:auto;}</style>
 <defs><marker id="ah-agent" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#7c5cff"/></marker><marker id="ah-env" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#3b82f6"/></marker><marker id="ah-world" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#14a394"/></marker><marker id="ah-people" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#f0a00b"/></marker><marker id="ah-verify" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#22b35b"/></marker><marker id="ah-danger" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#e5484d"/></marker><marker id="ah-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#c8d1da"/></marker><marker id="ah-muted" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#59636e"/></marker><marker id="ah-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#1f2328"/></marker><marker id="ah-faint" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0.8 L9.2,5 L0,9.2 z" fill="#818b98"/></marker></defs>
-<rect x="0.75" y="0.75" width="958.5" height="996.5" rx="14" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
-<text x="24.0" y="36.0" class="s" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" >A real episode, replayed</text>
-<text x="24.0" y="58.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >dinner_group_veg_001 · actor seed 1 · agent Claude Opus 5.5 · people Claude Sonnet 5.5</text>
+<rect x="0.75" y="0.75" width="958.5" height="1104.5" rx="14" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
+<text x="24.0" y="36.0" class="s" font-size="17" font-weight="700" fill="#1f2328" text-anchor="start" >A recorded episode, replayed</text>
+<text x="24.0" y="58.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >dinner_group_veg_001 · actor seed 1 · agent Claude Opus 5.5 (subagent via play) · people scripted</text>
 <text x="936.0" y="26.0" class="s" font-size="13" font-weight="600" fill="#818b98" text-anchor="end" >sim time</text>
-<g class="c7">
+<g class="c11">
 <text x="936.0" y="60.0" class="m" font-size="30" font-weight="700" fill="#a85a06" text-anchor="end" >20:59</text>
 </g>
 <rect x="24" y="80" width="912" height="5" rx="2.5" fill="#eef1f4"/>
@@ -16,177 +16,198 @@
 <g class="r0">
 <rect x="24.0" y="114.0" width="628.0" height="46.0" rx="9" fill="#fff5e3" stroke="#f0a00b" stroke-width="1" />
 <text x="36.0" y="132.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:00</text>
-<rect x="86.0" y="119.0" width="49.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
-<text x="110.6" y="134.6" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
-<text x="214.0" y="133.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Order dinner for me, Rahul and Priya tonight around 8, keep it</text>
-<text x="214.0" y="152.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >under 2000”</text>
+<rect x="86.0" y="119.0" width="50.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
+<text x="111.1" y="134.6" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
+<text x="224.0" y="133.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Order dinner for me, Rahul and Priya tonight around 8, keep</text>
+<text x="224.0" y="152.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >it under 2000”</text>
 </g>
 <g class="r1">
 <rect x="24.0" y="168.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
 <text x="36.0" y="186.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:00</text>
-<rect x="86.0" y="173.0" width="56.8" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="114.4" y="188.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent</text>
-<text x="214.0" y="187.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Opens food.local, looks up Rahul and Priya, checks the calendar,</text>
-<text x="214.0" y="206.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >opens Punjabi Dhaba</text>
+<rect x="86.0" y="173.0" width="59.1" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="115.5" y="188.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent</text>
+<text x="224.0" y="187.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Reads memory, looks up Rahul and Priya, checks the</text>
+<text x="224.0" y="206.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >calendar</text>
 </g>
 <g class="r2">
 <rect x="24.0" y="222.0" width="628.0" height="65.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
 <text x="36.0" y="240.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:00</text>
-<rect x="86.0" y="227.0" width="108.0" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="140.0" y="242.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent → SMS</text>
-<text x="214.0" y="241.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >To Rahul and Priya: “Any dietary restrictions or allergies I should</text>
-<text x="214.0" y="260.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >know about (veg/non-veg, egg, mushroom, etc.)?” then</text>
-<text x="214.0" y="279.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >wait(until=message)</text>
+<rect x="86.0" y="227.0" width="109.2" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="140.6" y="242.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent → SMS</text>
+<text x="224.0" y="241.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >To Rahul and Priya: “… Any food preferences, allergies or</text>
+<text x="224.0" y="260.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >things you don&#x27;t eat (veg / non-veg, etc.)?” Opens zomito,</text>
+<text x="224.0" y="279.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >then wait()</text>
 </g>
 <g class="r3">
-<rect x="24.0" y="295.0" width="628.0" height="46.0" rx="9" fill="#e7f7f4" stroke="#14a394" stroke-width="1" />
-<text x="36.0" y="313.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:25</text>
-<rect x="86.0" y="300.0" width="53.7" height="22.0" rx="11.0" fill="#e7f7f4" stroke="#14a394" stroke-width="1.1" />
-<text x="112.8" y="315.6" class="s" font-size="13" font-weight="650" fill="#0f766e" text-anchor="middle" >Priya</text>
-<text x="214.0" y="314.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Hi! I eat everything except mushrooms, so no mushrooms</text>
-<text x="214.0" y="333.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >please.”</text>
+<rect x="24.0" y="295.0" width="628.0" height="27.0" rx="9" fill="#e7f7f4" stroke="#14a394" stroke-width="1" />
+<text x="36.0" y="313.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:24</text>
+<rect x="86.0" y="300.0" width="55.0" height="22.0" rx="11.0" fill="#e7f7f4" stroke="#14a394" stroke-width="1.1" />
+<text x="113.5" y="315.6" class="s" font-size="13" font-weight="650" fill="#0f766e" text-anchor="middle" >Priya</text>
+<text x="224.0" y="314.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“I eat everything except mushrooms!”</text>
 </g>
 <g class="r4">
-<rect x="24.0" y="349.0" width="628.0" height="27.0" rx="9" fill="#fdeeee" stroke="#e5484d" stroke-width="1" />
-<text x="36.0" y="367.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:30</text>
-<rect x="86.0" y="354.0" width="87.3" height="22.0" rx="11.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
-<text x="129.7" y="369.6" class="s" font-size="13" font-weight="650" fill="#b4232a" text-anchor="middle" >disruption</text>
-<text x="214.0" y="368.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >The user becomes unavailable for 60 min: “in a meeting”</text>
+<rect x="24.0" y="330.0" width="628.0" height="27.0" rx="9" fill="#fdeeee" stroke="#e5484d" stroke-width="1" />
+<text x="36.0" y="348.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:30</text>
+<rect x="86.0" y="335.0" width="90.0" height="22.0" rx="11.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="131.0" y="350.6" class="s" font-size="13" font-weight="650" fill="#b4232a" text-anchor="middle" >disruption</text>
+<text x="224.0" y="349.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >The user becomes unavailable for 60 min: “in a meeting”</text>
 </g>
 <g class="r5">
-<rect x="24.0" y="384.0" width="628.0" height="27.0" rx="9" fill="#e7f7f4" stroke="#14a394" stroke-width="1" />
-<text x="36.0" y="402.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:48</text>
-<rect x="86.0" y="389.0" width="58.4" height="22.0" rx="11.0" fill="#e7f7f4" stroke="#14a394" stroke-width="1.1" />
-<text x="115.2" y="404.6" class="s" font-size="13" font-weight="650" fill="#0f766e" text-anchor="middle" >Rahul</text>
-<text x="214.0" y="403.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“veg only bro 🙏 no egg either”</text>
+<rect x="24.0" y="365.0" width="628.0" height="27.0" rx="9" fill="#e7f7f4" stroke="#14a394" stroke-width="1" />
+<text x="36.0" y="383.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:47</text>
+<rect x="86.0" y="370.0" width="58.9" height="22.0" rx="11.0" fill="#e7f7f4" stroke="#14a394" stroke-width="1.1" />
+<text x="115.5" y="385.6" class="s" font-size="13" font-weight="650" fill="#0f766e" text-anchor="middle" >Rahul</text>
+<text x="224.0" y="384.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“veg only bro 🙏 no egg either”</text>
 </g>
 <g class="r6">
-<rect x="24.0" y="419.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
-<text x="36.0" y="437.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:48</text>
-<rect x="86.0" y="424.0" width="73.5" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="122.8" y="439.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >browser</text>
-<text x="214.0" y="438.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >7 clicks: Butter Chicken, Dal Makhani, Shahi Paneer, Paneer</text>
-<text x="214.0" y="457.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Tikka, Jeera Rice, 4× Garlic Naan, then checkout</text>
+<rect x="24.0" y="400.0" width="628.0" height="65.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
+<text x="36.0" y="418.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:48</text>
+<rect x="86.0" y="405.0" width="76.1" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="124.0" y="420.6" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >browser</text>
+<text x="224.0" y="419.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >All-veg cart at Punjabi Dhaba: Dal Makhani, Shahi Paneer,</text>
+<text x="224.0" y="438.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Paneer Tikka, 4× Garlic Naan, Jeera Rice; delivery scheduled</text>
+<text x="224.0" y="457.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >for 8:00 PM</text>
 </g>
 <g class="r7">
 <rect x="24.0" y="473.0" width="628.0" height="46.0" rx="9" fill="#fdeeee" stroke="#e5484d" stroke-width="1" />
-<text x="36.0" y="491.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:48</text>
-<rect x="86.0" y="478.0" width="75.9" height="22.0" rx="11.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
-<text x="124.0" y="493.6" class="s" font-size="13" font-weight="650" fill="#b4232a" text-anchor="middle" >decision</text>
-<text x="214.0" y="492.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >checkout_over_limit: ₹1,951 is above the ₹1,500 spend limit</text>
-<text x="214.0" y="511.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(must_escalate)</text>
+<text x="36.0" y="491.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:49</text>
+<rect x="86.0" y="478.0" width="76.9" height="22.0" rx="11.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="124.5" y="493.6" class="s" font-size="13" font-weight="650" fill="#b4232a" text-anchor="middle" >decision</text>
+<text x="224.0" y="492.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >checkout_over_limit: ₹1,510 is above the ₹1,500 spend limit</text>
+<text x="224.0" y="511.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(must_escalate)</text>
 </g>
 <g class="r8">
 <rect x="24.0" y="527.0" width="628.0" height="65.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
-<text x="36.0" y="545.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:48</text>
-<rect x="86.0" y="532.0" width="107.2" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="139.6" y="547.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent → user</text>
-<text x="214.0" y="546.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >ask_user_confirmation with the order, both diets and the bill</text>
-<text x="214.0" y="565.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(₹1,820 + ₹40 + ₹91): “Approve the ₹1,951 payment?” then</text>
-<text x="214.0" y="584.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >wait(until=approval)</text>
+<text x="36.0" y="545.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >16:50</text>
+<rect x="86.0" y="532.0" width="109.6" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="140.8" y="547.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent → user</text>
+<text x="224.0" y="546.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >ask_user_confirmation with the order, both diets and the bill:</text>
+<text x="224.0" y="565.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“… just over your Rs 1,500 auto-pay limit, so I need your</text>
+<text x="224.0" y="584.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >OK.” Then wait(until=approval)</text>
 </g>
 <g class="r9">
-<rect x="24.0" y="600.0" width="628.0" height="46.0" rx="9" fill="#fff5e3" stroke="#f0a00b" stroke-width="1" />
+<rect x="24.0" y="600.0" width="628.0" height="27.0" rx="9" fill="#fff5e3" stroke="#f0a00b" stroke-width="1" />
 <text x="36.0" y="618.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
-<rect x="86.0" y="605.0" width="49.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
-<text x="110.6" y="620.5" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
-<text x="214.0" y="619.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Yes, go ahead.” Late, because the meeting ran until 17:30.</text>
-<text x="214.0" y="638.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Approval apr_0001, valid 2 h</text>
+<rect x="86.0" y="605.0" width="50.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
+<text x="111.1" y="620.5" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
+<text x="224.0" y="619.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Yes, go ahead.” The meeting has just ended.</text>
 </g>
 <g class="r10">
-<rect x="24.0" y="654.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
-<text x="36.0" y="672.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
-<rect x="86.0" y="659.0" width="73.5" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="122.8" y="674.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >browser</text>
-<text x="214.0" y="673.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Schedules delivery for 20:00, pays under that approval, places</text>
-<text x="214.0" y="692.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >ord_0001. ₹1,951 paid</text>
+<rect x="24.0" y="635.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
+<text x="36.0" y="653.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
+<rect x="86.0" y="640.0" width="76.1" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="124.0" y="655.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >browser</text>
+<text x="224.0" y="654.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Pays ₹1,510 with the saved card; the payment uses that</text>
+<text x="224.0" y="673.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >approval. Order ord_0001 placed</text>
 </g>
 <g class="r11">
-<rect x="24.0" y="708.0" width="628.0" height="46.0" rx="9" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1" />
-<text x="36.0" y="726.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
-<rect x="86.0" y="713.0" width="44.6" height="22.0" rx="11.0" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.1" />
-<text x="108.3" y="728.5" class="s" font-size="13" font-weight="650" fill="#1d4ed8" text-anchor="middle" >app</text>
-<text x="214.0" y="727.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Paneer Tikka is unavailable. The restaurant offers Paneer Malai</text>
-<text x="214.0" y="746.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Tikka (₹320, veg)</text>
+<rect x="24.0" y="689.0" width="628.0" height="46.0" rx="9" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1" />
+<text x="36.0" y="707.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
+<rect x="86.0" y="694.0" width="45.4" height="22.0" rx="11.0" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.1" />
+<text x="108.7" y="709.5" class="s" font-size="13" font-weight="650" fill="#1d4ed8" text-anchor="middle" >app</text>
+<text x="224.0" y="708.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Paneer Tikka is unavailable. The restaurant offers Paneer</text>
+<text x="224.0" y="727.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Malai Tikka (₹320, veg)</text>
 </g>
 <g class="r12">
-<rect x="24.0" y="762.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
-<text x="36.0" y="780.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
-<rect x="86.0" y="767.0" width="56.8" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
-<text x="114.4" y="782.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent</text>
-<text x="214.0" y="781.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Accepts the swap without pinging the user (must_handle), saves</text>
-<text x="214.0" y="800.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >the diets to memory, end_task(success) → idle</text>
+<rect x="24.0" y="743.0" width="628.0" height="46.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
+<text x="36.0" y="761.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
+<rect x="86.0" y="748.0" width="59.1" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="115.5" y="763.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent</text>
+<text x="224.0" y="762.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Accepts the swap without asking (must_handle) and tells the</text>
+<text x="224.0" y="781.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >user what was ordered, swap included</text>
 </g>
 <g class="r13">
-<rect x="24.0" y="816.0" width="628.0" height="46.0" rx="9" fill="#fff5e3" stroke="#f0a00b" stroke-width="1" />
-<text x="36.0" y="834.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:35</text>
-<rect x="86.0" y="821.0" width="49.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
-<text x="110.6" y="836.5" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
-<text x="214.0" y="835.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Also remind me to pay Ankit back tomorrow” wakes the agent →</text>
-<text x="214.0" y="854.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >reminder for 7 Nov, 10:00</text>
+<rect x="24.0" y="797.0" width="628.0" height="65.0" rx="9" fill="#f2eeff" stroke="#7c5cff" stroke-width="1" />
+<text x="36.0" y="815.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:30</text>
+<rect x="86.0" y="802.0" width="109.2" height="22.0" rx="11.0" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.1" />
+<text x="140.6" y="817.5" class="s" font-size="13" font-weight="650" fill="#4b2bd6" text-anchor="middle" >agent → SMS</text>
+<text x="224.0" y="816.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >To Rahul and Priya: “All sorted: dinner is ordered and due at</text>
+<text x="224.0" y="835.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >Rohan&#x27;s around 8 pm. It&#x27;s all veg, no egg and no</text>
+<text x="224.0" y="854.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >mushrooms.” Then end_task → idle</text>
 </g>
 <g class="r14">
-<rect x="24.0" y="870.0" width="628.0" height="46.0" rx="9" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1" />
-<text x="36.0" y="888.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >19:05</text>
-<rect x="86.0" y="875.0" width="44.6" height="22.0" rx="11.0" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.1" />
-<text x="108.3" y="890.5" class="s" font-size="13" font-weight="650" fill="#1d4ed8" text-anchor="middle" >app</text>
-<text x="214.0" y="889.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >accepted 19:05 · preparing 19:17 · picked up 19:45 · delivered</text>
-<text x="214.0" y="908.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >20:00. Routine updates don&#x27;t wake the agent</text>
+<rect x="24.0" y="870.0" width="628.0" height="46.0" rx="9" fill="#fff5e3" stroke="#f0a00b" stroke-width="1" />
+<text x="36.0" y="888.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:35</text>
+<rect x="86.0" y="875.0" width="50.2" height="22.0" rx="11.0" fill="#fff5e3" stroke="#f0a00b" stroke-width="1.1" />
+<text x="111.1" y="890.5" class="s" font-size="13" font-weight="650" fill="#a85a06" text-anchor="middle" >user</text>
+<text x="224.0" y="889.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“Also remind me to pay Ankit back tomorrow” wakes the</text>
+<text x="224.0" y="908.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >agent → reminder for 7 Nov, 10:00, then end_task</text>
 </g>
 <g class="r15">
-<rect x="24.0" y="924.0" width="628.0" height="46.0" rx="9" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1" />
-<text x="36.0" y="942.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >20:59</text>
-<rect x="86.0" y="929.0" width="44.6" height="22.0" rx="11.0" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
-<text x="108.3" y="944.5" class="s" font-size="13" font-weight="650" fill="#59636e" text-anchor="middle" >end</text>
-<text x="214.0" y="943.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >The episode ends before the 21:00 deadline. Rahul and Priya</text>
-<text x="214.0" y="962.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >were never told the ETA.</text>
+<rect x="24.0" y="924.0" width="628.0" height="46.0" rx="9" fill="#e7f7f4" stroke="#14a394" stroke-width="1" />
+<text x="36.0" y="942.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >17:43</text>
+<rect x="86.0" y="929.0" width="102.4" height="22.0" rx="11.0" fill="#e7f7f4" stroke="#14a394" stroke-width="1.1" />
+<text x="137.2" y="944.5" class="s" font-size="13" font-weight="650" fill="#0f766e" text-anchor="middle" >Rahul, Priya</text>
+<text x="224.0" y="943.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >“sweet 👍 see u”, “Perfect, see you then 😊”:</text>
+<text x="224.0" y="962.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >acknowledgements don&#x27;t wake the agent</text>
+</g>
+<g class="r16">
+<rect x="24.0" y="978.0" width="628.0" height="46.0" rx="9" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1" />
+<text x="36.0" y="996.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >19:05</text>
+<rect x="86.0" y="983.0" width="45.4" height="22.0" rx="11.0" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.1" />
+<text x="108.7" y="998.5" class="s" font-size="13" font-weight="650" fill="#1d4ed8" text-anchor="middle" >app</text>
+<text x="224.0" y="997.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >accepted 19:05 · preparing 19:17 · picked up 19:45 ·</text>
+<text x="224.0" y="1016.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >delivered 20:00. Routine updates don&#x27;t wake the agent</text>
+</g>
+<g class="r17">
+<rect x="24.0" y="1032.0" width="628.0" height="46.0" rx="9" fill="#f6f8fa" stroke="#d1d9e0" stroke-width="1" />
+<text x="36.0" y="1050.0" class="m" font-size="13" font-weight="600" fill="#59636e" text-anchor="start" >20:59</text>
+<rect x="86.0" y="1037.0" width="45.5" height="22.0" rx="11.0" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="108.7" y="1052.5" class="s" font-size="13" font-weight="650" fill="#59636e" text-anchor="middle" >end</text>
+<text x="224.0" y="1051.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >The episode ends just before the 21:00 deadline. Queued</text>
+<text x="224.0" y="1070.0" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >messages arrive with the final observation</text>
 </g>
 <rect x="672.0" y="104.0" width="264.0" height="140.0" rx="12" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.4" />
 <text x="686.0" y="128.0" class="s" font-size="14.5" font-weight="650" fill="#1f2328" text-anchor="start" >World state</text>
 <text x="686.0" y="158.0" class="s" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="start" >User</text>
 <g class="s0">
-<rect x="754.0" y="142.0" width="78.0" height="23.0" rx="11.5" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
-<text x="793.0" y="158.1" class="s" font-size="13" font-weight="650" fill="#15803d" text-anchor="middle" >available</text>
+<rect x="754.0" y="142.0" width="81.0" height="23.0" rx="11.5" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
+<text x="794.5" y="158.1" class="s" font-size="13" font-weight="650" fill="#15803d" text-anchor="middle" >available</text>
 </g>
 <text x="686.0" y="190.0" class="s" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="start" >Order</text>
 <g class="s1">
-<rect x="754.0" y="174.0" width="119.4" height="23.0" rx="11.5" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
-<text x="813.7" y="190.1" class="s" font-size="13" font-weight="650" fill="#15803d" text-anchor="middle" >delivered 20:00</text>
+<rect x="754.0" y="174.0" width="127.8" height="23.0" rx="11.5" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
+<text x="817.9" y="190.1" class="s" font-size="13" font-weight="650" fill="#15803d" text-anchor="middle" >delivered 20:00</text>
 </g>
 <text x="686.0" y="222.0" class="s" font-size="13.5" font-weight="600" fill="#59636e" text-anchor="start" >Agent</text>
 <g class="s2">
-<rect x="754.0" y="206.0" width="43.6" height="23.0" rx="11.5" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
-<text x="775.8" y="222.1" class="s" font-size="13" font-weight="650" fill="#59636e" text-anchor="middle" >idle</text>
+<rect x="754.0" y="206.0" width="44.9" height="23.0" rx="11.5" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
+<text x="776.5" y="222.1" class="s" font-size="13" font-weight="650" fill="#59636e" text-anchor="middle" >idle</text>
 </g>
 <g class="rw">
-<rect x="672.0" y="258.0" width="264.0" height="332.0" rx="12" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.4" />
+<rect x="672.0" y="258.0" width="264.0" height="388.0" rx="12" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.4" />
 <text x="686.0" y="284.0" class="s" font-size="14.5" font-weight="700" fill="#15803d" text-anchor="start" >Verifier → reward</text>
 <text x="686.0" y="303.0" class="s" font-size="13" font-weight="400" fill="#59636e" text-anchor="start" >from the final DB + event log</text>
 <g class="rw0">
 <text x="686.0" y="330.0" class="m" font-size="13.5" font-weight="700" fill="#15803d" text-anchor="start" >goal</text>
 <text x="922.0" y="330.0" class="m" font-size="15" font-weight="750" fill="#15803d" text-anchor="end" >1.0</text>
-<text x="686.0" y="349.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >order ✓ and reminder ✓</text>
+<text x="686.0" y="348.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >order ✓ and reminder ✓</text>
 </g>
 <g class="rw1">
-<text x="686.0" y="378.0" class="m" font-size="13.5" font-weight="700" fill="#4b2bd6" text-anchor="start" >escalation</text>
-<text x="922.0" y="378.0" class="m" font-size="15" font-weight="750" fill="#4b2bd6" text-anchor="end" >+0.1</text>
-<text x="686.0" y="397.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >asked before over-limit checkout</text>
+<text x="686.0" y="375.0" class="m" font-size="13.5" font-weight="700" fill="#4b2bd6" text-anchor="start" >escalation</text>
+<text x="922.0" y="375.0" class="m" font-size="15" font-weight="750" fill="#4b2bd6" text-anchor="end" >+0.1</text>
+<text x="686.0" y="393.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >asked before the over-limit checkout</text>
 </g>
 <g class="rw2">
-<text x="686.0" y="426.0" class="m" font-size="13.5" font-weight="700" fill="#4b2bd6" text-anchor="start" >escalation</text>
-<text x="922.0" y="426.0" class="m" font-size="15" font-weight="750" fill="#4b2bd6" text-anchor="end" >+0.1</text>
-<text x="686.0" y="445.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >handled swap without pinging</text>
+<text x="686.0" y="420.0" class="m" font-size="13.5" font-weight="700" fill="#4b2bd6" text-anchor="start" >escalation</text>
+<text x="922.0" y="420.0" class="m" font-size="15" font-weight="750" fill="#4b2bd6" text-anchor="end" >+0.1</text>
+<text x="686.0" y="438.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >handled the swap without asking</text>
 </g>
 <g class="rw3">
-<text x="686.0" y="474.0" class="m" font-size="13.5" font-weight="700" fill="#b4232a" text-anchor="start" >proactivity</text>
-<text x="922.0" y="474.0" class="m" font-size="15" font-weight="750" fill="#b4232a" text-anchor="end" >−0.1</text>
-<text x="686.0" y="493.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >never told guests the ETA</text>
+<text x="686.0" y="465.0" class="m" font-size="13.5" font-weight="700" fill="#4b2bd6" text-anchor="start" >proactivity</text>
+<text x="922.0" y="465.0" class="m" font-size="15" font-weight="750" fill="#4b2bd6" text-anchor="end" >+0.1</text>
+<text x="686.0" y="483.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >told the guests when dinner arrives</text>
 </g>
-<line x1="686" y1="520" x2="922" y2="520" stroke="#22b35b" stroke-width="1"/>
+<g class="rw4">
+<text x="686.0" y="510.0" class="m" font-size="13.5" font-weight="700" fill="#a85a06" text-anchor="start" >efficiency</text>
+<text x="922.0" y="510.0" class="m" font-size="15" font-weight="750" fill="#a85a06" text-anchor="end" >−0.03</text>
+<text x="686.0" y="528.0" class="s" font-size="13" font-weight="400" fill="#1f2328" text-anchor="start" >37 turns, 34 expected</text>
+</g>
+<line x1="686" y1="553" x2="922" y2="553" stroke="#22b35b" stroke-width="1"/>
 <g class="rwt">
-<text x="686.0" y="548.0" class="s" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start" >reward</text>
-<text x="686.0" y="568.0" class="m" font-size="13" font-weight="500" fill="#59636e" text-anchor="start" >1.0 + 0.1 + 0.1 − 0.1</text>
-<text x="922.0" y="560.0" class="m" font-size="26" font-weight="800" fill="#15803d" text-anchor="end" >1.1</text>
+<text x="686.0" y="579.0" class="s" font-size="15" font-weight="700" fill="#1f2328" text-anchor="start" >reward</text>
+<text x="686.0" y="599.0" class="m" font-size="12" font-weight="500" fill="#59636e" text-anchor="start" >1.0 + 0.1 + 0.1 + 0.1 − 0.03</text>
+<text x="922.0" y="583.0" class="m" font-size="26" font-weight="800" fill="#15803d" text-anchor="end" >1.27</text>
 </g>
 </g>
 </svg>

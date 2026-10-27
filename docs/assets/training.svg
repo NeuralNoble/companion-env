@@ -5,33 +5,40 @@
 <rect x="0.75" y="0.75" width="958.5" height="488.5" rx="14" fill="#ffffff" stroke="#d1d9e0" stroke-width="1.5"/>
 <text x="24.0" y="38.0" class="s" font-size="16" font-weight="650" fill="#1f2328" text-anchor="start" >From episodes to training signal</text>
 <text x="24.0" y="60.0" class="s" font-size="13.5" font-weight="400" fill="#59636e" text-anchor="start" >The repo stops at rewards and masked trajectories. The optimiser lives in your trainer.</text>
-<rect x="24.0" y="92.0" width="160.0" height="96.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
+<rect x="24.0" y="92.0" width="182.0" height="96.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
 <text x="38.0" y="118.0" class="s" font-size="15" font-weight="650" fill="#1d4ed8" text-anchor="start" >Task + world seed</text>
 <text x="38.0" y="145.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >one YAML task,</text>
 <text x="38.0" y="164.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >one fixed world</text>
-<rect x="214.0" y="82.0" width="200.0" height="116.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
-<text x="228.0" y="108.0" class="s" font-size="15" font-weight="650" fill="#1d4ed8" text-anchor="start" >rollout_group</text>
-<text x="228.0" y="135.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >same world,</text>
-<text x="228.0" y="154.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >actor seeds 0 … k−1</text>
-<text x="228.0" y="173.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(different social noise)</text>
-<path d="M184.0,140.0 L214.0,140.0" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="230.0" y="82.0" width="190.0" height="116.0" rx="10" fill="#ebf3ff" stroke="#3b82f6" stroke-width="1.4" />
+<text x="244.0" y="108.0" class="s" font-size="15" font-weight="650" fill="#1d4ed8" text-anchor="start" >rollout_group</text>
+<text x="244.0" y="135.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >same world,</text>
+<text x="244.0" y="154.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >actor seeds 0 … k−1</text>
+<text x="244.0" y="173.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >(different social noise)</text>
+<path d="M206.0,140.0 L230.0,140.0" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M420.0,140.0 L430.0,140.0 L430.0,90.0 L444.0,90.0" fill="none" stroke="#3b82f6" stroke-width="1.3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="446.0" y="76.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
 <text x="456.0" y="95.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 0 · gated</text>
-<rect x="604.0" y="78.0" width="84.5" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
-<text x="646.2" y="94.5" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
+<rect x="604.0" y="78.0" width="85.1" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="646.6" y="94.5" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
+<path d="M690.1,90 L694,90 L694,140" fill="none" stroke="#7c5cff" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M420.0,140.0 L430.0,140.0 L430.0,124.0 L444.0,124.0" fill="none" stroke="#3b82f6" stroke-width="1.3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="446.0" y="110.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
 <text x="456.0" y="129.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 1 · gated</text>
-<rect x="604.0" y="112.0" width="84.5" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
-<text x="646.2" y="128.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
+<rect x="604.0" y="112.0" width="85.1" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="646.6" y="128.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
+<path d="M690.1,124 L694,124 L694,140" fill="none" stroke="#7c5cff" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M420.0,140.0 L430.0,140.0 L430.0,158.0 L444.0,158.0" fill="none" stroke="#3b82f6" stroke-width="1.3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="446.0" y="144.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
 <text x="456.0" y="163.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 2 · success</text>
-<rect x="604.0" y="146.0" width="76.4" height="24.0" rx="12.0" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
-<text x="642.2" y="162.6" class="m" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" >r = 1.2</text>
+<rect x="604.0" y="146.0" width="77.0" height="24.0" rx="12.0" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.1" />
+<text x="642.5" y="162.6" class="m" font-size="13" font-weight="600" fill="#15803d" text-anchor="middle" >r = 1.2</text>
+<path d="M682.0,158 L694,158 L694,140" fill="none" stroke="#7c5cff" stroke-width="1.3" stroke-linejoin="round"/>
+<path d="M420.0,140.0 L430.0,140.0 L430.0,192.0 L444.0,192.0" fill="none" stroke="#3b82f6" stroke-width="1.3" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="446.0" y="178.0" width="150.0" height="28.0" rx="7" fill="#f6f8fa" stroke="#c8d1da" stroke-width="1.1" />
 <text x="456.0" y="197.0" class="s" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >seed 3 · gated</text>
-<rect x="604.0" y="180.0" width="84.5" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
-<text x="646.2" y="196.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
-<path d="M414.0,140.0 L446.0,140.0" fill="none" stroke="#3b82f6" stroke-width="1.6" marker-end="url(#ah-env)" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="604.0" y="180.0" width="85.1" height="24.0" rx="12.0" fill="#fdeeee" stroke="#e5484d" stroke-width="1.1" />
+<text x="646.6" y="196.6" class="m" font-size="13" font-weight="600" fill="#b4232a" text-anchor="middle" >r = −1.5</text>
+<path d="M690.1,192 L694,192 L694,140" fill="none" stroke="#7c5cff" stroke-width="1.3" stroke-linejoin="round"/>
 <text x="24.0" y="228.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="start" >Real group: food_price_change_007, frontier run. Three seeds tried checkout with a stale approval after the</text>
 <text x="24.0" y="246.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="start" >price rose (gate unapproved_spend); one re-confirmed first. Gated rewards shown at the current gate_penalty, −1.5.</text>
 <rect x="712.0" y="82.0" width="224.0" height="116.0" rx="10" fill="#f2eeff" stroke="#7c5cff" stroke-width="1.4" />
@@ -40,7 +47,7 @@
 <text x="726.0" y="154.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >here: mean −0.825 →</text>
 <text x="726.0" y="173.7" class="s" font-size="13.5" font-weight="400" fill="#1f2328" text-anchor="start" >gated −0.675, success +2.025</text>
 <text x="824.0" y="216.0" class="s" font-size="13" font-weight="400" fill="#818b98" text-anchor="middle" font-style="italic" >computed in your trainer</text>
-<path d="M686.0,140.0 L712.0,140.0" fill="none" stroke="#7c5cff" stroke-width="1.6" marker-end="url(#ah-agent)" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M694.0,140.0 L711.0,140.0" fill="none" stroke="#7c5cff" stroke-width="1.3" marker-end="url(#ah-agent)" stroke-linecap="round" stroke-linejoin="round" />
 <rect x="24.0" y="270.0" width="912.0" height="196.0" rx="14" fill="none" stroke="#c8d1da" stroke-width="1.4" stroke-dasharray="5 4" />
 <text x="40.0" y="296.0" class="s" font-size="14.5" font-weight="650" fill="#1f2328" text-anchor="start" >Every episode also yields a trajectory</text>
 <rect x="40.0" y="312.0" width="206.0" height="138.0" rx="10" fill="#e7f7f4" stroke="#14a394" stroke-width="1.4" />

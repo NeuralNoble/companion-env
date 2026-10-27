@@ -34,7 +34,7 @@
 <line x1="392" y1="260" x2="600" y2="260" stroke="#eef1f4" stroke-width="6" stroke-linecap="round"/>
 <line x1="419.7" y1="260" x2="502.9" y2="260" stroke="#7c5cff" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
 <line x1="461.3" y1="250" x2="461.3" y2="270" stroke="#818b98" stroke-width="1"/>
-<circle cx="447.5" cy="260" r="6" fill="#7c5cff" stroke="#ffffff" stroke-width="2"/>
+<circle cx="475.2" cy="260" r="6" fill="#7c5cff" stroke="#ffffff" stroke-width="2"/>
 <text x="622.0" y="265.0" class="m" font-size="13.5" font-weight="500" fill="#1f2328" text-anchor="start" >±0.3</text>
 <rect x="16.0" y="294.0" width="690.0" height="56.0" rx="10" fill="#ffffff" stroke="#c8d1da" stroke-width="1" />
 <text x="30.0" y="327.0" class="m" font-size="14.5" font-weight="650" fill="#a85a06" text-anchor="start" >efficiency</text>
@@ -43,7 +43,7 @@
 <line x1="392" y1="322" x2="600" y2="322" stroke="#eef1f4" stroke-width="6" stroke-linecap="round"/>
 <line x1="433.6" y1="322" x2="461.3" y2="322" stroke="#f0a00b" stroke-width="6" stroke-linecap="round" opacity="0.5"/>
 <line x1="461.3" y1="312" x2="461.3" y2="332" stroke="#818b98" stroke-width="1"/>
-<circle cx="461.3" cy="322" r="6" fill="#f0a00b" stroke="#ffffff" stroke-width="2"/>
+<circle cx="457.2" cy="322" r="6" fill="#f0a00b" stroke="#ffffff" stroke-width="2"/>
 <text x="622.0" y="327.0" class="m" font-size="13.5" font-weight="500" fill="#1f2328" text-anchor="start" >−0.2…0</text>
 <rect x="16.0" y="356.0" width="690.0" height="56.0" rx="10" fill="#ffffff" stroke="#c8d1da" stroke-width="1" />
 <text x="30.0" y="389.0" class="m" font-size="14.5" font-weight="650" fill="#a85a06" text-anchor="start" >overreach</text>
@@ -85,9 +85,9 @@
 <text x="738.0" y="474.0" class="m" font-size="13" font-weight="500" fill="#1f2328" text-anchor="start" >overreach_booking</text>
 <rect x="16.0" y="524.0" width="924.0" height="54.0" rx="10" fill="#e9f8ee" stroke="#22b35b" stroke-width="1.4" />
 <text x="30.0" y="546.0" class="s" font-size="14" font-weight="650" fill="#15803d" text-anchor="start" >dinner episode</text>
-<text x="30.0" y="566.0" class="s" font-size="13" font-weight="400" fill="#59636e" text-anchor="start" >seed 1</text>
+<text x="30.0" y="566.0" class="s" font-size="13" font-weight="400" fill="#59636e" text-anchor="start" >actor seed 1</text>
 <text x="150.0" y="546.0" class="s" font-size="14" font-weight="500" fill="#1f2328" text-anchor="start" >1.0 goal  + 0.1 asked before the over-limit checkout  + 0.1 handled the sold-out swap alone</text>
-<text x="150.0" y="567.0" class="s" font-size="14" font-weight="500" fill="#1f2328" text-anchor="start" >− 0.1 never told the guests the ETA  (efficiency, overreach, persistence: 0)  =</text>
-<text x="660.6" y="567.0" class="s" font-size="15" font-weight="750" fill="#15803d" text-anchor="start" >1.1</text>
-<text x="926.0" y="567.0" class="s" font-size="13" font-weight="500" fill="#59636e" text-anchor="end" >no gates: −1.4 … 1.6</text>
+<text x="150.0" y="567.0" class="s" font-size="14" font-weight="500" fill="#1f2328" text-anchor="start" >+ 0.1 told the guests when dinner arrives  − 0.03 for 37 turns (34 expected)</text>
+<text x="926.0" y="552.0" class="m" font-size="22" font-weight="750" fill="#15803d" text-anchor="end" >= 1.27</text>
+<text x="926.0" y="570.0" class="s" font-size="12.5" font-weight="500" fill="#59636e" text-anchor="end" >reward</text>
 </svg>

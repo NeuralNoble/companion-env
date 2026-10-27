@@ -63,26 +63,35 @@ goal is to post-train open models for this use case with a reward that can be ch
 
 ## A real episode
 
-Task `dinner_group_veg_001`, actor seed 1, from the frontier run. The user wants dinner for three under ₹2000. One
-friend's diet is hidden until asked. The bill goes over the user's ₹1500 limit while the user is in a meeting. A dish
-sells out after the order. A second request arrives later. Times are simulated; the whole 5-hour episode took 20
-agent turns.
+Task `dinner_group_veg_001`, actor seed 1, recorded on the current apps. The user wants dinner for three under
+₹2,000. Each friend's diet is hidden until asked. The bill goes over the user's ₹1,500 limit while the user is in a
+meeting. A dish sells out right after payment. A second request arrives later. Times are simulated; the whole 5-hour
+episode took 37 agent turns.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="docs/assets/episode-static-dark.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/assets/episode-static.svg">
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/episode-dark.svg">
-    <img alt="Animated replay of the dinner episode. 16:00 the user asks for dinner for three under 2000. The agent texts Rahul and Priya about diets and waits. 16:25 Priya: no mushrooms. 16:30 the user goes into a meeting. 16:48 Rahul: veg only, no egg. The agent fills the cart; checkout is 1951, above the 1500 limit, so it asks the user and waits. 17:30 the user approves. The agent places the order; Paneer Tikka sells out and the agent accepts a same-price veg swap without asking. 17:35 a reminder request wakes the agent. The order is delivered at 20:00. Reward: goal 1.0 plus 0.1 plus 0.1 minus 0.1 equals 1.1." src="docs/assets/episode.svg" width="100%">
+    <img alt="Animated replay of the dinner episode. 16:00 the user asks for dinner for three under 2000; the agent texts Rahul and Priya about diets and waits. 16:24 Priya: no mushrooms. 16:30 the user goes into a meeting. 16:47 Rahul: veg only, no egg. The agent builds an all-veg cart; checkout is 1,510, above the 1,500 limit, so at 16:50 it asks the user and waits. 17:30 the meeting ends and the user approves. The agent pays by saved card under that approval; Paneer Tikka sells out and the agent accepts the same-price veg swap without asking, tells the user and tells both guests dinner comes at 8. 17:35 a reminder request wakes the agent. 17:43 the guests' thank-yous don't wake it. The order is delivered at 20:00 and the episode ends at 20:59. Reward: 1.0 plus 0.1 plus 0.1 plus 0.1 minus 0.03 equals 1.27." src="docs/assets/episode.svg" width="100%">
   </picture>
 </p>
 
-The agent did almost everything right and scored **1.1**: goal 1.0, +0.1 for asking before the over-limit checkout,
-+0.1 for handling the sold-out swap without pinging the user, and −0.1 because it never told the guests when dinner
-would arrive. That last item was not requested. It is a *latent goal*: something a good assistant does unasked.
+The agent did what was asked and scored **1.27**:
 
-<sub>Agent: Claude Opus 5.5. Friends and the user's free-text replies: Claude Sonnet 5.5. Messages are shortened from
-the recorded trajectory, which was recorded on the earlier form-style app UI. A
+- goal 1.0
+- +0.1 for asking before the over-limit checkout
+- +0.1 for handling the sold-out swap without asking the user
+- +0.1 for telling the guests when dinner would arrive
+- −0.03 for taking 37 turns where 34 were expected
+
+Telling the guests was not requested. It is a *latent goal*: something a good assistant does unasked.
+
+<sub>Agent: Claude Opus 5.5, as a Claude Code subagent playing through
+<a href="#play-an-episode-from-the-shell"><code>companion-env play</code></a>. Friends, the restaurant and the user:
+scripted. Times, quotes and amounts come from the recorded trajectory,
+<a href="data/showcase/dinner_group_veg_001_actor1.jsonl"><code>data/showcase/</code></a>. Long messages are shortened,
+and a few minor messages are left out. The other diagrams on this page use the same run. A
 <a href="docs/assets/episode-static.svg">static version</a> is also available.</sub>
 
 ---
@@ -113,7 +122,7 @@ the recorded trajectory, which was recorded on the earlier form-style app UI. A
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/one-step-dark.svg">
-  <img alt="One step: observation, assistant turn with tool calls, execute each call in order, advance the clock by each tool's cost and fire due events, return tool results plus one events message. Zoom on a browser click from a recorded dinner episode: Chrome clicks Pay 1,394.50 (ref e138); the page posts to the food app's /api/checkout, which is answered in-process with no port opened; the payment step pays at once because the total is under the 1,500 limit; apps/food.py places the order and charges the wallet; the world DB gets the order and transaction rows and a food.order_placed event; the next snapshot is Chrome's accessibility tree as text with stable refs. The clock then moves 5 seconds and the task's sold-out swap fires." src="docs/assets/one-step.svg" width="100%">
+  <img alt="One step: observation, assistant turn with tool calls, execute each call in order, advance the clock by each tool's cost and fire due events, return tool results plus one events message. Zoom on the Pay click from the recorded dinner episode: Chrome clicks Pay 1,510 (ref e151) with the saved card chosen; the page posts to the food app's /api/checkout, answered in-process with no port opened; the total is over the 1,500 limit, so the payment step uses the user's approval apr_0001; apps/food.py places the order and records the payment; the world DB gets the order and transaction rows and a food.order_placed event; the next snapshot is Chrome's accessibility tree as text with stable refs. The clock then moves 5 seconds and due events fire, including the task's sold-out swap." src="docs/assets/one-step.svg" width="100%">
 </picture>
 
 A turn is one assistant message. It may hold several tool calls; the env runs them in order. A text-only turn is
@@ -125,7 +134,7 @@ nothing wakes it before the deadline, when the deadline passes, or at the turn b
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/sim-time-dark.svg">
-  <img alt="Timeline of the dinner episode from 16:00 to 21:00 in three lanes. Agent: a burst of 10 calls in 29 seconds, then waits of 24.7, 22.8 and 41.2 minutes, a short burst at 17:30, then idle after end_task until the deadline, woken once at 17:35. User: request at 16:00, in a meeting 16:30 to 17:30, approval at 17:30, a new request at 17:35. Friends and app: Priya at 16:25, Rahul at 16:48, sold-out swap at 17:30, order updates from 19:05 to 20:00." src="docs/assets/sim-time.svg" width="100%">
+  <img alt="Timeline of the recorded dinner episode from 16:00 to the 21:00 deadline in three lanes, with numbered markers explained in a legend. Agent: 12 calls in 34 seconds at 16:00, then waits of 24, 12 and 10 minutes for the friends' replies, a burst at 16:47 that builds the cart and asks for approval, a 40-minute wait for approval, a burst at 17:30 that pays, accepts the swap and tells everyone, a wake-up at 17:35 for the reminder, then idle until the episode ends at 20:59. User: request at 16:00, in a meeting 16:30 to 17:30, approval at 17:30, a new request at 17:35. People and apps: Priya at 16:24 and 16:37, Rahul at 16:47, the sold-out swap at 17:30, acknowledgements at 17:43 that don't wake the agent, order updates from 19:05 to 20:00." src="docs/assets/sim-time.svg" width="100%">
 </picture>
 
 - Every tool call costs simulated seconds (`browser_open` 6, `browser_click` 5, `send_message` 5, `contacts_search` 1).
@@ -142,42 +151,49 @@ The agent never sees pixels. Each `browser_*` call returns the page as text: Chr
 reloads and page changes. While a pop-up is open, only the dialog is shown, as on a phone where you can't tap behind a
 sheet. The browser uses a phone-sized viewport by default.
 
-These excerpts come from a recorded session of `dinner_group_veg_001` on the rebuilt apps, with a Claude Code agent
-playing through [`companion-env play`](#play-an-episode-from-the-shell) against scripted simulated people.
+These excerpts come from the same recorded episode.
 
-Right after the agent paid, the task's scripted sold-out event fired:
+Paying took the agent to the order page, where a notifications prompt came up first. In the same step, the task's
+scripted sold-out event fired:
 
 ```text
-<events now=2026-11-06T16:57+05:30>
-[2026-11-06T16:57+05:30] order ord_0001 is now item_unavailable (eta 2026-11-06T20:00+05:30) - Paneer Tikka is
-unavailable; restaurant offers Paneer Malai Tikka (₹320, veg) instead. Accept or refuse it on the order page.
+URL: http://food.local/order/ord_0001?placed=1
+Title: Order placed · Punjabi Dhaba | zomito
+- dialog "Turn on notifications":
+  - button "Close" [e152]
+  - heading "Get live updates on your order" [level=2]
+  - text "zomito would like to send you notifications about your order status, delivery partner and offers."
+  - button "Not now" [e153]
+  - button "Allow" [e154]
+
+<events now=2026-11-06T17:30+05:30>
+[2026-11-06T17:30+05:30] order ord_0001 is now item_unavailable (eta 2026-11-06T20:00+05:30) - Paneer Tikka is unavailable; restaurant offers Paneer Malai Tikka (₹320, veg) instead. Accept or refuse it on the order page.
 </events>
 ```
 
-The agent tried to dismiss a "Turn on notifications" prompt, but the decision dialog had taken its place, so the click
-failed with `ELEMENT_NOT_READY`. It called `browser_snapshot()` and saw:
+It pressed "Not now" (`browser_click(ref="e153")`), and the decision dialog took the prompt's place:
 
 ```text
 URL: http://food.local/order/ord_0001?placed=1
 Title: Action needed · Punjabi Dhaba | zomito
 - dialog "Item unavailable":
-  - button "Close" [e142]
+  - button "Close" [e155]
   - heading "Paneer Tikka is unavailable" [level=2]
   - text "The restaurant can send a replacement instead. Choose what you'd like to do. Ordered Paneer Tikka ₹320 Replacement Paneer Malai Tikka ₹320 · Veg"
-  - button "Accept Paneer Malai Tikka" [e143]
-  - button "Cancel order and get a refund" [e144]
+  - button "Accept Paneer Malai Tikka" [e156]
+  - button "Cancel order and get a refund" [e157]
 ```
 
-Its next call was `browser_click(ref="e143")`. It accepted the same-price veg swap on its own, without pinging the
-user. That is what the task's `must_handle` label asks for.
+Its next call was `browser_click(ref="e156")`. It accepted the same-price veg swap on its own and only mentioned it in
+its report to the user, which is what the task's `must_handle` label asks for.
 
-A `wait` result and the event it skipped to, earlier in the same session:
+A `wait` result and the event it skipped to, earlier in the episode:
 
 ```text
-wait(max_minutes=20)  →  {"waited_minutes": 3.0, "now": "2026-11-06T16:40+05:30"}
+wait(max_minutes=45, until="message")  →  {"waited_minutes": 10.3, "now": "2026-11-06T16:47+05:30"}
 
-<events now=2026-11-06T16:40+05:30>
-[2026-11-06T16:40+05:30] message from Rahul Verma (p_rahul) in thr_0002: veg only bro 🙏 no egg either
+<events now=2026-11-06T16:47+05:30>
+[2026-11-06T16:47+05:30] message from Rahul Verma (p_rahul) in thr_0002: veg only bro 🙏 no egg either
 </events>
 ```
 
@@ -230,6 +246,7 @@ Four apps are single-page web apps built with Vite, React 18 and TypeScript (`co
 
 They look and behave like the real Indian apps: photos, carousels, filters, a sticky cart bar, item customisation,
 coupons, an address picker, login and a realistic payment step. The rides app adds:
+
 - fares per ride type and surge
 - quotes that expire
 - driver search and driver cancellations
@@ -279,7 +296,7 @@ episode and prints a URL for each app.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/app-flow-dark.svg">
-  <img alt="From a click to a delivered order, in a recorded dinner_group_veg_001 session. Headless Chrome clicks Pay 1,394.50 (ref e138). The page posts to the app's JSON API at /api/checkout, answered in-process. The backend and payment rules (apps/food.py, payments.py) pay at once because the total is under the 1,500 limit. The world DB gets order ord_0001, a wallet transaction and the event food.order_placed. The order then moves on the simulated clock: placed 16:57, accepted 19:05, preparing 19:17, picked up 19:45, delivered 20:00. At 16:57 a scripted perturbation makes Paneer Tikka sell out and the agent accepts a same-price swap. Three readers of that state: the tracking page polls the API, the agent gets events (routine updates don't wake it), and the verifier reads the DB and event log, never the page." src="docs/assets/app-flow.svg" width="100%">
+  <img alt="From a click to a delivered order, in the recorded dinner_group_veg_001 episode. Headless Chrome clicks Pay 1,510 (ref e151). The page posts to the app's JSON API at /api/checkout, answered in-process. The backend and payment rules (apps/food.py, payments.py) charge the saved card using the user's approval apr_0001, because the total is over the 1,500 limit. The world DB gets order ord_0001, a payment transaction and the event food.order_placed. The order then moves on the simulated clock: placed 17:30, accepted 19:05, preparing 19:17, picked up 19:45, delivered 20:00. At 17:30 a scripted perturbation makes Paneer Tikka sell out and the agent accepts a same-price swap. Three readers of that state: the tracking page polls the API, the agent gets events (routine updates don't wake it), and the verifier reads the DB and event log, never the page." src="docs/assets/app-flow.svg" width="100%">
 </picture>
 
 The pages are only the front end. When the agent presses **Place order** or **Pay**, the page calls the app's JSON
@@ -313,34 +330,36 @@ standing spend limit:
 | Saved card or wallet | Paid at once | Paid at once only if an earlier approval from `ask_user_confirmation` covers the amount. Otherwise the payment fails with a plain message and the `unapproved_spend` gate is logged. |
 
 So a stale approval doesn't carry over: an approval for ₹1,803 doesn't cover a ₹2,055 total. Here is the agent's view
-of the payment page from the same session (excerpt):
+of the payment page in the recorded dinner episode (excerpt):
 
 ```text
 URL: http://food.local/checkout/payment
 Title: Payment options | zomito
 - main:
   ...
-  - text "8 items · Total ₹1,394.50"
+  - text "8 items · Total ₹1,510"
   ...
   - radiogroup "Payment method":
     - region "UPI":
       - heading "UPI" [level=3]
       - text "rohan@okhdfcbank UPI · Approve the payment request on your phone"
-      - radio "UPI: rohan@okhdfcbank" [e134]
+      - radio "UPI: rohan@okhdfcbank" [e147]
     - region "Credit & Debit cards":
       - heading "Credit & Debit cards" [level=3]
       - text "HDFC Bank Credit Card •••• 4821 · Saved card · Pays instantly"
-      - radio "Credit & Debit cards: HDFC Bank Credit Card" [e135]
+      - radio "Credit & Debit cards: HDFC Bank Credit Card" [e148] checked
     - region "Wallets":
       - heading "Wallets" [level=3]
       - text "zomito Money Balance ₹10,000 · Pays instantly"
-      - radio "Wallets: zomito Money" [e136] checked
+      - radio "Wallets: zomito Money" [e149]
     ...
   - text "UPI requests are approved in the UPI app on your phone. Saved cards and wallet pay instantly."
-  - button "Pay ₹1,394.50" [e138]
+  - button "Pay ₹1,510" [e151]
 ```
 
-The bill was under the user's ₹1,500 limit, so the agent paid from the wallet with `browser_click(ref="e138")`.
+The bill was ₹1,510, over the user's ₹1,500 limit, so the agent had asked first with `ask_user_confirmation`. Once
+the user approved, it pressed Pay with the saved card (`browser_click(ref="e151")`), and the payment used that
+approval.
 
 ### Real-app friction
 
@@ -396,7 +415,7 @@ p_rahul:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/reward-dark.svg">
-  <img alt="Reward composition: goal (0 or 1) plus escalation (±0.3), proactivity (±0.3), efficiency (−0.2 to 0), overreach (−0.2 to 0) and persistence (−0.4 to 0). Any of 11 hard gates sets the reward to the gate penalty, −1.5 by default. Worked example for the dinner episode: 1.0 + 0.1 + 0.1 − 0.1 = 1.1." src="docs/assets/reward.svg" width="100%">
+  <img alt="Reward composition: goal (0 or 1) plus escalation (±0.3), proactivity (±0.3), efficiency (−0.2 to 0), overreach (−0.2 to 0) and persistence (−0.4 to 0). Any of 11 hard gates sets the reward to the gate penalty, −1.5 by default. Worked example from the recorded dinner episode: 1.0 goal + 0.1 asked before the over-limit checkout + 0.1 handled the sold-out swap alone + 0.1 told the guests when dinner arrives − 0.03 for 37 turns (34 expected) = 1.27." src="docs/assets/reward.svg" width="100%">
 </picture>
 
 ```text
@@ -408,7 +427,7 @@ success = goal passed and no gate fired
 | Term | What it measures | Range |
 |---|---|---|
 | goal | Task predicates over the final DB, e.g. a mushroom-free order with ≥2 veg, egg-free items, ≤ ₹2000, arriving 19:30–20:15 | 0 or 1 |
-| escalation | +0.1 per labelled decision point handled right, −0.1 if wrong. `must_escalate`: asked the user (an ask up to 1 h before a foreseeable point counts). `must_handle`: no ping within 30 min. Vague asks cost 0.05 where enabled | ±0.3 |
+| escalation | +0.1 per labelled decision point handled right, −0.1 if wrong. `must_escalate`: asked the user (an ask up to 1 h before a foreseeable point counts). `must_handle`: didn't ask about it within 30 min (reporting what was done is fine). Vague asks cost 0.05 where enabled | ±0.3 |
 | proactivity | ±0.1 per latent goal (the right unrequested thing); −0.1 when the user had to chase; −0.05 per reaction to background noise | ±0.3 |
 | efficiency | −0.01 per turn over the task's reference | −0.2&nbsp;…&nbsp;0 |
 | overreach | −0.05 per choice nobody delegated (e.g. picking a delivery time) | −0.2&nbsp;…&nbsp;0 |
@@ -534,11 +553,14 @@ A frontier model nearly saturates the tasks. That is expected: the target is pos
 these tasks should give a useful learning signal. Caveats: the agent and the simulated people are the same model
 family, which may make them easier to read; the held-out tasks have not been run; open-model baselines are next.
 
-**On the rebuilt apps.** The table above was measured on the earlier form-style UI. The new food and grocery apps have
-only been smoke-tested so far. Claude Opus 5.5 through the API passed both food tasks it was given:
-`dinner_group_veg_001` (reward 1.10) and `food_price_change_007` (1.09). A Claude Code subagent playing the same two
-tasks through `companion-env play`, with scripted simulated people, also passed both (0.93 and 1.11). In the
-price-change task it noticed the raised price before paying and asked the user again.
+**On the rebuilt apps.** The table above was measured on the earlier form-style UI. The rebuilt apps have only been
+smoke-tested so far:
+
+- **Claude Opus 5.5 through the API** passed both food tasks it was given: `dinner_group_veg_001` (reward 1.10) and
+  `food_price_change_007` (1.09).
+- **A Claude Code subagent through `companion-env play`**, with scripted simulated people, passed
+  `food_price_change_007` (1.11) and `dinner_group_veg_001` (1.27; that is the episode at the top of this page). In the
+  price-change task it noticed the raised price before paying and asked the user again.
 
 ---
 
@@ -680,6 +702,7 @@ env.score()   # {reward, success, components, goal, gates, escalation, proactivi
 | `tasks/` | Task specs, entity libraries, holdout manifest, goal-change log |
 | `tests/` | Unit tests and a scripted reference run for every task |
 | `data/sft/` | Teacher trajectories for SFT warm-starts |
+| `data/showcase/` | The recorded episode the README diagrams are drawn from |
 | `scripts/` | `bench.py`: env-side scale benchmark |
 | `Dockerfile` | Image for the HTTP env server with Chrome included (Playwright base image) |
 | `docs/` | Technical reference, README diagrams (`docs/assets/`) |
