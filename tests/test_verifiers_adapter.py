@@ -120,6 +120,15 @@ def test_one_row_per_task_and_seeds():
     assert first[1].role == "user" and BIRYANI_KEY in first[1].content
 
 
+def test_default_taskset_leaves_out_holdout(tasks):
+    held = {t for t, s in tasks.items() if s.holdout}
+    ids = {r.data.id.split(":w")[0] for r in load_environment().taskset}
+    assert held and ids == set(tasks) - held
+    assert held <= {r.data.id.split(":w")[0] for r in load_environment(include_holdout=True).taskset}
+    assert {r.data.id.split(":w")[0] for r in load_environment(task_ids=["coord_boss_after_hours_021"]).taskset} == {
+        "coord_boss_after_hours_021"}
+
+
 # -- rollouts ---------------------------------------------------------------------------------------------------
 
 

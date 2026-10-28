@@ -517,7 +517,7 @@ task is recorded with its reason, and whether model results had been seen, in
 - **SFT export:** `companion-env export-sft` keeps successful, ungated episodes with no behaviour penalty. A first
   teacher set (132 trajectories) is in [`data/sft/`](data/sft/README.md).
 - **verifiers v1 adapter:** `companion_env/adapters/verifiers_env.py`, loadable as `vf-eval companion-env-verifiers`.
-  The reward is the env's own score.
+  The reward is the env's own score. By default it leaves out the held-out tasks.
 - **Gymnasium wrapper:** `companion_env/adapters/gymnasium_env.py`.
 - **HTTP env server:** `python -m companion_env.server` (`POST /reset`, `POST /step`, `GET /state`, `GET /score`), for
   remote trainers. Many concurrent episodes, each with its own lock. Start it with `--grader-key KEY` to keep grading
@@ -609,6 +609,23 @@ docker run --rm -p 8100:8100 -e COMPANION_CHROME_WORKERS=8 companion-env
 
 `COMPANION_CHROME_WORKERS` sets how many Chrome processes serve the episodes (one context per episode). The
 Dockerfile hasn't been built or tested yet.
+
+### Training on another machine
+
+A clone of this repo is everything the environment needs: the code, the prebuilt apps, every task and the held-out
+manifest. API keys come from environment variables. Your trainer can use it in two ways:
+
+- **In-process:** `pip install -e ".[browser,verifiers]"` on the training machine. Then load the verifiers adapter
+  (`load_environment(...)`), the Gymnasium wrapper or `runner.rollout_group`.
+- **Over HTTP:** run `python -m companion_env.server --grader-key KEY` (or the Docker image) on a CPU machine, and have
+  the trainer call `/reset` and `/step`. Only the env server needs Chrome.
+
+The held-out tasks are left out of training by default:
+
+- The verifiers taskset and the Gymnasium sampler skip them unless you pass `include_holdout=True` or name a task
+  explicitly.
+- Over HTTP the trainer picks every task itself, and `GET /tasks` marks the held-out ones.
+- `companion-env holdout check` confirms their goals haven't been edited.
 
 ### Play an episode from the shell
 

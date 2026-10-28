@@ -203,7 +203,9 @@ class CompanionTask(vf.Task[CompanionData, CompanionState, CompanionTaskConfig])
 class CompanionTasksetConfig(vf.TasksetConfig):
     task_dir: str = DEFAULT_TASK_DIR
     task_ids: list[str] | None = None
-    """Tasks to load (None = every task in ``task_dir``)."""
+    """Tasks to load (None = every task in ``task_dir`` except the held-out ones)."""
+    include_holdout: bool = False
+    """With ``task_ids`` None, load the held-out tasks too (for a final evaluation, never for training)."""
     world_seeds: list[int | None] = [None]
     """World seeds per task; None = the task's own ``world_seed``."""
     actor_seeds: list[int] = [0]
@@ -214,7 +216,8 @@ class CompanionTaskset(vf.Taskset[CompanionTask, CompanionTasksetConfig]):
     def load(self):
         cfg = self.config
         tasks = _tasks(cfg.task_dir)
-        ids = cfg.task_ids if cfg.task_ids is not None else sorted(tasks)
+        ids = cfg.task_ids if cfg.task_ids is not None else sorted(
+            t for t, s in tasks.items() if cfg.include_holdout or not s.holdout)
         probe = CompanionEnv(tasks)  # renders each row's opening observation (deterministic in the seeds)
         for task_id in ids:
             spec = tasks[task_id]

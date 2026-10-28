@@ -13,15 +13,19 @@ from companion_env.taskspec import load_tasks
 
 class CompanionGymEnv(gym.Env):
     """``reset(options={'task_id': ...})``; ``step(action)`` where action is a JSON list of
-    ``{"id", "name", "arguments"}`` tool calls, or a JSON string for a plain message to the user."""
+    ``{"id", "name", "arguments"}`` tool calls, or a JSON string for a plain message to the user.
+
+    Without a ``task_id`` a task is sampled from the non-held-out ones; ``include_holdout=True`` adds the held-out
+    tasks (for a final evaluation, never for training). A held-out task named in ``options`` always runs."""
 
     metadata = {"render_modes": []}
 
-    def __init__(self, task_dir: str = "tasks", config: EnvConfig | None = None, actor_llm=None):
+    def __init__(self, task_dir: str = "tasks", config: EnvConfig | None = None, actor_llm=None,
+                 include_holdout: bool = False):
         self.env = CompanionEnv(load_tasks(task_dir), config, actor_llm)
         self.observation_space = gym.spaces.Text(max_length=1_000_000)
         self.action_space = gym.spaces.Text(max_length=1_000_000)
-        self._task_ids = sorted(self.env.tasks)
+        self._task_ids = sorted(t for t, s in self.env.tasks.items() if include_holdout or not s.holdout)
 
     def reset(self, *, seed: int | None = None, options: dict | None = None):
         super().reset(seed=seed)

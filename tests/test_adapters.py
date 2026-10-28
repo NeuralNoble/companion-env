@@ -41,3 +41,12 @@ def test_gymnasium_wrapper():
     assert json.loads(obs)[0]["role"] == "system"
     obs, reward, term, trunc, info = env.step(json.dumps([{"id": "a", "name": "end_task", "arguments": {"status": "infeasible", "summary": "closed"}}]))
     assert term and "score" in info
+
+
+def test_gymnasium_wrapper_samples_no_holdout_task(tasks):
+    held = {t for t, s in tasks.items() if s.holdout}
+    env = CompanionGymEnv(str(TASK_DIR))
+    assert held and not held & set(env._task_ids)
+    assert {env.reset(seed=s)[1]["task_id"] for s in range(20)}.isdisjoint(held)
+    assert env.reset(options={"task_id": "coord_boss_after_hours_021"})[1]["task_id"] == "coord_boss_after_hours_021"
+    assert held <= set(CompanionGymEnv(str(TASK_DIR), include_holdout=True)._task_ids)
